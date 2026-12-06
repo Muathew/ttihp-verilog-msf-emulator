@@ -12,7 +12,7 @@ The README is one screen; this is the rest of the map.
 | `test/` | the cocotb suite (79 modules), `run_gl_sdf.py` (the gate-level tests with a hardening run's SDF delays), the assembler (`assembler.py`), the ISA reference model (`isa_model.py`), the boot ROM source (`bootloader.s`), the pure-Python tests (`test_msfc.py`, `test_site.py`, `test_learn_tool.py`) |
 | `host/` | the demo-board driver, first cut: `msf_host.py` (reset, both loaders, single steps, run to a PC, registers through the debug view; the same code runs against the RTL in `test/test_host_driver.py`) and `tt_board.py` (binds it to the demo board's MicroPython library on the RP2350; not yet run on a board) |
 | `formal/` | the formal properties and their runner (`run_formal.py`: SymbiYosys with ABC), `parse_check.py` (elaborates every target without a solver) |
-| `tools/` | `msf_boot.py` host loader, `msf_timing.py` deadline checker, `msfc.py` the timing-first language, `check_signoff.py` sign-off check, `mutation.py` mutation score, `gds_metrics.py` hardening table, `synth_check.py` area pre-check, `devsim.py` run a program against its test's device on the ISA model, `sram_pdn_check.py` SRAM rails, stranded cells and shorts over the macros on a hardened ODB |
+| `tools/` | `msf_boot.py` host loader, `msf_timing.py` deadline checker, `msfc.py` the timing-first language, `check_signoff.py` sign-off check, `mutation.py` mutation score, `gds_metrics.py` hardening table, `synth_check.py` area pre-check, `devsim.py` run a program against its test's device on the ISA model, `sram_pdn_check.py` SRAM rails, stranded cells and shorts over the macros on a hardened ODB, `ci_replay/` replay a CI hardening run from any step and compare variants (OpenROAD wrapper, hold and wire breakdowns, `render_gds.py` a GDS to a PNG) |
 | `fpga/` | AUP-ZU3 RTL (`fpga/rtl`, a copy of `src/` but for the board's SRAM and ROM wrappers), board constraints, Vivado block design, Zynq PS loader and C protocol tests |
 | `site/` | the browser playground (the assembler, checker and model, through Pyodide) |
 | `docs/` | everything below |
@@ -63,6 +63,7 @@ python tools/msf_boot.py firmware/uart_tx.s --port COM5   # load onto silicon
 | [Instruments](instruments.md) | device emulation, monitors, fault injection, logic analyser, debug probes, other buses, comparison with PIO |
 | [Verification](verification.md) | model, random differential tests, formal, deadlines, FPGA, hardening, mutation, claims and evidence |
 | [SRAM power integration](sram-power-integration.md) | the 8x4 VPWR/VGND short (13-14 Nov run), its cause, the floorplan fix, `tools/sram_pdn_check.py` |
+| [Physical optimisation](physical-optimisation.md) | where the 20 Nov layout's area, wiring and timing go, the hold margins chosen (A3), the decision left open (hold uncertainty), the layout images |
 | [Datasheet](info.md) | pinout, boot protocol, how to test |
 | [How AI was used](ai.md) | who did what, the independent check for each AI-written artefact, and where the AI was wrong |
 | [Plan v4](plan-v4.md) | the plan this branch implements, with its status table |
@@ -71,3 +72,4 @@ python tools/msf_boot.py firmware/uart_tx.s --port COM5   # load onto silicon
 | [Test suite](../test/README.md) | running the cocotb tests |
 | [History](history.md), [The brief and prior art](research.md), earlier plans [v2.2](plan.md) and [v3](plan-v3.md) | decisions and problems as a log; what the brief asks for and prior art |
 | [GDS viewer](https://muathew.github.io/ttihp-verilog-msf-emulator/) | 3D view of the hardened layout (of v2.2) |
+| [Layout picture](img/chip_A3.png), [hold cells](img/hold_cells_old_A3_B3.png) | the v4 hardened chip (A3) as a PNG, and where the hold delay cells sit in the 20 Nov layout, A3 and B3 |

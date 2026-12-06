@@ -137,7 +137,7 @@ are not errors: they are claims this machine cannot test.
   precheck: no flow runs here.~~ **Confirmed by runs since:** the four macros at x = 42,
   452.6, 863.2, 1273.8 um (15 Nov, above); the hold margin (+0.31 ns at the fast corner,
   CI 44379389831, from the post-CTS margin of 0.3; the 0.25 after global routing was unused
-  until dfa4c86 turned that repair on; +0.26 ns at 50 MHz); the TT precheck (passed locally,
+  until dfa4c86 turned that repair on; since 29 Nov the margins are 0.25 post-CTS and 0.30 after routing, [physical-optimisation.md](physical-optimisation.md); +0.26 ns at 50 MHz); the TT precheck (passed locally,
   15 Nov); 50 MHz, with CI's precheck, `gl_test` and `viewer` jobs passing for the first time
   on v4 (19 Nov, above). **Still open:** the false path from `ui_in*` to
   `uo_out*` in `src/pnr.sdc` and `src/signoff.sdc` (the debug-view select, B7) is still

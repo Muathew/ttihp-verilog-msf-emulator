@@ -86,6 +86,7 @@ Taken from the commit history; each is visible in `git log`.
 | v4. `mcu_v3_peer.s` misses two deadlines on purpose to show the late guard, so `msf_timing.py --all` has failed since v3 added it, and CI's step with it | the same test, run for the first time on v4; the program now says `; @late` and the checker must find the miss real (`v4-bugs.md` T2). v3's CI run is the thing nobody looked at |
 | v4. `info.yaml` said the clock was "signed off at 20 ns" for a layout nobody had hardened: a target written as a result | re-reading the file while writing the README; reworded |
 | v4. The spec, the ISA model and the RTL of the timed pins and of the engine options were all written by the same session in a row, so a shared misreading passes every differential test | not caught: it is the largest risk we know of that no check covers, and `v4-bugs.md` ends with it. A second reader of `isa.md` §6.8-6.9, predicting the pin edges of `test_timed_pins`, would |
+| v4 (28-29 Nov). The AI compared hold slack before and after global routing, fast corner against the router's estimate, and read a 0.2 ns gain: the estimate (`STAMidPNR`) reports only the typical corner, so the two sides were different corners. Later it also began to set a slew limit on SRAM pins, which OpenSTA does not support | recomputing both sides at the typical corner (`tools/ci_replay/hold_corr.py`: the estimate is 0.08-0.10 ns optimistic against extraction); STA-0100 on the unsupported command |
 
 ## 4. What we take from it
 
