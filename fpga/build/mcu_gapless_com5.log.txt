@@ -1,0 +1,2979 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.20 02:51:53 =~=~=~=~=~=~=~=~=~=~=~=
+E©0000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=2 | SPI pass=0 fail=2 timeout=0 | I2C pass=0 fail=2 timeout=0
+MCU ---- pass 3 ----
+MCU UART tx=03 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=3 | SPI pass=0 fail=3 timeout=0 | I2C pass=0 fail=3 timeout=0
+MCU ---- pass 4 ----
+MCU UART tx=04 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU ---- pass 684 ----
+MCU UART tx=AC rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=684 | SPI pass=0 fail=684 timeout=0 | I2C pass=0 fail=684 timeout=0
+MCU ---- pass 685 ----
+MCU UART tx=AD rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=685 | SPI pass=0 fail=685 timeout=0 | I2C pass=0 fail=685 timeout=0
+MCU ---- pass 686 ----
+MCU UART tx=AE rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=686 | SPI pass=0 fail=686 timeout=0 | I2C pass=0 fail=686 timeout=0
+MCU ---- pass 687 ----
+MCU UART tx=AF rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=687 | SPI pass=0 fail=687 timeout=0 | I2C pass=0 fail=687 timeout=0
+MCU ---- pass 688 ----
+MCU UART tx=B0 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=688 | SPI pass=0 fail=688 timeout=0 | I2C pass=0 fail=688 timeout=0
+MCU ---- pass 689 ----
+MCU UART tx=B1 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=689 | SPI pass=0 fail=689 timeout=0 | I2C pass=0 fail=689 timeout=0
+MCU ---- pass 690 ----
+MCU UART tx=B2 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=690 | SPI pass=0 fail=690 timeout=0 | I2C pass=0 fail=690 timeout=0
+MCU ---- pass 691 ----
+MCU UART tx=B3 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=691 | SPI pass=0 fail=691 timeout=0 | I2C pass=0 fail=691 timeout=0
+MCU ---- pass 692 ----
+MCU UART tx=B4 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=692 | SPI pass=0 fail=692 timeout=0 | I2C pass=0 fail=692 timeout=0
+MCU ---- pass 693 ----
+MCU UART tx=B5 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=693 | SPI pass=0 fail=693 timeout=0 | I2C pass=0 fail=693 timeout=0
+MCU ---- pass 694 ----
+MCU UART tx=B6 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=694 | SPI pass=0 fail=694 timeout=0 | I2C pass=0 fail=694 timeout=0
+MCU ---- pass 695 ----
+MCU UART tx=B7 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=695 | SPI pass=0 fail=695 timeout=0 | I2C pass=0 fail=695 timeout=0
+MCU ---- pass 696 ----
+MCU UART tx=B8 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=696 | SPI pass=0 fail=696 timeout=0 | I2C pass=0 fail=696 timeout=0
+MCU ---- pass 697 ----
+MCU UART tx=B9 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=697 | SPI pass=0 fail=697 timeout=0 | I2C pass=0 fail=697 timeout=0
+MCU ---- pass 698 ----
+MCU UART tx=BA rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=698 | SPI pass=0 fail=698 timeout=0 | I2C pass=0 fail=698 timeout=0
+MCU ---- pass 699 ----
+MCU UART tx=BB rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=699 | SPI pass=0 fail=699 timeout=0 | I2C pass=0 fail=699 timeout=0
+MCU ---- pass 700 ----
+MCU UART tx=BC rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=700 | SPI pass=0 fail=700 timeout=0 | I2C pass=0 fail=700 timeout=0
+MCU ---- pass 701 ----
+MCU UART tx=BD rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=701 | SPI pass=0 fail=701 timeout=0 | I2C pass=0 fail=701 timeout=0
+MCU ---- pass 702 ----
+MCU UART tx=BE rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=702 | SPI pass=0 fail=702 timeout=0 | I2C pass=0 fail=702 timeout=0
+MCU ---- pass 703 ----
+MCU UART tx=BF rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=703 | SPI pass=0 fail=703 timeout=0 | I2C pass=0 fail=703 timeout=0
+MCU ---- pass 704 ----
+MCU UART tx=C0 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=704 | SPI pass=0 fail=704 timeout=0 | I2C pass=0 fail=704 timeout=0
+MCU ---- pass 705 ----
+MCU UART tx=C1 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=705 | SPI pass=0 fail=705 timeout=0 | I2C pass=0 fail=705 timeout=0
+MCU ---- pass 706 ----
+MCU UART tx=C2 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=706 | SPI pass=0 fail=706 timeout=0 | I2C pass=0 fail=706 timeout=0
+MCU ---- pass 707 ----
+MCU UART tx=C3 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=707 | SPI pass=0 fail=707 timeout=0 | I2C pass=0 fail=707 timeout=0
+MCU ---- pass 708 ----
+MCU UART tx=C4 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=708 | SPI pass=0 fail=708 timeout=0 | I2C pass=0 fail=708 timeout=0
+MCU ---- pass 709 ----
+MCU UART tx=C5 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=709 | SPI pass=0 fail=709 timeout=0 | I2C pass=0 fail=709 timeout=0
+MCU ---- pass 710 ----
+MCU UART tx=C6 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=710 | SPI pass=0 fail=710 timeout=0 | I2C pass=0 fail=710 timeout=0
+MCU ---- pass 711 ----
+MCU UART tx=C7 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=711 | SPI pass=0 fail=711 timeout=0 | I2C pass=0 fail=711 timeout=0
+MCU ---- pass 712 ----
+MCU UART tx=C8 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=712 | SPI pass=0 fail=712 timeout=0 | I2C pass=0 fail=712 timeout=0
+MCU ---- pass 713 ----
+MCU UART tx=C9 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=713 | SPI pass=0 fail=713 timeout=0 | I2C pass=0 fail=713 timeout=0
+MCU ---- pass 714 ----
+MCU UART tx=CA rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=714 | SPI pass=0 fail=714 timeout=0 | I2C pass=0 fail=714 timeout=0
+MCU ---- pass 715 ----
+MCU UART tx=CB rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=715 | SPI pass=0 fail=715 timeout=0 | I2C pass=0 fail=715 timeout=0
+MCU ---- pass 716 ----
+MCU UART tx=CC rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=716 | SPI pass=0 fail=716 timeout=0 | I2C pass=0 fail=716 timeout=0
+MCU ---- pass 717 ----
+MCU UART tx=CD rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=717 | SPI pass=0 fail=717 timeout=0 | I2C pass=0 fail=717 timeout=0
+MCU ---- pass 718 ----
+MCU UART tx=CE rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=718 | SPI pass=0 fail=718 timeout=0 | I2C pass=0 fail=718 timeout=0
+MCU ---- pass 719 ----
+MCU UART tx=CF rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=719 | SPI pass=0 fail=719 timeout=0 | I2C pass=0 fail=719 timeout=0
+MCU ---- pass 720 ----
+MCU UART tx=D0 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=720 | SPI pass=0 fail=720 timeout=0 | I2C pass=0 fail=720 timeout=0
+MCU ---- pass 721 ----
+MCU UART tx=D1 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=721 | SPI pass=0 fail=721 timeout=0 | I2C pass=0 fail=721 timeout=0
+MCU ---- pass 722 ----
+MCU UART tx=D2 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=722 | SPI pass=0 fail=722 timeout=0 | I2C pass=0 fail=722 timeout=0
+MCU ---- pass 723 ----
+MCU UART tx=D3 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=723 | SPI pass=0 fail=723 timeout=0 | I2C pass=0 fail=723 timeout=0
+MCU ---- pass 724 ----
+MCU UART tx=D4 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=724 | SPI pass=0 fail=724 timeout=0 | I2C pass=0 fail=724 timeout=0
+MCU ---- pass 725 ----
+MCU UART tx=D5 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=725 | SPI pass=0 fail=725 timeout=0 | I2C pass=0 fail=725 timeout=0
+MCU ---- pass 726 ----
+MCU UART tx=D6 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=726 | SPI pass=0 fail=726 timeout=0 | I2C pass=0 fail=726 timeout=0
+MCU ---- pass 727 ----
+MCU UART tx=D7 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=727 | SPI pass=0 fail=727 timeout=0 | I2C pass=0 fail=727 timeout=0
+MCU ---- pass 728 ----
+MCU UART tx=D8 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=728 | SPI pass=0 fail=728 timeout=0 | I2C pass=0 fail=728 timeout=0
+MCU ---- pass 729 ----
+MCU UART tx=D9 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=729 | SPI pass=0 fail=729 timeout=0 | I2C pass=0 fail=729 timeout=0
+MCU ---- pass 730 ----
+MCU UART tx=DA rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=730 | SPI pass=0 fail=730 timeout=0 | I2C pass=0 fail=730 timeout=0
+MCU ---- pass 731 ----
+MCU UART tx=DB rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=731 | SPI pass=0 fail=731 timeout=0 | I2C pass=0 fail=731 timeout=0
+MCU ---- pass 732 ----
+MCU UART tx=DC rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=732 | SPI pass=0 fail=732 timeout=0 | I2C pass=0 fail=732 timeout=0
+MCU ---- pass 733 ----
+MCU UART tx=DD rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=733 | SPI pass=0 fail=733 timeout=0 | I2C pass=0 fail=733 timeout=0
+MCU ---- pass 734 ----
+MCU UART tx=DE rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=734 | SPI pass=0 fail=734 timeout=0 | I2C pass=0 fail=734 timeout=0
+MCU ---- pass 735 ----
+MCU UART tx=DF rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=735 | SPI pass=0 fail=735 timeout=0 | I2C pass=0 fail=735 timeout=0
+MCU ---- pass 736 ----
+MCU UART tx=E0 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=736 | SPI pass=0 fail=736 timeout=0 | I2C pass=0 fail=736 timeout=0
+MCU ---- pass 737 ----
+MCU UART tx=E1 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=737 | SPI pass=0 fail=737 timeout=0 | I2C pass=0 fail=737 timeout=0
+MCU ---- pass 738 ----
+MCU UART tx=E2 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=738 | SPI pass=0 fail=738 timeout=0 | I2C pass=0 fail=738 timeout=0
+MCU ---- pass 739 ----
+MCU UART tx=E3 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=739 | SPI pass=0 fail=739 timeout=0 | I2C pass=0 fail=739 timeout=0
+MCU ---- pass 740 ----
+MCU UART tx=E4 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=740 | SPI pass=0 fail=740 timeout=0 | I2C pass=0 fail=740 timeout=0
+MCU ---- pass 741 ----
+MCU UART tx=E5 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=741 | SPI pass=0 fail=741 timeout=0 | I2C pass=0 fail=741 timeout=0
+MCU ---- pass 742 ----
+MCU UART tx=E6 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=742 | SPI pass=0 fail=742 timeout=0 | I2C pass=0 fail=742 timeout=0
+MCU ---- pass 743 ----
+MCU UART tx=E7 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=743 | SPI pass=0 fail=743 timeout=0 | I2C pass=0 fail=743 timeout=0
+MCU ---- pass 744 ----
+MCU UART tx=E8 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=744 | SPI pass=0 fail=744 timeout=0 | I2C pass=0 fail=744 timeout=0
+MCU ---- pass 745 ----
+MCU UART tx=E9 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=745 | SPI pass=0 fail=745 timeout=0 | I2C pass=0 fail=745 timeout=0
+MCU ---- pass 746 ----
+MCU UART tx=EA rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=746 | SPI pass=0 fail=746 timeout=0 | I2C pass=0 fail=746 timeout=0
+MCU ---- pass 747 ----
+MCU UART tx=EB rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=747 | SPI pass=0 fail=747 timeout=0 | I2C pass=0 fail=747 timeout=0
+MCU ---- pass 748 ----
+MCU UART tx=EC rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=748 | SPI pass=0 fail=748 timeout=0 | I2C pass=0 fail=748 timeout=0
+MCU ---- pass 749 ----
+MCU UART tx=ED rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=749 | SPI pass=0 fail=749 timeout=0 | I2C pass=0 fail=749 timeout=0
+MCU ---- pass 750 ----
+MCU UART tx=EE rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=750 | SPI pass=0 fail=750 timeout=0 | I2C pass=0 fail=750 timeout=0
+MCU ---- pass 751 ----
+MCU UART tx=EF rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=751 | SPI pass=0 fail=751 timeout=0 | I2C pass=0 fail=751 timeout=0
+MCU ---- pass 752 ----
+MCU UART tx=F0 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=752 | SPI pass=0 fail=752 timeout=0 | I2C pass=0 fail=752 timeout=0
+MCU ---- pass 753 ----
+MCU UART tx=F1 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=753 | SPI pass=0 fail=753 timeout=0 | I2C pass=0 fail=753 timeout=0
+MCU ---- pass 754 ----
+MCU UART tx=F2 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=754 | SPI pass=0 fail=754 timeout=0 | I2C pass=0 fail=754 timeout=0
+MCU ---- pass 755 ----
+MCU UART tx=F3 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=755 | SPI pass=0 fail=755 timeout=0 | I2C pass=0 fail=755 timeout=0
+MCU ---- pass 756 ----
+MCU UART tx=F4 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=756 | SPI pass=0 fail=756 timeout=0 | I2C pass=0 fail=756 timeout=0
+MCU ---- pass 757 ----
+MCU UART tx=F5 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=757 | SPI pass=0 fail=757 timeout=0 | I2C pass=0 fail=757 timeout=0
+MCU ---- pass 758 ----
+MCU UART tx=F6 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=758 | SPI pass=0 fail=758 timeout=0 | I2C pass=0 fail=758 timeout=0
+MCU ---- pass 759 ----
+MCU UART tx=F7 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=759 | SPI pass=0 fail=759 timeout=0 | I2C pass=0 fail=759 timeout=0
+MCU ---- pass 760 ----
+MCU UART tx=F8 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=760 | SPI pass=0 fail=760 timeout=0 | I2C pass=0 fail=760 timeout=0
+MCU ---- pass 761 ----
+MCU UART tx=F9 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=761 | SPI pass=0 fail=761 timeout=0 | I2C pass=0 fail=761 timeout=0
+MCU ---- pass 762 ----
+MCU UART tx=FA rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=762 | SPI pass=0 fail=762 timeout=0 | I2C pass=0 fail=762 timeout=0
+MCU ---- pass 763 ----
+MCU UART tx=FB rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=763 | SPI pass=0 fail=763 timeout=0 | I2C pass=0 fail=763 timeout=0
+MCU ---- pass 764 ----
+MCU UART tx=FC rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=764 | SPI pass=0 fail=764 timeout=0 | I2C pass=0 fail=764 timeout=0
+MCU ---- pass 765 ----
+MCU UART tx=FD rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=765 | SPI pass=0 fail=765 timeout=0 | I2C pass=0 fail=765 timeout=0
+MCU ---- pass 766 ----
+MCU UART tx=FE rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=766 | SPI pass=0 fail=766 timeout=0 | I2C pass=0 fail=766 timeout=0
+MCU ---- pass 767 ----
+MCU UART tx=FF rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=767 | SPI pass=0 fail=767 timeout=0 | I2C pass=0 fail=767 timeout=0
+MCU ---- pass 768 ----
+MCU UART tx=00 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=768 | SPI pass=0 fail=768 timeout=0 | I2C pass=0 fail=768 timeout=0
+MCU ---- pass 769 ----
+MCU UART tx=01 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=769 | SPI pass=0 fail=769 timeout=0 | I2C pass=0 fail=769 timeout=0
+MCU ---- pass 770 ----
+MCU UART tx=02 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=770 | SPI pass=0 fail=770 timeout=0 | I2C pass=0 fail=770 timeout=0
+MCU ---- pass 771 ----
+MCU UART tx=03 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=771 | SPI pass=0 fail=771 timeout=0 | I2C pass=0 fail=771 timeout=0
+MCU ---- pass 772 ----
+MCU UART tx=04 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=772 | SPI pass=0 fail=772 timeout=0 | I2C pass=0 fail=772 timeout=0
+MCU ---- pass 773 ----
+MCU UART tx=05 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=773 | SPI pass=0 fail=773 timeout=0 | I2C pass=0 fail=773 timeout=0
+MCU ---- pass 774 ----
+MCU UART tx=06 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=774 | SPI pass=0 fail=774 timeout=0 | I2C pass=0 fail=774 timeout=0
+MCU ---- pass 775 ----
+MCU UART tx=07 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=775 | SPI pass=0 fail=775 timeout=0 | I2C pass=0 fail=775 timeout=0
+MCU ---- pass 776 ----
+MCU UART tx=08 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=776 | SPI pass=0 fail=776 timeout=0 | I2C pass=0 fail=776 timeout=0
+MCU ---- pass 777 ----
+MCU UART tx=09 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=777 | SPI pass=0 fail=777 timeout=0 | I2C pass=0 fail=777 timeout=0
+MCU ---- pass 778 ----
+MCU UART tx=0A rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=778 | SPI pass=0 fail=778 timeout=0 | I2C pass=0 fail=778 timeout=0
+MCU ---- pass 779 ----
+MCU UART tx=0B rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=779 | SPI pass=0 fail=779 timeout=0 | I2C pass=0 fail=779 timeout=0
+MCU ---- pass 780 ----
+MCU UART tx=0C rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=780 | SPI pass=0 fail=780 timeout=0 | I2C pass=0 fail=780 timeout=0
+MCU ---- pass 781 ----
+MCU UART tx=0D rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=781 | SPI pass=0 fail=781 timeout=0 | I2C pass=0 fail=781 timeout=0
+MCU ---- pass 782 ----
+MCU UART tx=0E rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=782 | SPI pass=0 fail=782 timeout=0 | I2C pass=0 fail=782 timeout=0
+MCU ---- pass 783 ----
+MCU UART tx=0F rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=783 | SPI pass=0 fail=783 timeout=0 | I2C pass=0 fail=783 timeout=0
+MCU ---- pass 784 ----
+MCU UART tx=10 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=784 | SPI pass=0 fail=784 timeout=0 | I2C pass=0 fail=784 timeout=0
+MCU ---- pass 785 ----
+MCU UART tx=11 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=785 | SPI pass=0 fail=785 timeout=0 | I2C pass=0 fail=785 timeout=0
+MCU ---- pass 786 ----
+MCU UART tx=12 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=786 | SPI pass=0 fail=786 timeout=0 | I2C pass=0 fail=786 timeout=0
+MCU ---- pass 787 ----
+MCU UART tx=13 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=787 | SPI pass=0 fail=787 timeout=0 | I2C pass=0 fail=787 timeout=0
+MCU ---- pass 788 ----
+MCU UART tx=14 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=788 | SPI pass=0 fail=788 timeout=0 | I2C pass=0 fail=788 timeout=0
+MCU ---- pass 789 ----
+MCU UART tx=15 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=789 | SPI pass=0 fail=789 timeout=0 | I2C pass=0 fail=789 timeout=0
+MCU ---- pass 790 ----
+MCU UART tx=16 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=790 | SPI pass=0 fail=790 timeout=0 | I2C pass=0 fail=790 timeout=0
+MCU ---- pass 791 ----
+MCU UART tx=17 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=791 | SPI pass=0 fail=791 timeout=0 | I2C pass=0 fail=791 timeout=0
+MCU ---- pass 792 ----
+MCU UART tx=18 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=792 | SPI pass=0 fail=792 timeout=0 | I2C pass=0 fail=792 timeout=0
+MCU ---- pass 793 ----
+MCU UART tx=19 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=793 | SPI pass=0 fail=793 timeout=0 | I2C pass=0 fail=793 timeout=0
+MCU ---- pass 794 ----
+MCU UART tx=1A rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=794 | SPI pass=0 fail=794 timeout=0 | I2C pass=0 fail=794 timeout=0
+MCU ---- pass 795 ----
+MCU UART tx=1B rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=795 | SPI pass=0 fail=795 timeout=0 | I2C pass=0 fail=795 timeout=0
+MCU ---- pass 796 ----
+MCU UART tx=1C rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=796 | SPI pass=0 fail=796 timeout=0 | I2C pass=0 fail=796 timeout=0
+MCU ---- pass 797 ----
+MCU UART tx=1D rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=797 | SPI pass=0 fail=797 timeout=0 | I2C pass=0 fail=797 timeout=0
+MCU ---- pass 798 ----
+MCU UART tx=1E rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=798 | SPI pass=0 fail=798 timeout=0 | I2C pass=0 fail=798 timeout=0
+MCU ---- pass 799 ----
+MCU UART tx=1F rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=799 | SPI pass=0 fail=799 timeout=0 | I2C pass=0 fail=799 timeout=0
+MCU ---- pass 800 ----
+MCU UART tx=20 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=800 | SPI pass=0 fail=800 timeout=0 | I2C pass=0 fail=800 timeout=0
+MCU ---- pass 801 ----
+MCU UART tx=21 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=801 | SPI pass=0 fail=801 timeout=0 | I2C pass=0 fail=801 timeout=0
+MCU ---- pass 802 ----
+MCU UART tx=22 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=802 | SPI pass=0 fail=802 timeout=0 | I2C pass=0 fail=802 timeout=0
+MCU ---- pass 803 ----
+MCU UART tx=23 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=803 | SPI pass=0 fail=803 timeout=0 | I2C pass=0 fail=803 timeout=0
+MCU ---- pass 804 ----
+MCU UART tx=24 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=804 | SPI pass=0 fail=804 timeout=0 | I2C pass=0 fail=804 timeout=0
+MCU ---- pass 805 ----
+MCU UART tx=25 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=805 | SPI pass=0 fail=805 timeout=0 | I2C pass=0 fail=805 timeout=0
+MCU ---- pass 806 ----
+MCU UART tx=26 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=806 | SPI pass=0 fail=806 timeout=0 | I2C pass=0 fail=806 timeout=0
+MCU ---- pass 807 ----
+MCU UART tx=27 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=807 | SPI pass=0 fail=807 timeout=0 | I2C pass=0 fail=807 timeout=0
+MCU ---- pass 808 ----
+MCU UART tx=28 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=808 | SPI pass=0 fail=808 timeout=0 | I2C pass=0 fail=808 timeout=0
+MCU ---- pass 809 ----
+MCU UART tx=29 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=809 | SPI pass=0 fail=809 timeout=0 | I2C pass=0 fail=809 timeout=0
+MCU ---- pass 810 ----
+MCU UART tx=2A rx=-- spins=1000000 stray=1 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=810 | SPI pass=0 fail=810 timeout=0 | I2C pass=0 fail=810 timeout=0
+MCU ---- pass 811 ----
+MCU UART tx=2B rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=811 | SPI pass=0 fail=811 timeout=0 | I2C pass=0 fail=811 timeout=0
+MCU ---- pass 812 ----
+MCU UART tx=2C rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=812 | SPI pass=0 fail=812 timeout=0 | I2C pass=0 fail=812 timeout=0
+MCU ---- pass 813 ----
+MCU UART tx=2D rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=813 | SPI pass=0 fail=813 timeout=0 | I2C pass=0 fail=813 timeout=0
+MCU ---- pass 814 ----
+MCU UART tx=2E rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=814 | SPI pass=0 fail=814 timeout=0 | I2C pass=0 fail=814 timeout=0
+MCU ---- pass 815 ----
+MCU UART tx=2F rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=815 | SPI pass=0 fail=815 timeout=0 | I2C pass=0 fail=815 timeout=0
+MCU ---- pass 816 ----
+MCU UART tx=30 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=816 | SPI pass=0 fail=816 timeout=0 | I2C pass=0 fail=816 timeout=0
+MCU ---- pass 817 ----
+MCU UART tx=31 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=817 | SPI pass=0 fail=817 timeout=0 | I2C pass=0 fail=817 timeout=0
+MCU ---- pass 818 ----
+MCU UART tx=32 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=818 | SPI pass=0 fail=818 timeout=0 | I2C pass=0 fail=818 timeout=0
+MCU ---- pass 819 ----
+MCU UART tx=33 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=819 | SPI pass=0 fail=819 timeout=0 | I2C pass=0 fail=819 timeout=0
+MCU ---- pass 820 ----
+MCU UART tx=34 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=820 | SPI pass=0 fail=820 timeout=0 | I2C pass=0 fail=820 timeout=0
+MCU ---- pass 821 ----
+MCU UART tx=35 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=821 | SPI pass=0 fail=821 timeout=0 | I2C pass=0 fail=821 timeout=0
+MCU ---- pass 822 ----
+MCU UART tx=36 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=822 | SPI pass=0 fail=822 timeout=0 | I2C pass=0 fail=822 timeout=0
+MCU ---- pass 823 ----
+MCU UART tx=37 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=823 | SPI pass=0 fail=823 timeout=0 | I2C pass=0 fail=823 timeout=0
+MCU ---- pass 824 ----
+MCU UART tx=38 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=824 | SPI pass=0 fail=824 timeout=0 | I2C pass=0 fail=824 timeout=0
+MCU ---- pass 825 ----
+MCU UART tx=39 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=825 | SPI pass=0 fail=825 timeout=0 | I2C pass=0 fail=825 timeout=0
+MCU ---- pass 826 ----
+MCU UART tx=3A rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=826 | SPI pass=0 fail=826 timeout=0 | I2C pass=0 fail=826 timeout=0
+MCU ---- pass 827 ----
+MCU UART tx=3B rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=827 | SPI pass=0 fail=827 timeout=0 | I2C pass=0 fail=827 timeout=0
+MCU ---- pass 828 ----
+MCU UART tx=3C rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=828 | SPI pass=0 fail=828 timeout=0 | I2C pass=0 fail=828 timeout=0
+MCU ---- pass 829 ----
+MCU UART tx=3D rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=829 | SPI pass=0 fail=829 timeout=0 | I2C pass=0 fail=829 timeout=0
+MCU ---- pass 830 ----
+MCU UART tx=3E rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=830 | SPI pass=0 fail=830 timeout=0 | I2C pass=0 fail=830 timeout=0
+MCU ---- pass 831 ----
+MCU UART tx=3F rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=831 | SPI pass=0 fail=831 timeout=0 | I2C pass=0 fail=831 timeout=0
+MCU ---- pass 832 ----
+MCU UART tx=40 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=832 | SPI pass=0 fail=832 timeout=0 | I2C pass=0 fail=832 timeout=0
+MCU ---- pass 833 ----
+MCU UART tx=41 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=833 | SPI pass=0 fail=833 timeout=0 | I2C pass=0 fail=833 timeout=0
+MCU ---- pass 834 ----
+MCU UART tx=42 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=834 | SPI pass=0 fail=834 timeout=0 | I2C pass=0 fail=834 timeout=0
+MCU ---- pass 835 ----
+MCU UART tx=43 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=835 | SPI pass=0 fail=835 timeout=0 | I2C pass=0 fail=835 timeout=0
+MCU ---- pass 836 ----
+MCU UART tx=44 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=836 | SPI pass=0 fail=836 timeout=0 | I2C pass=0 fail=836 timeout=0
+À ÒàÏíþÜæûãÿàþÿÐÀð  À
+
+MCU ==== protocol test, built Dec 20 2026 02:41:22 ====
+MCU SPI 250 kHz (the FPGA target needs at most 333), I2C 100 kHz, CPU 32 MHz
+MCU ---- pass 1 ----
+MCU UART tx=01 rx=-- spins=1000000 stray=1 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=1 | SPI pass=0 fail=1 timeout=0 | I2C pass=0 fail=1 timeout=0
+MCU ---- pass 2 ----
+MCU UART tx=02 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=2 | SPI pass=0 fail=2 timeout=0 | I2C pass=0 fail=2 timeout=0
+MCU ---- pass 3 ----
+MCU UART tx=03 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=3 | SPI pass=0 fail=3 timeout=0 | I2C pass=0 fail=3 timeout=0
+MCU ---- pass 4 ----
+MCU UART tx=04 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=4 | SPI pass=0 fail=4 timeout=0 | I2C pass=0 fail=4 timeout=0
+MCU ---- pass 5 ----
+MCU UART tx=05 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=5 | SPI pass=0 fail=5 timeout=0 | I2C pass=0 fail=5 timeout=0
+MCU ---- pass 6 ----
+MCU UART tx=06 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=6 | SPI pass=0 fail=6 timeout=0 | I2C pass=0 fail=6 timeout=0
+MCU ---- pass 7 ----
+MCU UART tx=07 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=7 | SPI pass=0 fail=7 timeout=0 | I2C pass=0 fail=7 timeout=0
+MCU ---- pass 8 ----
+MCU UART tx=08 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=8 | SPI pass=0 fail=8 timeout=0 | I2C pass=0 fail=8 timeout=0
+MCU ---- pass 9 ----
+MCU UART tx=09 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=9 | SPI pass=0 fail=9 timeout=0 | I2C pass=0 fail=9 timeout=0
+MCU ---- pass 10 ----
+MCU UART tx=0A rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=10 | SPI pass=0 fail=10 timeout=0 | I2C pass=0 fail=10 timeout=0
+MCU ---- pass 11 ----
+MCU UART tx=0B rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=11 | SPI pass=0 fail=11 timeout=0 | I2C pass=0 fail=11 timeout=0
+MCU ---- pass 12 ----
+MCU UART tx=0C rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=12 | SPI pass=0 fail=12 timeout=0 | I2C pass=0 fail=12 timeout=0
+MCU ---- pass 13 ----
+MCU UART tx=0D rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=13 | SPI pass=0 fail=13 timeout=0 | I2C pass=0 fail=13 timeout=0
+MCU ---- pass 14 ----
+MCU UART tx=0E rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=14 | SPI pass=0 fail=14 timeout=0 | I2C pass=0 fail=14 timeout=0
+MCU ---- pass 15 ----
+MCU UART tx=0F rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=15 | SPI pass=0 fail=15 timeout=0 | I2C pass=0 fail=15 timeout=0
+MCU ---- pass 16 ----
+MCU UART tx=10 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=16 | SPI pass=0 fail=16 timeout=0 | I2C pass=0 fail=16 timeout=0
+MCU ---- pass 17 ----
+MCU UART tx=11 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=17 | SPI pass=0 fail=17 timeout=0 | I2C pass=0 fail=17 timeout=0
+MCU ---- pass 18 ----
+MCU UART tx=12 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=18 | SPI pass=0 fail=18 timeout=0 | I2C pass=0 fail=18 timeout=0
+MCU ---- pass 19 ----
+MCU UART tx=13 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=19 | SPI pass=0 fail=19 timeout=0 | I2C pass=0 fail=19 timeout=0
+MCU ---- pass 20 ----
+MCU UART tx=14 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=20 | SPI pass=0 fail=20 timeout=0 | I2C pass=0 fail=20 timeout=0
+MCU ---- pass 21 ----
+MCU UART tx=15 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=21 | SPI pass=0 fail=21 timeout=0 | I2C pass=0 fail=21 timeout=0
+MCU ---- pass 22 ----
+MCU UART tx=16 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=22 | SPI pass=0 fail=22 timeout=0 | I2C pass=0 fail=22 timeout=0
+MCU ---- pass 23 ----
+MCU UART tx=17 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=23 | SPI pass=0 fail=23 timeout=0 | I2C pass=0 fail=23 timeout=0
+MCU ---- pass 24 ----
+MCU UART tx=18 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=24 | SPI pass=0 fail=24 timeout=0 | I2C pass=0 fail=24 timeout=0
+MCU ---- pass 25 ----
+MCU UART tx=19 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=25 | SPI pass=0 fail=25 timeout=0 | I2C pass=0 fail=25 timeout=0
+MCU ---- pass 26 ----
+MCU UART tx=1A rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=26 | SPI pass=0 fail=26 timeout=0 | I2C pass=0 fail=26 timeout=0
+MCU ---- pass 27 ----
+MCU UART tx=1B rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=27 | SPI pass=0 fail=27 timeout=0 | I2C pass=0 fail=27 timeout=0
+MCU ---- pass 28 ----
+MCU UART tx=1C rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=28 | SPI pass=0 fail=28 timeout=0 | I2C pass=0 fail=28 timeout=0
+MCU ---- pass 29 ----
+MCU UART tx=1D rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=29 | SPI pass=0 fail=29 timeout=0 | I2C pass=0 fail=29 timeout=0
+MCU ---- pass 30 ----
+MCU UART tx=1E rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=30 | SPI pass=0 fail=30 timeout=0 | I2C pass=0 fail=30 timeout=0
+MCU ---- pass 31 ----
+MCU UART tx=1F rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=31 | SPI pass=0 fail=31 timeout=0 | I2C pass=0 fail=31 timeout=0
+MCU ---- pass 32 ----
+MCU UART tx=20 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=32 | SPI pass=0 fail=32 timeout=0 | I2C pass=0 fail=32 timeout=0
+MCU ---- pass 33 ----
+MCU UART tx=21 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=33 | SPI pass=0 fail=33 timeout=0 | I2C pass=0 fail=33 timeout=0
+MCU ---- pass 34 ----
+MCU UART tx=22 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=34 | SPI pass=0 fail=34 timeout=0 | I2C pass=0 fail=34 timeout=0
+MCU ---- pass 35 ----
+MCU UART tx=23 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=35 | SPI pass=0 fail=35 timeout=0 | I2C pass=0 fail=35 timeout=0
+MCU ---- pass 36 ----
+MCU UART tx=24 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=36 | SPI pass=0 fail=36 timeout=0 | I2C pass=0 fail=36 timeout=0
+MCU ---- pass 37 ----
+MCU UART tx=25 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=37 | SPI pass=0 fail=37 timeout=0 | I2C pass=0 fail=37 timeout=0
+MCU ---- pass 38 ----
+MCU UART tx=26 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=38 | SPI pass=0 fail=38 timeout=0 | I2C pass=0 fail=38 timeout=0
+MCU ---- pass 39 ----
+MCU UART tx=27 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=39 | SPI pass=0 fail=39 timeout=0 | I2C pass=0 fail=39 timeout=0
+MCU ---- pass 40 ----
+MCU UART tx=28 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=40 | SPI pass=0 fail=40 timeout=0 | I2C pass=0 fail=40 timeout=0
+MCU ---- pass 41 ----
+MCU UART tx=29 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=41 | SPI pass=0 fail=41 timeout=0 | I2C pass=0 fail=41 timeout=0
+MCU ---- pass 42 ----
+MCU UART tx=2A rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=42 | SPI pass=0 fail=42 timeout=0 | I2C pass=0 fail=42 timeout=0
+MCU ---- pass 43 ----
+MCU UART tx=2B rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=43 | SPI pass=0 fail=43 timeout=0 | I2C pass=0 fail=43 timeout=0
+MCU ---- pass 44 ----
+MCU UART tx=2C rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=44 | SPI pass=0 fail=44 timeout=0 | I2C pass=0 fail=44 timeout=0
+MCU ---- pass 45 ----
+MCU UART tx=2D rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=45 | SPI pass=0 fail=45 timeout=0 | I2C pass=0 fail=45 timeout=0
+MCU ---- pass 46 ----
+MCU UART tx=2E rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=46 | SPI pass=0 fail=46 timeout=0 | I2C pass=0 fail=46 timeout=0
+MCU ---- pass 47 ----
+MCU UART tx=2F rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=47 | SPI pass=0 fail=47 timeout=0 | I2C pass=0 fail=47 timeout=0
+MCU ---- pass 48 ----
+MCU UART tx=30 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=48 | SPI pass=0 fail=48 timeout=0 | I2C pass=0 fail=48 timeout=0
+MCU ---- pass 49 ----
+MCU UART tx=31 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=49 | SPI pass=0 fail=49 timeout=0 | I2C pass=0 fail=49 timeout=0
+MCU ---- pass 50 ----
+MCU UART tx=32 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=50 | SPI pass=0 fail=50 timeout=0 | I2C pass=0 fail=50 timeout=0
+MCU ---- pass 51 ----
+MCU UART tx=33 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=51 | SPI pass=0 fail=51 timeout=0 | I2C pass=0 fail=51 timeout=0
+MCU ---- pass 52 ----
+MCU UART tx=34 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=52 | SPI pass=0 fail=52 timeout=0 | I2C pass=0 fail=52 timeout=0
+MCU ---- pass 53 ----
+MCU UART tx=35 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=53 | SPI pass=0 fail=53 timeout=0 | I2C pass=0 fail=53 timeout=0
+MCU ---- pass 54 ----
+MCU UART tx=36 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=54 | SPI pass=0 fail=54 timeout=0 | I2C pass=0 fail=54 timeout=0
+MCU ---- pass 55 ----
+MCU UART tx=37 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=55 | SPI pass=0 fail=55 timeout=0 | I2C pass=0 fail=55 timeout=0
+MCU ---- pass 56 ----
+MCU UART tx=38 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=56 | SPI pass=0 fail=56 timeout=0 | I2C pass=0 fail=56 timeout=0
+MCU ---- pass 57 ----
+MCU UART tx=39 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=57 | SPI pass=0 fail=57 timeout=0 | I2C pass=0 fail=57 timeout=0
+MCU ---- pass 58 ----
+MCU UART tx=3A rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=58 | SPI pass=0 fail=58 timeout=0 | I2C pass=0 fail=58 timeout=0
+MCU ---- pass 59 ----
+MCU UART tx=3B rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=59 | SPI pass=0 fail=59 timeout=0 | I2C pass=0 fail=59 timeout=0
+MCU ---- pass 60 ----
+MCU UART tx=3C rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=60 | SPI pass=0 fail=60 timeout=0 | I2C pass=0 fail=60 timeout=0
+MCU ---- pass 61 ----
+MCU UART tx=3D rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=61 | SPI pass=0 fail=61 timeout=0 | I2C pass=0 fail=61 timeout=0
+MCU ---- pass 62 ----
+MCU UART tx=3E rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=62 | SPI pass=0 fail=62 timeout=0 | I2C pass=0 fail=62 timeout=0
+MCU ---- pass 63 ----
+MCU UART tx=3F rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=63 | SPI pass=0 fail=63 timeout=0 | I2C pass=0 fail=63 timeout=0
+MCU ---- pass 64 ----
+MCU UART tx=40 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=64 | SPI pass=0 fail=64 timeout=0 | I2C pass=0 fail=64 timeout=0
+MCU ---- pass 65 ----
+MCU UART tx=41 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=65 | SPI pass=0 fail=65 timeout=0 | I2C pass=0 fail=65 timeout=0
+MCU ---- pass 66 ----
+MCU UART tx=42 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=66 | SPI pass=0 fail=66 timeout=0 | I2C pass=0 fail=66 timeout=0
+MCU ---- pass 67 ----
+MCU UART tx=43 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=67 | SPI pass=0 fail=67 timeout=0 | I2C pass=0 fail=67 timeout=0
+MCU ---- pass 68 ----
+MCU UART tx=44 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=68 | SPI pass=0 fail=68 timeout=0 | I2C pass=0 fail=68 timeout=0
+MCU ---- pass 69 ----
+MCU UART tx=45 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=69 | SPI pass=0 fail=69 timeout=0 | I2C pass=0 fail=69 timeout=0
+MCU ---- pass 70 ----
+MCU UART tx=46 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=70 | SPI pass=0 fail=70 timeout=0 | I2C pass=0 fail=70 timeout=0
+MCU ---- pass 71 ----
+MCU UART tx=47 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=71 | SPI pass=0 fail=71 timeout=0 | I2C pass=0 fail=71 timeout=0
+MCU ---- pass 72 ----
+MCU UART tx=48 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=72 | SPI pass=0 fail=72 timeout=0 | I2C pass=0 fail=72 timeout=0
+MCU ---- pass 73 ----
+MCU UART tx=49 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=73 | SPI pass=0 fail=73 timeout=0 | I2C pass=0 fail=73 timeout=0
+MCU ---- pass 74 ----
+MCU UART tx=4A rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=74 | SPI pass=0 fail=74 timeout=0 | I2C pass=0 fail=74 timeout=0
+MCU ---- pass 75 ----
+MCU UART tx=4B rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=75 | SPI pass=0 fail=75 timeout=0 | I2C pass=0 fail=75 timeout=0
+MCU ---- pass 76 ----
+MCU UART tx=4C rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=76 | SPI pass=0 fail=76 timeout=0 | I2C pass=0 fail=76 timeout=0
+MCU ---- pass 77 ----
+MCU UART tx=4D rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=77 | SPI pass=0 fail=77 timeout=0 | I2C pass=0 fail=77 timeout=0
+MCU ---- pass 78 ----
+MCU UART tx=4E rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=78 | SPI pass=0 fail=78 timeout=0 | I2C pass=0 fail=78 timeout=0
+MCU ---- pass 79 ----
+MCU UART tx=4F rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=79 | SPI pass=0 fail=79 timeout=0 | I2C pass=0 fail=79 timeout=0
+MCU ---- pass 80 ----
+MCU UART tx=50 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=80 | SPI pass=0 fail=80 timeout=0 | I2C pass=0 fail=80 timeout=0
+MCU ---- pass 81 ----
+MCU UART tx=51 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=81 | SPI pass=0 fail=81 timeout=0 | I2C pass=0 fail=81 timeout=0
+MCU ---- pass 82 ----
+MCU UART tx=52 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=82 | SPI pass=0 fail=82 timeout=0 | I2C pass=0 fail=82 timeout=0
+MCU ---- pass 83 ----
+MCU UART tx=53 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=83 | SPI pass=0 fail=83 timeout=0 | I2C pass=0 fail=83 timeout=0
+MCU ---- pass 84 ----
+MCU UART tx=54 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=84 | SPI pass=0 fail=84 timeout=0 | I2C pass=0 fail=84 timeout=0
+MCU ---- pass 85 ----
+MCU UART tx=55 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=85 | SPI pass=0 fail=85 timeout=0 | I2C pass=0 fail=85 timeout=0
+MCU ---- pass 86 ----
+MCU UART tx=56 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=86 | SPI pass=0 fail=86 timeout=0 | I2C pass=0 fail=86 timeout=0
+MCU ---- pass 87 ----
+MCU UART tx=57 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=87 | SPI pass=0 fail=87 timeout=0 | I2C pass=0 fail=87 timeout=0
+MCU ---- pass 88 ----
+MCU UART tx=58 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=88 | SPI pass=0 fail=88 timeout=0 | I2C pass=0 fail=88 timeout=0
+MCU ---- pass 89 ----
+MCU UART tx=59 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=89 | SPI pass=0 fail=89 timeout=0 | I2C pass=0 fail=89 timeout=0
+MCU ---- pass 90 ----
+MCU UART tx=5A rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=90 | SPI pass=0 fail=90 timeout=0 | I2C pass=0 fail=90 timeout=0
+MCU ---- pass 91 ----
+MCU UART tx=5B rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=91 | SPI pass=0 fail=91 timeout=0 | I2C pass=0 fail=91 timeout=0
+MCU ---- pass 92 ----
+MCU UART tx=5C rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=92 | SPI pass=0 fail=92 timeout=0 | I2C pass=0 fail=92 timeout=0
+MCU ---- pass 93 ----
+MCU UART tx=5D rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=93 | SPI pass=0 fail=93 timeout=0 | I2C pass=0 fail=93 timeout=0
+MCU ---- pass 94 ----
+MCU UART tx=5E rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=94 | SPI pass=0 fail=94 timeout=0 | I2C pass=0 fail=94 timeout=0
+MCU ---- pass 95 ----
+MCU UART tx=5F rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=95 | SPI pass=0 fail=95 timeout=0 | I2C pass=0 fail=95 timeout=0
+MCU ---- pass 96 ----
+MCU UART tx=60 rx=-- spins=1000000 stray=0 -> TIMEOUT
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=0 timeout=96 | SPI pass=0 fail=96 timeout=0 | I2C pass=0 fail=96 timeout=0
+MCU ---- pass 97 ----
+MCU UART tx=61 rx=4D spins=413583 stray=0 -> FAIL
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=1 timeout=96 | SPI pass=0 fail=97 timeout=0 | I2C pass=0 fail=97 timeout=0
+MCU ---- pass 98 ----
+MCU UART tx=62 rx=55 spins=215693 stray=24 -> FAIL
+MCU SPI  tx=    55 AA 12 34 DE AD BE EF 
+MCU SPI  expect=AA 55 ED CB 21 52 41 10 
+MCU SPI  rx=    00 00 00 00 00 00 00 00 stale=0 -> FAIL
+MCU I2C  before MSR=00000020 IDLE
+MCU I2C  write  MSR=00010026 ERROR ADDRESS-NOT-ACKED IDLE
+MCU I2C  expect=A5 rx=-- stale=0 -> FAIL
+MCU totals: UART pass=0 fail=2 timeout=96 | SPI pass=0 fail=98 timeout=0 | I2C pass=0 fail=98 timeout=0
+
+MCU ==== v3 board test (firmware/mcu_v3_peer.s), built Dec 20 2026 02:41:22 ====
+MCU ---- v3 pass 1 ----
+MCU cal  T=12208 (MCU clock 32210 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164425/164160 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=1 fail=0 timeout=0 invalid=0 | eth pass=5 fail=0 timeout=0 invalid=0 | usb pass=4 fail=0 timeout=0 invalid=0 | guard pass=4 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 2 ----
+MCU cal  T=12213 (MCU clock 32197 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164362/164096 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=2 fail=0 timeout=0 invalid=0 | eth pass=10 fail=0 timeout=0 invalid=0 | usb pass=8 fail=0 timeout=0 invalid=0 | guard pass=8 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 3 ----
+MCU cal  T=12210 (MCU clock 32204 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=3 fail=0 timeout=0 invalid=0 | eth pass=15 fail=0 timeout=0 invalid=0 | usb pass=12 fail=0 timeout=0 invalid=0 | guard pass=12 fail=0 timeout=0 invalid=0
+Sÿ~þÿÿÿÿ¿ÿ¿¿¿¿ÿÿÿÿ÷ÿÿþÿÿÿßðÿÿÿÿÿá}¿çæ÷ù¾ÿïÿþÿÜ«ÿ¿ÿÿúÿþÿÿÿÿÿ½ÿ÷ÿþþ¿ïü×çÿ@µîa‰öû%ÄŽ¨á €þþÀ‚	@       
+
+MCU ==== protocol test, built Dec 20 2026 02:41:22 ====
+MCU SPI 250 kHz (the FPGA target needs at most 333), I2C 100 kHz, CPU 32 MHz
+
+MCU ==== v3 board test (firmware/mcu_v3_peer.s), built Dec 20 2026 02:41:22 ====
+MCU ---- v3 pass 1 ----
+MCU cal  T=12212 (MCU clock 32199 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=1 fail=0 timeout=0 invalid=0 | eth pass=5 fail=0 timeout=0 invalid=0 | usb pass=4 fail=0 timeout=0 invalid=0 | guard pass=4 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 2 ----
+MCU cal  T=12214 (MCU clock 32194 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164362/164096 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=2 fail=0 timeout=0 invalid=0 | eth pass=10 fail=0 timeout=0 invalid=0 | usb pass=8 fail=0 timeout=0 invalid=0 | guard pass=8 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 3 ----
+MCU cal  T=12211 (MCU clock 32202 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=3 fail=0 timeout=0 invalid=0 | eth pass=15 fail=0 timeout=0 invalid=0 | usb pass=12 fail=0 timeout=0 invalid=0 | guard pass=12 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 4 ----
+MCU cal  T=12208 (MCU clock 32210 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164425/164160 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=4 fail=0 timeout=0 invalid=0 | eth pass=20 fail=0 timeout=0 invalid=0 | usb pass=16 fail=0 timeout=0 invalid=0 | guard pass=16 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 5 ----
+MCU cal  T=12211 (MCU clock 32202 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=5 fail=0 timeout=0 invalid=0 | eth pass=25 fail=0 timeout=0 invalid=0 | usb pass=20 fail=0 timeout=0 invalid=0 | guard pass=20 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 6 ----
+MCU cal  T=12212 (MCU clock 32199 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=6 fail=0 timeout=0 invalid=0 | eth pass=30 fail=0 timeout=0 invalid=0 | usb pass=24 fail=0 timeout=0 invalid=0 | guard pass=24 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 7 ----
+MCU cal  T=12213 (MCU clock 32197 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164362/164096 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=7 fail=0 timeout=0 invalid=0 | eth pass=35 fail=0 timeout=0 invalid=0 | usb pass=28 fail=0 timeout=0 invalid=0 | guard pass=28 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 8 ----
+MCU cal  T=12210 (MCU clock 32204 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=8 fail=0 timeout=0 invalid=0 | eth pass=40 fail=0 timeout=0 invalid=0 | usb pass=32 fail=0 timeout=0 invalid=0 | guard pass=32 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 9 ----
+MCU cal  T=12209 (MCU clock 32207 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164425/164160 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3711/3520 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=9 fail=0 timeout=0 invalid=0 | eth pass=45 fail=0 timeout=0 invalid=0 | usb pass=36 fail=0 timeout=0 invalid=0 | guard pass=36 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 10 ----
+MCU cal  T=12212 (MCU clock 32199 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=10 fail=0 timeout=0 invalid=0 | eth pass=50 fail=0 timeout=0 invalid=0 | usb pass=40 fail=0 timeout=0 invalid=0 | guard pass=40 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 11 ----
+MCU cal  T=12211 (MCU clock 32202 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=11 fail=0 timeout=0 invalid=0 | eth pass=55 fail=0 timeout=0 invalid=0 | usb pass=44 fail=0 timeout=0 invalid=0 | guard pass=44 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 12 ----
+MCU cal  T=12211 (MCU clock 32202 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3711/3520 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=12 fail=0 timeout=0 invalid=0 | eth pass=60 fail=0 timeout=0 invalid=0 | usb pass=48 fail=0 timeout=0 invalid=0 | guard pass=48 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 13 ----
+MCU cal  T=12213 (MCU clock 32197 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164362/164096 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=13 fail=0 timeout=0 invalid=0 | eth pass=65 fail=0 timeout=0 invalid=0 | usb pass=52 fail=0 timeout=0 invalid=0 | guard pass=52 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 14 ----
+MCU cal  T=12211 (MCU clock 32202 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=14 fail=0 timeout=0 invalid=0 | eth pass=70 fail=0 timeout=0 invalid=0 | usb pass=56 fail=0 timeout=0 invalid=0 | guard pass=56 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 15 ----
+MCU cal  T=12212 (MCU clock 32199 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=15 fail=0 timeout=0 invalid=0 | eth pass=75 fail=0 timeout=0 invalid=0 | usb pass=60 fail=0 timeout=0 invalid=0 | guard pass=60 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 16 ----
+MCU cal  T=12208 (MCU clock 32210 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164425/164160 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=16 fail=0 timeout=0 invalid=0 | eth pass=80 fail=0 timeout=0 invalid=0 | usb pass=64 fail=0 timeout=0 invalid=0 | guard pass=64 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 17 ----
+MCU cal  T=12209 (MCU clock 32207 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164425/164160 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=17 fail=0 timeout=0 invalid=0 | eth pass=85 fail=0 timeout=0 invalid=0 | usb pass=68 fail=0 timeout=0 invalid=0 | guard pass=68 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 18 ----
+MCU cal  T=12212 (MCU clock 32199 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=18 fail=0 timeout=0 invalid=0 | eth pass=90 fail=0 timeout=0 invalid=0 | usb pass=72 fail=0 timeout=0 invalid=0 | guard pass=72 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 19 ----
+MCU cal  T=12209 (MCU clock 32207 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164425/164160 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=19 fail=0 timeout=0 invalid=0 | eth pass=95 fail=0 timeout=0 invalid=0 | usb pass=76 fail=0 timeout=0 invalid=0 | guard pass=76 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 20 ----
+MCU cal  T=12212 (MCU clock 32199 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=20 fail=0 timeout=0 invalid=0 | eth pass=100 fail=0 timeout=0 invalid=0 | usb pass=80 fail=0 timeout=0 invalid=0 | guard pass=80 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 21 ----
+MCU cal  T=12210 (MCU clock 32204 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=21 fail=0 timeout=0 invalid=0 | eth pass=105 fail=0 timeout=0 invalid=0 | usb pass=84 fail=0 timeout=0 invalid=0 | guard pass=84 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 22 ----
+MCU cal  T=12212 (MCU clock 32199 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=22 fail=0 timeout=0 invalid=0 | eth pass=110 fail=0 timeout=0 invalid=0 | usb pass=88 fail=0 timeout=0 invalid=0 | guard pass=88 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 23 ----
+MCU cal  T=12211 (MCU clock 32202 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=23 fail=0 timeout=0 invalid=0 | eth pass=115 fail=0 timeout=0 invalid=0 | usb pass=92 fail=0 timeout=0 invalid=0 | guard pass=92 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 24 ----
+MCU cal  T=12210 (MCU clock 32204 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=24 fail=0 timeout=0 invalid=0 | eth pass=120 fail=0 timeout=0 invalid=0 | usb pass=96 fail=0 timeout=0 invalid=0 | guard pass=96 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 25 ----
+MCU cal  T=12213 (MCU clock 32197 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164362/164096 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=25 fail=0 timeout=0 invalid=0 | eth pass=125 fail=0 timeout=0 invalid=0 | usb pass=100 fail=0 timeout=0 invalid=0 | guard pass=100 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 26 ----
+MCU cal  T=12212 (MCU clock 32199 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=26 fail=0 timeout=0 invalid=0 | eth pass=130 fail=0 timeout=0 invalid=0 | usb pass=104 fail=0 timeout=0 invalid=0 | guard pass=104 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 27 ----
+MCU cal  T=12212 (MCU clock 32199 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=27 fail=0 timeout=0 invalid=0 | eth pass=135 fail=0 timeout=0 invalid=0 | usb pass=108 fail=0 timeout=0 invalid=0 | guard pass=108 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 28 ----
+MCU cal  T=12209 (MCU clock 32207 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164425/164160 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=28 fail=0 timeout=0 invalid=0 | eth pass=140 fail=0 timeout=0 invalid=0 | usb pass=112 fail=0 timeout=0 invalid=0 | guard pass=112 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 29 ----
+MCU cal  T=12210 (MCU clock 32204 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=29 fail=0 timeout=0 invalid=0 | eth pass=145 fail=0 timeout=0 invalid=0 | usb pass=116 fail=0 timeout=0 invalid=0 | guard pass=116 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 30 ----
+MCU cal  T=12209 (MCU clock 32207 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164425/164160 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=30 fail=0 timeout=0 invalid=0 | eth pass=150 fail=0 timeout=0 invalid=0 | usb pass=120 fail=0 timeout=0 invalid=0 | guard pass=120 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 31 ----
+MCU cal  T=12212 (MCU clock 32199 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=31 fail=0 timeout=0 invalid=0 | eth pass=155 fail=0 timeout=0 invalid=0 | usb pass=124 fail=0 timeout=0 invalid=0 | guard pass=124 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 32 ----
+MCU cal  T=12210 (MCU clock 32204 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164396/164128 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=32 fail=0 timeout=0 invalid=0 | eth pass=160 fail=0 timeout=0 invalid=0 | usb pass=128 fail=0 timeout=0 invalid=0 | guard pass=128 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 33 ----
+MCU cal  T=12209 (MCU clock 32207 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164425/164160 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=33 fail=0 timeout=0 invalid=0 | eth pass=165 fail=0 timeout=0 invalid=0 | usb pass=132 fail=0 timeout=0 invalid=0 | guard pass=132 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 34 ----
+MCU cal  T=12213 (MCU clock 32197 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164362/164096 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=34 fail=0 timeout=0 invalid=0 | eth pass=170 fail=0 timeout=0 invalid=0 | usb pass=136 fail=0 timeout=0 invalid=0 | guard pass=136 fail=0 timeout=0 invalid=0
+MCU ---- v3 pass 35 ----
+MCU cal  T=12213 (MCU clock 32197 kHz against the FPGA's 12 MHz) stream 33324/33088 cycles -> PASS
+MCU eth  0: 64 bytes +0 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  1: 64 bytes +100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  2: 64 bytes -100 ppm: want 81, got 81 length 64 stream 8240/8032 cycles -> PASS
+MCU eth  3: 1518 bytes -100 ppm: want 81, got 81 length 1518 stream 164362/164096 cycles -> PASS
+MCU eth  4: 64 bytes +0 ppm, a bit flipped: want 82, got 82 length 64 stream 8240/8032 cycles -> PASS
+MCU usb  0: +0 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU usb  1: +2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3616/3424 cycles -> PASS
+MCU usb  2: -2500 ppm: want 81, got 81 bytes 36 SYNC 80 PID 4B stream 3680/3488 cycles -> PASS
+MCU usb  3: +0 ppm, a bit flipped: want 82, got 82 bytes 36 SYNC 80 PID 4B stream 3647/3456 cycles -> PASS
+MCU guard A driven:              want up=0 down=0 SCL=0          , got up=0 down=0 SCL=0 -> PASS
+MCU guard B T0 late, guarded:    want up=1 down=0 SCL=0 LATE=8011, got up=1 down=0 SCL=0 LATE=8011 -> PASS
+MCU guard C flag cleared:        want up=0 down=0 SCL=0 LATE=8010, got up=0 down=0 SCL=0 LATE=8010 -> PASS
+MCU guard D late, T1 guarded:    want up=0 down=0 SCL=0 LATE=8021, got up=0 down=0 SCL=0 LATE=8021 -> PASS
+MCU v3 totals: cal pass=35 fail=0 timeout=0 invalid=0 | eth pass=175 fail=0 timeout=0 invalid=0 | usb pass=140 fail=0 timeout=0 invalid=0 | guard pass=140 fail=0 timeout=0 invalid=0
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s
+MCU v3: no 'S' from the FPGA for 1 s

@@ -1,0 +1,832 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.20 02:57:31 =~=~=~=~=~=~=~=~=~=~=~=
+Loading the v3 board peer (278 words, for a 12 MHz core clock), app built Dec 20 2026 02:57:13.
+PMOD JA now owns UIO[0:7]; start the MCU. A summary follows each pass.
+FPGA ---- v3 pass 1: what the FPGA sent the MCU ----
+FPGA eth  0: status 84, 0 bytes after the SFD
+FPGA eth  1: status 84, 0 bytes after the SFD
+FPGA eth  2: status 84, 0 bytes after the SFD
+FPGA eth  3: status 84, 0 bytes after the SFD
+FPGA eth  4: status 84, 0 bytes after the SFD
+FPGA usb  0: status 82, 36 bytes, SYNC EF PID 7F
+FPGA usb  1: status 84, 0 bytes, SYNC 00 PID 00
+FPGA usb  2: status 84, 0 bytes, SYNC 00 PID 00
+FPGA usb  3: status 84, 0 bytes, SYNC 00 PID 00
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 1 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 2: what the FPGA sent the MCU ----
+FPGA cal  T=12208 cycles: MCU clock 32210 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 2 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 3: what the FPGA sent the MCU ----
+FPGA cal  T=12213 cycles: MCU clock 32197 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 3 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 4: what the FPGA sent the MCU ----
+FPGA cal  T=12210 cycles: MCU clock 32204 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 4 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 5: what the FPGA sent the MCU ----
+FPGA cal  T=12212 cycles: MCU clock 32199 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 5 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 6: what the FPGA sent the MCU ----
+FPGA cal  T=12214 cycles: MCU clock 32194 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 6 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 7: what the FPGA sent the MCU ----
+FPGA cal  T=12211 cycles: MCU clock 32202 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 7 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 8: what the FPGA sent the MCU ----
+FPGA cal  T=12208 cycles: MCU clock 32210 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 8 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 9: what the FPGA sent the MCU ----
+FPGA cal  T=12211 cycles: MCU clock 32202 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 9 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 10: what the FPGA sent the MCU ----
+FPGA cal  T=12212 cycles: MCU clock 32199 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 10 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 11: what the FPGA sent the MCU ----
+FPGA cal  T=12213 cycles: MCU clock 32197 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 11 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 12: what the FPGA sent the MCU ----
+FPGA cal  T=12210 cycles: MCU clock 32204 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 12 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 13: what the FPGA sent the MCU ----
+FPGA cal  T=12209 cycles: MCU clock 32207 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 13 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 14: what the FPGA sent the MCU ----
+FPGA cal  T=12212 cycles: MCU clock 32199 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 14 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 15: what the FPGA sent the MCU ----
+FPGA cal  T=12211 cycles: MCU clock 32202 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 15 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 16: what the FPGA sent the MCU ----
+FPGA cal  T=12211 cycles: MCU clock 32202 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 16 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 17: what the FPGA sent the MCU ----
+FPGA cal  T=12213 cycles: MCU clock 32197 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 17 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 18: what the FPGA sent the MCU ----
+FPGA cal  T=12211 cycles: MCU clock 32202 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 18 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 19: what the FPGA sent the MCU ----
+FPGA cal  T=12212 cycles: MCU clock 32199 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 19 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 20: what the FPGA sent the MCU ----
+FPGA cal  T=12208 cycles: MCU clock 32210 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 20 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 21: what the FPGA sent the MCU ----
+FPGA cal  T=12209 cycles: MCU clock 32207 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 21 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 22: what the FPGA sent the MCU ----
+FPGA cal  T=12212 cycles: MCU clock 32199 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 22 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 23: what the FPGA sent the MCU ----
+FPGA cal  T=12209 cycles: MCU clock 32207 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 23 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 24: what the FPGA sent the MCU ----
+FPGA cal  T=12212 cycles: MCU clock 32199 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 24 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 25: what the FPGA sent the MCU ----
+FPGA cal  T=12210 cycles: MCU clock 32204 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 25 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 26: what the FPGA sent the MCU ----
+FPGA cal  T=12212 cycles: MCU clock 32199 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 26 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 27: what the FPGA sent the MCU ----
+FPGA cal  T=12211 cycles: MCU clock 32202 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 27 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 28: what the FPGA sent the MCU ----
+FPGA cal  T=12210 cycles: MCU clock 32204 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 28 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 29: what the FPGA sent the MCU ----
+FPGA cal  T=12213 cycles: MCU clock 32197 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 29 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 30: what the FPGA sent the MCU ----
+FPGA cal  T=12212 cycles: MCU clock 32199 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 30 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 31: what the FPGA sent the MCU ----
+FPGA cal  T=12212 cycles: MCU clock 32199 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 31 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 32: what the FPGA sent the MCU ----
+FPGA cal  T=12209 cycles: MCU clock 32207 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 32 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 33: what the FPGA sent the MCU ----
+FPGA cal  T=12210 cycles: MCU clock 32204 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 33 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 34: what the FPGA sent the MCU ----
+FPGA cal  T=12209 cycles: MCU clock 32207 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 34 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 35: what the FPGA sent the MCU ----
+FPGA cal  T=12212 cycles: MCU clock 32199 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 35 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 36: what the FPGA sent the MCU ----
+FPGA cal  T=12210 cycles: MCU clock 32204 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 36 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 37: what the FPGA sent the MCU ----
+FPGA cal  T=12209 cycles: MCU clock 32207 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 37 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 38: what the FPGA sent the MCU ----
+FPGA cal  T=12213 cycles: MCU clock 32197 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 38 | framing 0 | other events 0 | stray bytes 0
+FPGA ---- v3 pass 39: what the FPGA sent the MCU ----
+FPGA cal  T=12213 cycles: MCU clock 32197 kHz
+FPGA eth  0: status 81, 64 bytes after the SFD
+FPGA eth  1: status 81, 64 bytes after the SFD
+FPGA eth  2: status 81, 64 bytes after the SFD
+FPGA eth  3: status 81, 1518 bytes after the SFD
+FPGA eth  4: status 82, 64 bytes after the SFD
+FPGA usb  0: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  1: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  2: status 81, 36 bytes, SYNC 80 PID 4B
+FPGA usb  3: status 82, 36 bytes, SYNC 80 PID 4B
+FPGA guard A: UIO7 and UIO2 driven low, the guard names T0 and UIO7
+FPGA guard B: T0 late: UIO7 off the bus, LATE_RD 8011
+FPGA guard C: flag cleared: UIO7 back, LATE_RD 8010
+FPGA guard D: the guard names T1, T0 late: UIO7 stays, LATE_RD 8021
+FPGA totals: passes 39 | framing 0 | other events 0 | stray bytes 0
+
+msfcore FPGA protocol tests
+msf-hil: crc_check_values
+msf-hil: digest crc_check_values 00000000 over 0 steps
+msf-hil: PASS crc_check_values
+msf-hil: boot_parallel_go
+msf-hil: digest boot_parallel_go 6F06A9E1 over 5366 steps
+msf-hil: PASS boot_parallel_go
+msf-hil: boot_bad_crc_then_retry
+msf-hil: digest boot_bad_crc_then_retry 862EFE47 over 6441 steps
+msf-hil: PASS boot_bad_crc_then_retry
+msf-hil: restart_direct_boot
+msf-hil: digest restart_direct_boot 00000000 over 0 steps
+msf-hil: PASS restart_direct_boot
+msf-hil: uart_tx_drift_free
+msf-hil: digest uart_tx_drift_free 0ABF4305 over 28321 steps
+msf-hil: PASS uart_tx_drift_free
+msf-hil: spi_all_modes_full_duplex
+msf-hil: digest spi_all_modes_full_duplex 59777AB7 over 3028 steps
+msf-hil: PASS spi_all_modes_full_duplex
+msf-hil: i2c_write_ack
+msf-hil: digest i2c_write_ack DD4F9735 over 2751 steps
+msf-hil: PASS i2c_write_ack
+msf-hil: i2c_address_nack
+msf-hil: digest i2c_address_nack 5BD5F08B over 861 steps
+msf-hil: PASS i2c_address_nack
+msf-hil: i2c_write_then_read_repeated_start
+msf-hil: digest i2c_write_then_read_repeated_start D52AF778 over 4612 steps
+msf-hil: PASS i2c_write_then_read_repeated_start
+msf-hil: i2c_constrained_random_with_stretching
+msf-hil: digest i2c_constrained_random_with_stretching C9C38CD6 over 22230 steps
+msf-hil: PASS i2c_constrained_random_with_stretching
+msf-hil: usb_ls_tx_packet
+msf-hil: digest usb_ls_tx_packet 8482836A over 930 steps
+msf-hil: PASS usb_ls_tx_packet
+msf-hil: usb_ls_rx_packet
+msf-hil: digest usb_ls_rx_packet FC5D692C over 5104 steps
+msf-hil: PASS usb_ls_rx_packet
+msf-hil: eth_10baset_frame_fcs_tpidl_nlp
+msf-hil: digest eth_10baset_frame_fcs_tpidl_nlp 5C1FC1F0 over 13206 steps
+msf-hil: PASS eth_10baset_frame_fcs_tpidl_nlp
+msf-hil: threads_blink_and_echo
+msf-hil: digest threads_blink_and_echo 10966176 over 5925 steps
+msf-hil: PASS threads_blink_and_echo
+msf-hil: jtag_probe
+msf-hil: digest jtag_probe 94C7AA22 over 48735 steps
+msf-hil: PASS jtag_probe
+msf-hil: onewire_probe
+msf-hil: digest onewire_probe 9B61BEDE over 656147 steps
+msf-hil: PASS onewire_probe
+msf-hil: spi_target_regs
+msf-hil: digest spi_target_regs 5442D1A6 over 12494 steps
+msf-hil: PASS spi_target_regs
+msf-hil: spi_flash
+msf-hil: digest spi_flash 2A95671E over 74606 steps
+msf-hil: PASS spi_flash
+msf-hil: i2c_target_eeprom
+msf-hil: digest i2c_target_eeprom F9690EDB over 49389 steps
+msf-hil: PASS i2c_target_eeprom
+msf-hil: swd_probe
+msf-hil: digest swd_probe 5302E27A over 128709 steps
+msf-hil: PASS swd_probe
+msf-hil: swd_session_model
+    SWD target: DPIDR 2BA01477, AP IDR 24770011, CPUID 410FC241 = Cortex-M4 r0p1
+msf-hil: digest swd_session_model 22C18B7B over 21938 steps
+msf-hil: PASS swd_session_model
+msf-hil: four_threads_fifo
+msf-hil: digest four_threads_fifo D2B8C1E6 over 12005 steps
+msf-hil: PASS four_threads_fifo
+msf-hil: mon_uart_decodes_and_times
+msf-hil: digest mon_uart_decodes_and_times C318CB5B over 10835 steps
+msf-hil: PASS mon_uart_decodes_and_times
+msf-hil: mon_uart_break
+msf-hil: digest mon_uart_break 43B6A583 over 5875 steps
+msf-hil: PASS mon_uart_break
+msf-hil: mon_uart_back_to_back
+msf-hil: digest mon_uart_back_to_back 5C0DB9F5 over 22305 steps
+msf-hil: PASS mon_uart_back_to_back
+msf-hil: mon_i2c_transfers
+msf-hil: digest mon_i2c_transfers CC570C08 over 24766 steps
+msf-hil: PASS mon_i2c_transfers
+msf-hil: mon_i2c_random_legal
+msf-hil: digest mon_i2c_random_legal 8CA80C7A over 26090 steps
+msf-hil: PASS mon_i2c_random_legal
+msf-hil: mon_i2c_protocol_errors
+msf-hil: digest mon_i2c_protocol_errors DE3473E3 over 13669 steps
+msf-hil: PASS mon_i2c_protocol_errors
+msf-hil: mon_i2c_single_faults
+msf-hil: digest mon_i2c_single_faults 45D870BD over 95961 steps
+msf-hil: PASS mon_i2c_single_faults
+msf-hil: mon_i2c_fast_master
+msf-hil: digest mon_i2c_fast_master BD16ADA9 over 40086 steps
+msf-hil: PASS mon_i2c_fast_master
+msf-hil: mon_i2c_long_low
+msf-hil: digest mon_i2c_long_low 1E2E5B4B over 75905 steps
+msf-hil: PASS mon_i2c_long_low
+msf-hil: mon_spi_modes
+msf-hil: digest mon_spi_modes 83B346B0 over 38260 steps
+msf-hil: PASS mon_spi_modes
+msf-hil: mon_spi_limits
+msf-hil: digest mon_spi_limits 00DE25FD over 22428 steps
+msf-hil: PASS mon_spi_limits
+msf-hil: mon_spi_errors
+msf-hil: digest mon_spi_errors F6111345 over 6475 steps
+msf-hil: PASS mon_spi_errors
+msf-hil: bridge_modes
+msf-hil: digest bridge_modes DF4A935C over 75668 steps
+msf-hil: PASS bridge_modes
+msf-hil: fw_logic_analyzer
+msf-hil: digest fw_logic_analyzer F20015CF over 8895 steps
+msf-hil: PASS fw_logic_analyzer
+msf-hil: ps2_device_types_scancodes
+msf-hil: digest ps2_device_types_scancodes 31D4AAE7 over 60885 steps
+msf-hil: PASS ps2_device_types_scancodes
+msf-hil: ps2_device_answers_commands
+msf-hil: digest ps2_device_answers_commands 213AC4DF over 62005 steps
+msf-hil: PASS ps2_device_answers_commands
+msf-hil: ps2_device_host_inhibit
+msf-hil: digest ps2_device_host_inhibit DA5C0633 over 14645 steps
+msf-hil: PASS ps2_device_host_inhibit
+msf-hil: can_receive_and_ack
+msf-hil: digest can_receive_and_ack 60BA28B9 over 290005 steps
+msf-hil: PASS can_receive_and_ack
+msf-hil: can_transmit
+msf-hil: digest can_transmit E1CD77E9 over 150485 steps
+msf-hil: PASS can_transmit
+msf-hil: can_arbitration_and_no_ack
+msf-hil: digest can_arbitration_and_no_ack 5F18884A over 549770 steps
+msf-hil: PASS can_arbitration_and_no_ack
+msf-hil: fault_uart_knobs
+msf-hil: digest fault_uart_knobs BBC2EE4E over 8632 steps
+msf-hil: PASS fault_uart_knobs
+msf-hil: fault_uart_tolerance_sweep
+msf-hil: digest fault_uart_tolerance_sweep 9B61934E over 66381 steps
+msf-hil: PASS fault_uart_tolerance_sweep
+msf-hil: fault_i2c_knobs
+msf-hil: digest fault_i2c_knobs 1EBF4437 over 3104 steps
+msf-hil: PASS fault_i2c_knobs
+msf-hil: fault_spi_knobs
+msf-hil: digest fault_spi_knobs CAB6341D over 19540 steps
+msf-hil: PASS fault_spi_knobs
+msf-hil: fw_ws2812
+msf-hil: digest fw_ws2812 43157C60 over 1761 steps
+msf-hil: PASS fw_ws2812
+msf-hil: filter_removes_short_pulses
+msf-hil: digest filter_removes_short_pulses 830AA78A over 655 steps
+msf-hil: PASS filter_removes_short_pulses
+msf-hil: filter_every_pin
+msf-hil: digest filter_every_pin AB267CDF over 5240 steps
+msf-hil: PASS filter_every_pin
+msf-hil: filter_delay
+msf-hil: digest filter_delay 5DCC4E99 over 165 steps
+msf-hil: PASS filter_delay
+msf-hil: filter_uart_spikes
+msf-hil: digest filter_uart_spikes 57134E66 over 10350 steps
+msf-hil: PASS filter_uart_spikes
+msf-hil: rx_manchester_frames_jitter
+msf-hil: digest rx_manchester_frames_jitter 0E683547 over 3428 steps
+msf-hil: PASS rx_manchester_frames_jitter
+msf-hil: rx_manchester_loopback
+msf-hil: digest rx_manchester_loopback EBDEFD63 over 1455 steps
+msf-hil: PASS rx_manchester_loopback
+msf-hil: debug_view_reads_state
+msf-hil: digest debug_view_reads_state E2D0AA7D over 151 steps
+msf-hil: PASS debug_view_reads_state
+msf-hil: debug_view_pc_in_bank1
+msf-hil: digest debug_view_pc_in_bank1 9F6E55EC over 47 steps
+msf-hil: PASS debug_view_pc_in_bank1
+msf-hil: debug_mode_off_without_strap
+msf-hil: digest debug_mode_off_without_strap 584FF8AF over 89 steps
+msf-hil: PASS debug_mode_off_without_strap
+msf-hil: debug_single_step
+msf-hil: digest debug_single_step EF707C5E over 67 steps
+msf-hil: PASS debug_single_step
+msf-hil: debug_view_page1
+msf-hil: digest debug_view_page1 A03183E5 over 138 steps
+msf-hil: PASS debug_view_page1
+msf-hil: tmo_per_thread
+msf-hil: digest tmo_per_thread ADA6DA06 over 255 steps
+msf-hil: PASS tmo_per_thread
+msf-hil: cap_sample_mode
+msf-hil: digest cap_sample_mode 8BC766B0 over 6898 steps
+msf-hil: PASS cap_sample_mode
+msf-hil: cap_divisor_sizes
+msf-hil: digest cap_divisor_sizes 263FC14A over 39230 steps
+msf-hil: PASS cap_divisor_sizes
+msf-hil: cap_pretrigger_ring
+msf-hil: digest cap_pretrigger_ring CD1C48FB over 3273 steps
+msf-hil: PASS cap_pretrigger_ring
+msf-hil: cap_edge_vs_level
+msf-hil: digest cap_edge_vs_level 5C5E1281 over 9010 steps
+msf-hil: PASS cap_edge_vs_level
+msf-hil: cap_change_mode
+msf-hil: digest cap_change_mode 854DB44E over 6098 steps
+msf-hil: PASS cap_change_mode
+msf-hil: cap_ui_pins
+msf-hil: digest cap_ui_pins 5AEAFAE6 over 3273 steps
+msf-hil: PASS cap_ui_pins
+msf-hil: cap_never_changes_core_timing
+msf-hil: digest cap_never_changes_core_timing 07496054 over 6081 steps
+msf-hil: PASS cap_never_changes_core_timing
+msf-hil: cap_overflow_flag
+msf-hil: digest cap_overflow_flag 036CDA3C over 676 steps
+msf-hil: PASS cap_overflow_flag
+msf-hil: 67 of 67 tests passed
+ALL PASSED
