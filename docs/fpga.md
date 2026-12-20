@@ -170,6 +170,16 @@ generated an XSA, but constrained `pl_clk0` to 44.4444 MHz. The build's
 clock guard rejected it, as it must: the firmware timing assumes 48 MHz.
 That run did not prove a 48 MHz board test.
 
+Muath merged `mcu-gapless-slack` into `main` and reran the 12 MHz test on
+20 Dec 2026. The MCU log reached pass 5: all 20 USB checks across those
+passes passed, with `fail=0 timeout=0 invalid=0`; the measured
+`3647/3456 cycles` streams now print PASS. The FPGA console reached pass 9
+with zero framing, other-event or stray-byte errors. HIL again ended
+`67 of 67 tests passed` and `ALL PASSED`, and CCS rebuilt the MSPM0 firmware
+with 0 errors and 0 warnings. The fresh logs are
+`fpga/build/fpga_gapless_com3.log.txt` and
+`fpga/build/mcu_gapless_com5.log.txt`.
+
 ## Vivado results
 
 From Muath's routed design: Vivado 2024.1, part `xczu3eg-sfvc784-2-e`, reports

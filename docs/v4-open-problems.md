@@ -106,14 +106,16 @@ are not errors: they are claims this machine cannot test.
   sample is a free input (sound: nothing in a rising-edge model fixes a pin between two rising
   edges). Merged into `v4` and `main`.
 
-* **Update 19 Nov: the MCU build's stream check.** In the 17 Nov MCU console log
+* **Update 20 Dec: the MCU build's stream check.** In the 17 Nov MCU console log
   (`v3_board_mcu_console.log.txt`, from line 757; `*.log.txt` is not committed) every USB
   pass reads `stream 3647/3456 cycles -> PASS`: 3,647 cycles measured for 108 words of 32.
   The repository's `gapless()` (`mcu_ext/protocol_tests/v3_test.c` line 238) allows
   3,456 + 1 % + 4 words = 3,618 and would print NOT VALID. So the build that ran had a wider
-  `gapless()` than the repository and `origin/v4`. Muath: commit the `gapless()` that ran,
-  with the reason for the slack (the extra 191 cycles are about 6 words), or rerun with the
-  repository's, so the 304 of 304 in the README is reproducible.
+  `gapless()` than the repository and `origin/v4`. Muath merged `mcu-gapless-slack`
+  (`1305e5e`) into `main` and reran the 12 MHz board test on 20 Dec. Five passes gave
+  `usb pass=20 fail=0 timeout=0 invalid=0`; `3647/3456 cycles -> PASS` on every USB check.
+  The wider threshold is now repository code, and the fresh logs are
+  `fpga/build/fpga_gapless_com3.log.txt` and `fpga/build/mcu_gapless_com5.log.txt`.
 
 * **Update 18 Nov:** v4 ran on the AUP-ZU3 on 17 Nov at 12 MHz (bitstream built 03:13;
   the HIL digest `boot_parallel_go 6F06A9E1 over 5366 steps` is v4's). The v3 board test

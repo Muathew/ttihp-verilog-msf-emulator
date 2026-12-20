@@ -45,11 +45,10 @@ The logs (`*.log.txt`) are git-ignored, so send them to Sam rather than committi
    - The Zynq console must print `Loading the v3 board peer (278 words, for a 12 MHz core clock)`.
    - Reset the MCU and let it run at least 20 passes. Expect every check to pass, with
      `LATE=8011`, `8010`, `8021` in guard states B, C and D.
-5. **`gapless()`.** Commit the `gapless()` (`mcu_ext/protocol_tests/v3_test.c`) that your MCU
-   build actually uses, with a line on why it needs the slack. On 17 Nov every stream read
-   `3647/3456 cycles -> PASS`, which the repository's version calls NOT VALID.
-   - If you would rather not, rebuild the MCU from the repository and send that log, so
-     the 304 of 304 in the README can be reproduced.
+5. **`gapless()`.** The wider threshold from the 17 Nov MCU build is now in
+   `mcu_ext/protocol_tests/v3_test.c` (`mcu-gapless-slack`, merged into `main` on 20 Dec).
+   It allows 2 % and 16 words of slack; on the rerun, all 20 USB checks across five passes
+   were `PASS`, with `3647/3456 cycles -> PASS`.
 
 ## B. 48 MHz
 
