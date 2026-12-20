@@ -156,6 +156,20 @@ both ends on all 148 passes, from pass 1, and the FPGA counted no bad bytes.
 Vivado reports timing met at that clock inside the FPGA (below).
 [`external-mcu_testing.md`](../external-mcu_testing.md) has the details.
 
+Muath rebuilt `main` at `c0a18e5` on 19 Dec 2026. Vivado 2024.1 produced the
+12 MHz XSA with WNS +40.606 ns and WHS +0.004 ns. Vitis built and deployed
+the `mcu_v3` app and the 67-test HIL app; HIL ended `67 of 67 tests passed`
+and `ALL PASSED`. CCS built the MSPM0 firmware with 0 errors and 0 warnings,
+then flashed it. The FPGA/MCU v3 run reached pass 265 with no framing, other
+event or stray-byte errors, and the MCU reached pass 169; calibration,
+Ethernet and guard checks passed. The current repository `gapless()` marked
+the USB checks NOT VALID, so the USB result remains unresolved.
+
+The same rebuild also tried `--mhz 48`. Vivado completed the design and
+generated an XSA, but constrained `pl_clk0` to 44.4444 MHz. The build's
+clock guard rejected it, as it must: the firmware timing assumes 48 MHz.
+That run did not prove a 48 MHz board test.
+
 ## Vivado results
 
 From Muath's routed design: Vivado 2024.1, part `xczu3eg-sfvc784-2-e`, reports

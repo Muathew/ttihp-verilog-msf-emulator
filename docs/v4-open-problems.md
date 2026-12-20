@@ -159,7 +159,10 @@ are not errors: they are claims this machine cannot test.
   in [board-run-v4.md](board-run-v4.md), with `fpga/ps/build_platform.py` for the
   platform step that went wrong on 14 Nov. Not checked here: whether Vivado accepts the
   DPLL as `pl_clk0`'s source, and the platform script, which has not run on a Vitis
-  install.
+  install. **19 Dec:** Muath tested the 48 MHz build on `main` at `c0a18e5`. Vivado
+  accepted the build and generated an XSA, but constrained `pl_clk0` to 44.4444 MHz;
+  `build.tcl` rejected it because the firmware timing assumes 48 MHz. This is a build
+  result, not a board run above 12 MHz.
 * `firmware/spi_flash.s` moved its store to SRAM 1536-2047 (`v4-bugs.md` F1). Two things use
   it. The gate-level `test/test_gl_firmware.py::test_gl_spi_flash` (it now preloads at
   `FLASH` from `test_targets.py`) **passed on 15 Nov** on the 8x4 netlist. Not run here: the FPGA's C test
