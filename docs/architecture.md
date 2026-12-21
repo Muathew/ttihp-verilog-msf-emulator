@@ -99,5 +99,6 @@ timing is a property the ISA states and a tool checks, and a missed deadline is 
 
 Honestly, in [`envelope.md`](envelope.md) and [`verification.md`](verification.md) ("What is not
 validated yet"): nothing has run on silicon; the other end of every bus but one is a model we wrote;
-v4's formal properties are written but not yet run by a solver; the layout of v4 on 8x4 is not yet
-hardened.
+no board run has been faster than 12 MHz, though the layout signs off at 50 MHz; and six of the
+controller's formal assertions, and the top level's, are proved to 16 cycles from reset, not for all
+time.

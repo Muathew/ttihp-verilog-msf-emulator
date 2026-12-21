@@ -131,7 +131,7 @@ A mutant stops at its first counterexample, so the cheap targets go first
 (controller, capture module, top level).
 
 **For all time, v4.** Two ways. `--prove` runs ABC `pdr` on each assertion on its own: on
-v4's controller (18 Nov, CI 44363125574, an hour) it proved 68 of the 86 assertions; F17's
+v4's controller (18 Nov, CI 44363125574, an hour; [no longer on GitHub](#ci-runs-that-can-no-longer-be-opened)) it proved 68 of the 86 assertions; F17's
 twelve per-thread assertions, F3's five timeout assertions and F8's one were open when the
 hour ran out, with no counterexample. `--block F17` (23 Nov, on every push) proves F17's
 block alone. The runner removes every other assertion by source line, from the `// F17`
@@ -224,7 +224,7 @@ the core one clock at a time and C ports of the protocol models act as the
 other end of each bus. In simulation the C runs against the RTL through the
 same EMIO interface (`python fpga/tests/run_ps_hil.py`): 67 tests pass. On the
 AUP-ZU3 board itself the first 14 passed on 23 Oct 2026, and all 67 in a later
-run, after 29 Oct. Each test prints an execution digest, a CRC-32 of every core
+run, after 29 Oct; with v4, all 67 on 19 and 20 Dec. Each test prints an execution digest, a CRC-32 of every core
 cycle's pins as the PS saw them; it does not depend on the PS's speed (the same
 at 2 and 7 PL clocks per GPIO access), so a board log can be compared with the
 simulation's test by test. That run's full log was not kept, but a screenshot
@@ -365,6 +365,13 @@ before extraction uses 1.95 times the tech LEF's capacitance (`LAYERS_RC` in `sr
 because extraction gives 0.18 fF/µm against the LEF's 0.092, with timing-driven placement and
 repair after global routing turned on. Without the calibration the tools saw no setup problem
 at 18 ns and the routed slow corner missed 20 ns by 0.02 ns (CI 44379389831).
+
+#### CI runs that can no longer be opened
+
+GitHub answers "Not Found" for the 11 CI runs of 15 to 20 Nov 2026 that these documents cite
+(ids 43740378700 to 44821883241; checked 21 Dec). Their numbers were read from the runs' own logs
+at the time and are kept as history. Nothing current rests on them: the layout, its sign-off and
+its gate-level runs are those of the table above.
 
 **Design repair** (repair again after global routing, wires at most 300 µm,
 30 % margin on slew and capacitance) is in `src/config.json` from 28 Oct.
@@ -567,7 +574,7 @@ change behaviour.
 | The RTL implements `isa.md` | an independent Python model, RTL and model compared on every issue of 80 random programs per run (§2); every instruction checked by hand-derived tests (§4) |
 | No skipped, repeated or spurious instructions, for any program | formal properties F1-F7 with free memory and pins, all `cover()` points reached; the v1 bugs reinjected are caught (§3). On the controller F1, F2, F4-F6 hold for all time (PDR) |
 | Bit timing is exact and drift free | `test_core` cycle costs; `test_firmware` and `test_faults` measure edges at the pins (UART bits exactly `BIT` cycles for a whole message) |
-| No firmware deadline is ever missed, on any path | `tools/msf_timing.py` (§6b): every `WAIT_CMP` in the firmware issues at least 9 cycles before its target; rejects a too-fast UART. Compared with the ISA model for `uart_tx.s` only (1 of 29 deadlines): the model has no SERDES (`plan.md` §7.1) |
+| No firmware deadline is ever missed, on any path | `tools/msf_timing.py` (§6b): every `WAIT_CMP` in the firmware issues at least 9 cycles before its target; rejects a too-fast UART. Each firmware test also checks every deadline it reaches on the RTL, with its real peer: 185 of 185 in CI (21 Dec) |
 | A missed `WAIT_CMP` deadline is never silent | `WAIT_CMP` with a passed target releases at once with Z=1 and sets LATE (isa.md §5): `test_wait_cmp_late_boundaries` (0 and 255 cycles behind are late, 256 behind and 1 ahead are not), `test_late_flags_per_thread`; formal F10, F11 and mutant B4 (§3); random programs with late targets, RTL == model (§2). Not covered: a TX engine that runs out of words keeps its last level with no flag (`test_tx_underrun_is_silent`), so firmware timed by the engine has to keep it fed |
 | UART, SPI, I2C, USB LS, 10BASE-T TX run as firmware | `test_firmware` against independent decoders and device models; the same checks in C on the AUP-ZU3 board, among its 67 C tests, all passing (§5) |
 | Running free at 12 MHz on the FPGA, the core takes UART, I2C and SPI traffic from a real LP-MSPM0G3519 | On the AUP-ZU3 with firmware v3 (§5, 6 Nov): UART, SPI and I2C pass at both ends on all 148 passes, and the on-chip logic analyser showed a correct pass on the wires ([`external-mcu_testing.md`](../external-mcu_testing.md)). Vivado reports timing met at that clock inside the FPGA: setup +74.354 ns, hold +0.012 ns, pins not timed ([`fpga.md`](fpga.md#vivado-results)) |
@@ -578,11 +585,11 @@ change behaviour.
 | The SPI monitor decodes SCK periods of 28 cycles in a byte, 36 between bytes, all modes | `test_mon_spi_limits` at those values |
 | The two threads cooperate without locks (UART in, SPI out) | `test_bridge`, all SPI modes |
 | Up to four threads run in a fixed rotation; a thread's slots depend only on which threads run, and a thread that uses no shared engine runs the same whatever the others do | `test_threads` four-thread tests and `test_t0_timing_independent_of_t1`; `test_random_four_threads` (RTL == model on every issue, the running set changing at random); formal F1-F6, F4 for four threads, and F13 (with its mutant). The limit, found 8 Nov: the TX, RX and CRC engines are shared, so waiting on one depends on the other threads (`test_shared_engine_wait_depends_on_other_thread`: 22 cycles, or 42 while another thread uses the CRC) |
-| An edge leaves the chip on its cycle or not at all, whatever the threads do (v4) | `test_timed_pins`: with one to four threads (one stalled, one loading) an `AT` write changes the pad in cycle T+1 exactly; the reply to an input edge is exactly `delta` cycles after it for every edge phase; a time that has passed is refused with Z = 1 and LATE and no pin changes. Formal F17 (not run: `v4-open-problems.md`); RTL == model on random programs with timed windows and on a four-events-in-one-cycle program; the deadline checker certifies a reply with room and refuses one without |
+| An edge leaves the chip on its cycle or not at all, whatever the threads do (v4) | `test_timed_pins`: with one to four threads (one stalled, one loading) an `AT` write changes the pad in cycle T+1 exactly; the reply to an input edge is exactly `delta` cycles after it for every edge phase; a time that has passed is refused with Z = 1 and LATE and no pin changes. Formal F17, proved for all time for every program on every push (§3); RTL == model on random programs with timed windows and on a four-events-in-one-cycle program; the deadline checker certifies a reply with room and refuses one without |
 | Two threads can use a TX, RX and CRC engine each, so one's timing does not depend on the other's (v4) | `test_engine_sets`: two UARTs from two threads decoded at the pins, two CRC units independent, `STAT` and `TX_WAIT` per set; `test_random_*` with T1 on CRC set 1, RTL == model. Plan 7.13's caveat on shared engines no longer applies to threads on different sets |
 | The chip can be an SPI slave on the master's clock, in every mode, at 6 cycles a bit transmit and 2 receive (v4) | `test_engine_options`: all four modes against a bus-master model, bytes through the RX engine and MISO sampled at the master's edge; limits measured (RX 2, TX 6 cycles a bit in zero-delay simulation, 8 with a cycle of margin) |
 | HDLC and CAN framing's bit stuffing, with errors, run on the engines (v4) | `test_engine_options` against a stuffing reference: TX for both kinds and several n, RX round trip, E_STUFF on a violation, E_FRAME on a bad stop bit, E_UNDER for a stream that runs dry |
-| The reset releases every flop on one clock edge; the pads never glitch when an engine takes a pin (v4) | `test_v4_fixes` (release at any phase, asserted with no clock edge, pads equal the old combinational expressions every cycle); formal F18 (not run); gate-level simulation with delays: not done (needs the hardened netlist) |
+| The reset releases every flop on one clock edge; the pads never glitch when an engine takes a pin (v4) | `test_v4_fixes` (release at any phase, asserted with no clock edge, pads equal the old combinational expressions every cycle); formal F18, to depth 16 in CI, with its planted bug caught (§3); the gate-level tests with the layout's delays (§7) |
 | The hardware FIFO hands words between threads in order, one instruction each way, and never overfills | `test_threads.test_fifo_between_threads`, `test_isa_v2` FIFO tests, formal F8, the random differential test (§2) |
 | The RX engine receives Manchester, re-locking after each frame | `test_rx_manchester_frames_jitter` (+-2 % rate, +-1 cycle jitter), `test_rx_manchester_loopback` |
 | The glitch filter removes pulses shorter than its length, delays the rest by exactly that, and leaves unfiltered pins alone | `test_filter_removes_short_pulses`, `test_filter_delay`, `test_filter_uart_spikes` |

@@ -4,6 +4,10 @@ For Muath, for the next session on the AUP-ZU3 with the LP-MSPM0G3519. It runs `
 signed off (fine mode and the boot ROM's registered address are new since the 17 Nov
 bitstream), first at 12 MHz, then at 48 MHz. Part C is optional.
 
+**Outcome (19-20 Dec):** part A is done at 12 MHz, HIL 67 of 67 and the board test with every
+USB check passing. Part B is still to do: the 48 MHz build's `pl_clk0` came out at 44.4444 MHz and
+the script refused it ([fpga.md](fpga.md)).
+
 What it should show, against the 17 Nov run:
 
 | | 17 Nov | This run |

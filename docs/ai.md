@@ -44,7 +44,7 @@ something independent of it:
 | Firmware | device models written from the protocol standards (PS/2, IEEE 1149.1, ADIv5, CAN 2.0, Maxim 1-Wire, 25xx flash, I2C, SPI, USB, Ethernet), not from the firmware; and the static deadline check (§6b), itself cross-checked against the ISA model |
 | The deadline checker | the ISA model (every observed `WAIT_CMP` must fall in the computed range) and a program that must be rejected |
 | `msfc`, the compiler (v4) | its own reference interpreter, written from the language's semantics and not from the code generator, on 120 random programs (variables and every change of the pins, in order); the deadline checker run on the compiler's own output; programs that must be refused, with their lines (`test/test_msfc.py`) |
-| The timed pins and the engine options (v4) | directed tests that measure the pins in cycles, the model against the RTL on random timed windows, and the planted bugs of `formal/run_formal.py`. **The formal properties have not been run**, and the specification, model and RTL were written by one session in a row: see §3's last v4 row |
+| The timed pins and the engine options (v4) | directed tests that measure the pins in cycles, the model against the RTL on random timed windows, and the planted bugs of `formal/run_formal.py`. The formal properties first ran on 12 Nov, in CI, and one of them was wrong (F6, `v4-bugs.md` V1). The specification, model and RTL were written by one session in a row: see §3's last v4 row |
 | Physical design | LibreLane's DRC, LVS and antenna checks, Tiny Tapeout's precheck, the gate-level test, and reading the timing reports rather than the badge |
 | Claims in the docs | `verification.md` §9 maps each claim to the test that backs it, and lists what is not validated |
 

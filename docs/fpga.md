@@ -30,7 +30,7 @@ cycle at a time. The core is held in reset until the PS releases it.
 |---|---|
 | `fpga/rtl/sources.f` | the FPGA source list |
 | `fpga/rtl/aup_zu3_io.v` | board wrapper: pin ownership, reset, step mode, EMIO |
-| `fpga/rtl/tt_um_msf_sram.v` | 1024 x 16 inferred block RAM instead of the two IHP macros (same ports, registered reads, read-data hold) |
+| `fpga/rtl/tt_um_msf_sram.v` | 2048 x 16 inferred block RAM instead of the four IHP macros (same ports, registered reads, read-data hold) |
 | `fpga/rtl/tt_um_msf_bootrom.v` | boot ROM with the 128 words pasted in (no `include`) |
 | `fpga/rtl/*` (others) | byte-identical copies of `src/` |
 | `fpga/board/constraints/msf_aup_zu3.xdc` | switch, button, LED and PMOD JA pins |
@@ -76,8 +76,9 @@ the end if timing is not met.
 `fpga/build/vivado_48mhz`: `pl_clk0` then comes from the PS's DPLL (1200 MHz)
 ÷ 25, exactly 48 MHz, because the IOPLL that makes the 12 MHz (1500 MHz ÷ 125)
 can only give 48.39 or 46.88. The script reads back the clock Vivado constrains
-and stops if it is not the one asked for. Not yet built: the first 48 MHz build is
-part B of [board-run-v4.md](board-run-v4.md). After any new XSA, make the Vitis
+and stops if it is not the one asked for. **It stopped on 19 Dec:** Vivado gave
+44.4444 MHz (below), so there is no 48 MHz bitstream yet; the steps for one are part B
+of [board-run-v4.md](board-run-v4.md). After any new XSA, make the Vitis
 platform again (`vitis -s fpga/ps/build_platform.py`): the apps' scripts reuse the
 platform, and the bitstream Vitis programs is the one inside it. Expected size: about 3,400 LUTs, 1,700
 flip-flops and one RAMB18 for the core (Yosys `synth_xilinx` estimate), a

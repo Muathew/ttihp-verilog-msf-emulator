@@ -35,7 +35,7 @@ generic building blocks that firmware composes into protocols.
 | Pins | `uio[7:0]` with per-bit set/clear/toggle/write of OUT and OE (open drain = OE), `uo_out[7:0]` written by firmware, `ui_in[7:0]` readable; all inputs pass a 2-flip-flop synchroniser; an optional glitch filter per `uio` pin removes pulses shorter than 1-15 cycles |
 | Identity (v4) | `ESEL #6` then `PR`: chip ID `MS`, ISA version, capability bits, and the high half of a 32-bit cycle counter; a v2.2 or v3 chip reads 0, so a host tool can tell the generations apart |
 | Clock | up to 50 MHz in every corner (signed off at 20 ns, slow corner 1.08 V 125 °C included, with 2.27 ns to spare there); `info.yaml` asks for 48 MHz, USB full speed at 4 cycles a bit. The demos run at 12 or 20 MHz (`docs/verification.md` §7) |
-| Power | about 1.8-2.1 mW at 12.5 MHz (typical corner, estimated from the routed netlist with a gate-level workload; `docs/verification.md` §7b) |
+| Power | about 1.8-2.1 mW at 12.5 MHz (v2.2, typical corner, estimated from the routed netlist with a gate-level workload; `docs/verification.md` §7b) |
 
 ### Timing model (what makes bit-banging exact)
 
@@ -148,7 +148,7 @@ parallel or UART loader; it runs against the RTL in simulation, not yet on a boa
    and high, SCK high and low.
 
 4. In simulation: `cd test && make` (or `python run_tests.py --all` on
-   Windows) runs 330 cocotb tests including a random differential check of
+   Windows) runs 331 cocotb tests including a random differential check of
    the RTL against an independent ISA model; `python formal/run_formal.py`
    runs the formal properties; `python tools/mutation.py` measures how many
    seeded RTL faults the tests catch (37 of 40; the three left cannot change behaviour).
@@ -159,4 +159,4 @@ parallel or UART loader; it runs against the RTL in simulation, not yet on a boa
 * Pull-up resistors (e.g. 4.7 kOhm) for I2C on `uio[5]`/`uio[6]`.
 * USB low speed: 1.5 kOhm pull-up on D- (device side) and series resistors.
 * 10BASE-T: TD+/TD- through a resistor network into an Ethernet magnetics
-  module (transmit only).
+  module; to receive, a comparator that turns the line into one logic level for an RX pin.

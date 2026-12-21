@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 """Check a hardened run's SRAM power integration (docs/sram-power-integration.md).
 
-Run with OpenROAD's Python, e.g. from the LibreLane image:
+Run with OpenROAD's Python, e.g. from the LibreLane image (<version>: FLOW_VERSION in the
+run's pdk.json; 3.1.0rc1 since 8 Dec 2026):
 
-    docker run --rm -v $PWD:$PWD -w $PWD ghcr.io/librelane/librelane:3.1.0.dev4 \
+    docker run --rm -v $PWD:$PWD -w $PWD ghcr.io/librelane/librelane:<version> \
         openroad -python -exit tools/sram_pdn_check.py runs/<tag>/final/odb/tt_um_msf.odb \
         [runs/<tag>/NN-openroad-detailedrouting/tt_um_msf.drc]
 
