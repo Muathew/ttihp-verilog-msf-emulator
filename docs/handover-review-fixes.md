@@ -34,8 +34,9 @@ Their files are deleted about 4 Jan, before the 18 Jan deadline, so download wha
 ## If both pass
 
 1. **Check the IR-drop report itself.** `gh run download 50908042888 -n GDS_logs -D gds_logs`, then
-   look in `gds_logs/runs/wokwi/*irdropreport/` for `VPWR` and `VGND`. There must be no `PSM-0043`
-   or `PSM-0069`, and the step must be there at all.
+   look in `gds_logs/runs/wokwi/*irdropreport/` for `VPWR` and `VGND`. The step must be there,
+   with no `PSM-0038` (unconnected), `PSM-0043` (shorted) or `PSM-0069` in it. The `PSM-0038`
+   warnings in the earlier `generatepdn` step are normal: the SRAM stripes are drawn after it.
 2. **Read the numbers.** The `checks / signoff` job prints slack in every corner. The rest is in
    `gds_logs/runs/wokwi/final/metrics.csv`. For comparison, the last run on `main` (50721837225):
 
@@ -77,5 +78,5 @@ Sam agreed to one GDS run on this branch, and this is it. Agree a second one wit
 * A board run at 48 MHz. The PS gave 44.4444 MHz; a clock wizard (MMCM) from a 100 MHz PL clock,
   times 12 and divided by 25, gives exactly 48. Not tried.
 * A v4 tag, and new protocols drawn at random for the tagged chip (plan-v4 §9).
-* The missing evidence of 15 to 20 Nov: the 11 runs GitHub no longer has are listed in
+* The missing evidence of 15 to 20 Nov: what happened to the 11 runs GitHub no longer has is not known. See
   [`verification.md`](verification.md#ci-runs-that-can-no-longer-be-opened).
