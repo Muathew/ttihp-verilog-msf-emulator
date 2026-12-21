@@ -565,4 +565,52 @@
     });
   });
   renderFormal();
+
+  // --------------------------------------------------------------------------
+  // 11. Interactive 3D GDS Viewer (Tiny Tapeout WebGL, lazy-loaded on click)
+  // --------------------------------------------------------------------------
+  const gdsLoad = document.getElementById("gds3d-load");
+  const gdsOpen = document.getElementById("gds3d-open");
+  const gdsWrap = document.getElementById("gds3d-frame-wrap");
+  const gdsFrame = document.getElementById("gds3d-frame");
+  const gdsStatus = document.getElementById("gds3d-status");
+  if (gdsLoad && gdsOpen && gdsWrap && gdsFrame) {
+    const isHttp = location.protocol === "http:" || location.protocol === "https:";
+    let viewerUrl = "https://muathew.github.io/ttihp-verilog-msf-emulator/";
+    const setViewer = (pdk, oasUrl) => {
+      viewerUrl = `https://gds-viewer.tinytapeout.com/?pdk=${encodeURIComponent(pdk)}&model=${encodeURIComponent(oasUrl)}`;
+      gdsOpen.href = viewerUrl;
+    };
+    if (isHttp) {
+      const oasUrl = new URL("../../tinytapeout.oas", location.href).href;
+      setViewer("ihp-sg13cmos5l", oasUrl);
+      fetch("../../results.json")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          const pdk = data && data.layout && data.layout.pdk;
+          if (pdk) {
+            setViewer(pdk, oasUrl);
+            if (gdsStatus) gdsStatus.textContent = `Ready: ${pdk} · loads ../../tinytapeout.oas inside Tiny Tapeout's WebGL 3D viewer.`;
+          }
+        })
+        .catch(() => {
+          if (gdsStatus) gdsStatus.textContent = "Note: if tinytapeout.oas is not yet deployed alongside this site, deploy pages.yaml with gds_run to enable the inline 3D model.";
+        });
+    } else if (gdsStatus) {
+      gdsStatus.textContent = "Opened via file:// — WebGL requires an HTTP URL to tinytapeout.oas. Click Open Fullscreen to launch the deployed GitHub Pages 3D viewer.";
+      gdsLoad.disabled = true;
+      gdsLoad.textContent = "Needs HTTP / Pages";
+    }
+    gdsLoad.addEventListener("click", () => {
+      if (!isHttp) return;
+      if (gdsWrap.hidden) {
+        if (!gdsFrame.src) gdsFrame.src = viewerUrl;
+        gdsWrap.hidden = false;
+        gdsLoad.textContent = "Hide 3D GDS View";
+      } else {
+        gdsWrap.hidden = true;
+        gdsLoad.textContent = "Load 3D GDS View";
+      }
+    });
+  }
 })();

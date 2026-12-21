@@ -15,6 +15,7 @@ The README is one screen; this is the rest of the map.
 | `tools/` | `msf_boot.py` host loader, `msf_timing.py` deadline checker, `msfc.py` the timing-first language, `check_signoff.py` sign-off check, `mutation.py` mutation score, `gds_metrics.py` hardening table, `synth_check.py` area pre-check, `devsim.py` run a program against its test's device on the ISA model, `sram_pdn_check.py` SRAM rails, stranded cells and shorts over the macros on a hardened ODB, `ci_replay/` replay a CI hardening run from any step and compare variants (OpenROAD wrapper, hold and wire breakdowns, `render_gds.py` a GDS to a PNG) |
 | `fpga/` | AUP-ZU3 RTL (`fpga/rtl`, a copy of `src/` but for the board's SRAM and ROM wrappers), board constraints, Vivado block design, Zynq PS loader and C protocol tests |
 | `site/` | the browser playground (the assembler, checker and model, through Pyodide) |
+| `datasheet/` | MSFCORE-V4 (`MSFS004A`) combined TI/NEORV32 datasheet: compiled 41-page PDF (`msfcore-v4-datasheet.pdf`), LaTeX source (`latex/`), and standalone interactive web datasheet (`web/`) |
 | `docs/` | everything below |
 
 ## Firmware by role ([`firmware/`](../firmware))
@@ -64,7 +65,8 @@ python tools/msf_boot.py firmware/uart_tx.s --port COM5   # load onto silicon
 | [Verification](verification.md) | model, random differential tests, formal, deadlines, FPGA, hardening, mutation, claims and evidence |
 | [SRAM power integration](sram-power-integration.md) | the 8x4 VPWR/VGND short (13-14 Nov run), its cause, the floorplan fix, `tools/sram_pdn_check.py` |
 | [Physical optimisation](physical-optimisation.md) | where the 20 Nov layout's area, wiring and timing go, the hold margins chosen (A3), the decision left open (hold uncertainty), the layout images |
-| [Datasheet](info.md) | pinout, boot protocol, how to test |
+| [Datasheet (summary)](info.md) | pinout, boot protocol, how to test |
+| [Full Datasheet MSFS004A (Web)](https://muathew.github.io/ttihp-verilog-msf-emulator/datasheet/web/) · [PDF](../datasheet/msfcore-v4-datasheet.pdf) | 41-page LaTeX PDF (`datasheet/latex/`) and interactive HTML datasheet (`datasheet/web/index.html`, copied into `_site/datasheet/` by `site_build.py`) |
 | [How AI was used](ai.md) | who did what, the independent check for each AI-written artefact, and where the AI was wrong |
 | [Plan v4](plan-v4.md) | the plan this branch implements, with its status table |
 | [v4 bugs](v4-bugs.md), [v4 open problems](v4-open-problems.md) | every bug found while building v4, with file references, and what could not be checked: written for review |

@@ -159,6 +159,13 @@ def build(out, gds=None):
             results["layout"]["pdk"] = json.load(f)["PDK"]
         shutil.copy(glob.glob(os.path.join(gds, "tt_submission", "*.oas"))[0], os.path.join(out, "tinytapeout.oas"))
         shutil.copy(os.path.join(gds, "gds_render", "gds_render.png"), out)
+    ds_web = os.path.join(ROOT, "datasheet", "web")
+    if os.path.isdir(ds_web):
+        shutil.copytree(ds_web, os.path.join(out, "datasheet", "web"))
+    ds_pdf = os.path.join(ROOT, "datasheet", "msfcore-v4-datasheet.pdf")
+    if os.path.isfile(ds_pdf):
+        os.makedirs(os.path.join(out, "datasheet"), exist_ok=True)
+        shutil.copy(ds_pdf, os.path.join(out, "datasheet", "msfcore-v4-datasheet.pdf"))
     with open(os.path.join(out, "results.json"), "w", encoding="utf-8") as f:
         json.dump(results, f, indent=1)
     return results

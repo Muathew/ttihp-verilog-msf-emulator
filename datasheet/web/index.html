@@ -62,6 +62,7 @@
 
     <div class="nav-group">Physical &amp; Assurance</div>
     <a class="nav-link" href="#sec-impl"><span class="num">9</span>ASIC &amp; FPGA Implementation</a>
+    <a class="nav-link sub" href="#sub-gds3d">3D GDS Viewer</a>
     <a class="nav-link sub" href="#sub-fpga">AUP-ZU3 FPGA &amp; MSPM0</a>
     <a class="nav-link" href="#sec-verif"><span class="num">10</span>Verification &amp; Board Runs</a>
     <a class="nav-link sub" href="#sub-formal">F1&ndash;F21 Formal Matrix</a>
@@ -1205,6 +1206,23 @@ halt;</code></pre>
           <img src="assets/chip_A3.png" alt="Rendered GDS layout of MSFCORE-V4 Run A3">
           <figcaption><strong>Figure 9-2.</strong> Actual routed GDS layout of Run <strong>A3</strong> (current <code>src/config.json</code>, 20&nbsp;ns all-corner sign-off). Click image to zoom.</figcaption>
         </figure>
+      </div>
+
+      <h3 id="sub-gds3d">Interactive 3D GDS Viewer (Tiny Tapeout WebGL)</h3>
+      <div class="tool-panel">
+        <div class="controls-row" style="justify-content:space-between">
+          <div>
+            <strong>Inspect the hardened silicon layers in 3D</strong> &mdash; lazy-loaded via <code>gds-viewer.tinytapeout.com</code> using the OASIS layout (<code>tinytapeout.oas</code>) published by <code>pages.yaml --gds &lt;run_id&gt;</code>.
+            <div class="muted" id="gds3d-status" style="font-size:12px;margin-top:2px">Click to load the interactive 3D viewer on demand (keeps datasheet fast and offline-ready).</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-red" id="gds3d-load" style="padding:6px 12px">Load 3D GDS View</button>
+            <a class="btn" id="gds3d-open" href="https://muathew.github.io/ttihp-verilog-msf-emulator/" target="_blank" rel="noopener" style="color:var(--slate);border-color:var(--border);background:var(--surface)">Open Fullscreen &#8599;</a>
+          </div>
+        </div>
+        <div id="gds3d-frame-wrap" hidden style="margin-top:10px;border:1px solid var(--border);border-radius:4px;overflow:hidden;background:#0D131A">
+          <iframe id="gds3d-frame" title="MSFCORE-V4 Interactive 3D GDS Viewer" loading="lazy" style="width:100%;height:560px;border:0;display:block" allowfullscreen></iframe>
+        </div>
       </div>
 
       <h3>Timing Closure &amp; Physical Optimisation (A3 vs B3 vs F2)</h3>

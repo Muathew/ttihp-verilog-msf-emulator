@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       gds_run:
-        description: "A finished GDS run's id, for the layout and the 3D viewer's link"
-        required: true
+        description: "Optional finished GDS run id, to include the layout and 3D viewer's link"
+        required: false
 jobs:
   deploy:
     runs-on: ubuntu-24.04
@@ -25,11 +25,17 @@ jobs:
         with:
           python-version: "3.12"
       - name: Get the layout from the GDS run
+        if: inputs.gds_run != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download "${{ inputs.gds_run }}" -n tt_submission -n gds_render -D gds
       - name: Build
-        run: python tools/site_build.py --out _site --gds gds
+        run: |
+          if [ -n "${{ inputs.gds_run }}" ]; then
+            python tools/site_build.py --out _site --gds gds
+          else
+            python tools/site_build.py --out _site
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

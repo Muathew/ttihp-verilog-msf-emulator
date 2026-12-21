@@ -10,6 +10,8 @@ in every corner, its netlist run with the sign-off delays at that clock, formall
 of the controller's assertions (F3's timeouts, F8) are proved to depth 16 only** ([what is shown
 on which version](#evidence)).
 
+**Datasheet (`MSFS004A`):** [Open Interactive Web Datasheet (GitHub Pages)](https://muathew.github.io/ttihp-verilog-msf-emulator/datasheet/web/) · [PDF Datasheet (41 pages)](datasheet/msfcore-v4-datasheet.pdf) · [Web Source](datasheet/web/index.html) _(note: the GitHub Pages URL goes live after running the `pages` workflow; supply `gds_run` to keep the 3D GDS viewer too)_.
+
 One chip plays the device, drives the bus, watches it and breaks it on purpose: an SPI flash or I2C
 EEPROM, a JTAG or SWD probe, a monitor that reports every timing fault with its length, a margin
 finder, a pin finder for a board nobody documented. 79 firmware programs, from UART to CAN, USB
