@@ -1,0 +1,222 @@
+% ============================================================================
+% Section 5: Instruction Set Architecture (ISA v4)
+% ============================================================================
+\clearpage
+\section{Instruction Set Architecture (ISA v4)}
+\label{sec:isa}
+
+\subsection{Programmer's Model and Flag Semantics}
+Each hardware thread T0--T3 sees a 16-bit word-addressed load/store architecture with 11-bit PC (\texttt{0x000--0x7FF}, wraps at 2,048), eight 16-bit general-purpose registers \texttt{R0--R7} (\texttt{R7} is the implicit link register for \texttt{CALL}/\texttt{RET}, otherwise general-purpose), two condition flags (\texttt{Z} zero/timeout/full/empty/refused, \texttt{N} sign bit 15), a private timeout reload register \texttt{TMO} (reset \texttt{0xFFFF}; \texttt{0} = never time out), a sticky \texttt{LATE} flag, a 4-bit selector \texttt{ESEL}, a 16-bit timestamp \texttt{TS}, and one timed-pin slot.
+
+\begin{itemize}
+  \item \textbf{\texttt{ADDS}, \texttt{SUBS}, \texttt{INCR}, \texttt{DECR}:} update both \texttt{Z} (\texttt{result==0}) and \texttt{N} (\texttt{result[15]}).
+  \item \textbf{Logic \& Shifts (\texttt{AND}, \texttt{OR}, \texttt{XOR}, \texttt{SHL}, \texttt{SHR}, \texttt{MOV}, \texttt{LDR}, \texttt{LDH}, \texttt{SWAP}):} \textbf{do NOT touch \texttt{Z} or \texttt{N}!} (Common bug source: see Errata/Bugs R1, EM4100.)
+  \item \textbf{Blocking ops:} set \texttt{Z=1} if released by timeout, late \texttt{WAIT\_CMP}, or empty \texttt{FIFO\_GET}; else \texttt{Z=0}. \texttt{N} is unchanged.
+  \item \textbf{\texttt{FIFO\_PUT}:} sets \texttt{Z=1} if FIFO was full (word dropped, drop counter incremented mod 128); else \texttt{Z=0}.
+  \item \textbf{Timed pin write (with \texttt{AT} armed):} sets \texttt{Z=1} if refused (late or slot occupied); else \texttt{Z=0}. Untimed writes leave \texttt{Z} unchanged.
+\end{itemize}
+
+\subsection{Instruction Encoding Formats}
+All instructions are fixed-width 16-bit words (\texttt{b15..b11} = primary opcode). Unused/reserved bits must be 0 (enforced by \texttt{test/assembler.py}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=0.82cm]
+  % Format R
+  \node[anchor=east,font=\scriptsize\bfseries\color{neoSlate}] at (-0.15,4.2) {R-Format};
+  \foreach \x/\w/\l/\fc in {0/5/{opcode [15:11]}/neoSlate,5/3/{rd [10:8]}/neoTealSoft,8/3/{rs [7:5]}/softBg,11/3/{rt/imm3 [4:2]}/softBg,14/2/00/tiRedSoft}{
+    \fill[\fc] (\x*0.92,3.88) rectangle (\x*0.92+\w*0.92,4.52);
+    \draw[neoSlate,line width=0.5pt] (\x*0.92,3.88) rectangle (\x*0.92+\w*0.92,4.52);
+    \ifnum\x=0 \node[font=\tiny\bfseries,text=white] at (\x*0.92+\w*0.46,4.2) {\l};
+    \else \node[font=\tiny\bfseries,text=neoSlate] at (\x*0.92+\w*0.46,4.2) {\l}; \fi
+  }
+  % Format I
+  \node[anchor=east,font=\scriptsize\bfseries\color{neoSlate}] at (-0.15,3.2) {I-Format};
+  \foreach \x/\w/\l/\fc in {0/5/{opcode [15:11]}/neoSlate,5/3/{rd/rs/sel [10:8]}/neoTealSoft,8/8/{imm8 [7:0] (zero-extended)}/softBg}{
+    \fill[\fc] (\x*0.92,2.88) rectangle (\x*0.92+\w*0.92,3.52);
+    \draw[neoSlate,line width=0.5pt] (\x*0.92,2.88) rectangle (\x*0.92+\w*0.92,3.52);
+    \ifnum\x=0 \node[font=\tiny\bfseries,text=white] at (\x*0.92+\w*0.46,3.2) {\l};
+    \else \node[font=\tiny\bfseries,text=neoSlate] at (\x*0.92+\w*0.46,3.2) {\l}; \fi
+  }
+  % Format B
+  \node[anchor=east,font=\scriptsize\bfseries\color{neoSlate}] at (-0.15,2.2) {B-Format};
+  \foreach \x/\w/\l/\fc in {0/5/opcode [15:11]/neoSlate,5/9/rel9 [10:2] signed (target = addr+1+rel9)/warnBg,14/2/00/tiRedSoft}{
+    \fill[\fc] (\x*0.92,1.88) rectangle (\x*0.92+\w*0.92,2.52);
+    \draw[neoSlate,line width=0.5pt] (\x*0.92,1.88) rectangle (\x*0.92+\w*0.92,2.52);
+    \ifnum\x=0 \node[font=\tiny\bfseries,text=white] at (\x*0.92+\w*0.46,2.2) {\l};
+    \else \node[font=\tiny\bfseries,text=neoSlate] at (\x*0.92+\w*0.46,2.2) {\l}; \fi
+  }
+  % Format A
+  \node[anchor=east,font=\scriptsize\bfseries\color{neoSlate}] at (-0.15,1.2) {A-Format};
+  \foreach \x/\w/\l/\fc in {0/5/opcode [15:11]/neoSlate,5/11/imm11 [10:0] (absolute word target 0..2047)/passBg}{
+    \fill[\fc] (\x*0.92,0.88) rectangle (\x*0.92+\w*0.92,1.52);
+    \draw[neoSlate,line width=0.5pt] (\x*0.92,0.88) rectangle (\x*0.92+\w*0.92,1.52);
+    \ifnum\x=0 \node[font=\tiny\bfseries,text=white] at (\x*0.92+\w*0.46,1.2) {\l};
+    \else \node[font=\tiny\bfseries,text=neoSlate] at (\x*0.92+\w*0.46,1.2) {\l}; \fi
+  }
+  % Format X
+  \node[anchor=east,font=\scriptsize\bfseries\color{neoSlate}] at (-0.15,0.2) {X-Format (EXT)};
+  \foreach \x/\w/\l/\fc in {0/5/{01111 [15:11]}/tiRed,5/3/{ra / \#p / \#t}/neoTealSoft,8/3/{rb / \#p [7:5]}/softBg,11/5/{sub [4:0] (0..31)}/purpleBg}{
+    \fill[\fc] (\x*0.92,-0.12) rectangle (\x*0.92+\w*0.92,0.52);
+    \draw[neoSlate,line width=0.5pt] (\x*0.92,-0.12) rectangle (\x*0.92+\w*0.92,0.52);
+    \ifnum\x=0 \node[font=\tiny\bfseries,text=white] at (\x*0.92+\w*0.46,0.2) {\l};
+    \else \node[font=\tiny\bfseries,text=neoSlate] at (\x*0.92+\w*0.46,0.2) {\l}; \fi
+  }
+  % Bit scale
+  \foreach \b in {15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0} {
+    \pgfmathsetmacro{\xp}{(15-\b)*0.92+0.46}
+    \node[font=\tiny\ttfamily\color{textMuted}] at (\xp,4.78) {\b};
+  }
+\end{tikzpicture}
+\caption{The Five 16-Bit Instruction Encoding Formats of \texttt{msfcore} ISA v4. All 32 primary opcodes and all 32 EXT sub-opcodes are assigned; \texttt{SETM} sel~7 and \texttt{CLRM} sel~6--7 remain reserved as NOPs for future expansion.}
+\label{fig:isa-formats}
+\end{figure}
+
+\subsection{Primary Opcode Table (All 32 Opcodes, \texttt{b15..b11})}
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}C{1.1cm}L{2.7cm}C{0.8cm}C{1.4cm}C{1.2cm}L{8.9cm}@{}}
+\caption{Complete Primary Opcode Map (\texttt{isa.md} \S3, \texttt{tt\_um\_msf\_ctrl.v})} \label{tab:opcodes} \\
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{op} & \color{white}\textbf{Mnemonic} & \color{white}\textbf{Fmt} & \color{white}\textbf{1-Thr Cyc} & \color{white}\textbf{Flags} & \color{white}\textbf{Semantics \& Notes} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\small\textit{Table \ref{tab:opcodes} continued}} \\
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{op} & \color{white}\textbf{Mnemonic} & \color{white}\textbf{Fmt} & \color{white}\textbf{1-Thr Cyc} & \color{white}\textbf{Flags} & \color{white}\textbf{Semantics \& Notes} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{00000} & \texttt{LDR rd, \#imm8} & I & 1 & --- & \texttt{rd $\leftarrow$ \{8'h00, imm8\}} (zero-extended) \\
+\rowcolor{softBg}\texttt{00001} & \texttt{ADDS rd, rs, rt} & R & 1 & Z, N & \texttt{rd $\leftarrow$ rs + rt} (16-bit wrap) \\
+\texttt{00010} & \texttt{SUBS rd, rs, rt} & R & 1 & Z, N & \texttt{rd $\leftarrow$ rs $-$ rt} (16-bit wrap) \\
+\rowcolor{softBg}\texttt{00011} & \texttt{AND rd, rs, rt} & R & 1 & --- & \texttt{rd $\leftarrow$ rs \& rt} \\
+\texttt{00100} & \texttt{OR rd, rs, rt} & R & 1 & --- & \texttt{rd $\leftarrow$ rs | rt} \\
+\rowcolor{softBg}\texttt{00101} & \texttt{XOR rd, rs, rt} & R & 1 & --- & \texttt{rd $\leftarrow$ rs \^{} rt} \\
+\texttt{00110} & \texttt{SHL rd, rs, \#imm3} & R & 1 & --- & \texttt{rd $\leftarrow$ rs << imm3} (shift 0--7, \texttt{b4..b2}) \\
+\rowcolor{softBg}\texttt{00111} & \texttt{SHR rd, rs, \#imm3} & R & 1 & --- & \texttt{rd $\leftarrow$ rs >> imm3} (logical, 0--7) \\
+\texttt{01000} & \texttt{MOV rd, rs} & R & 1 & --- & \texttt{rd $\leftarrow$ rs} \\
+\rowcolor{softBg}\texttt{01001} & \texttt{JMP imm11} & A & 2 (1 MT) & --- & \texttt{PC $\leftarrow$ imm11} (0--2,047) \\
+\texttt{01010} & \texttt{JZ rel9} & B & 1/2 (1 MT) & --- & If \texttt{Z=1}: \texttt{PC $\leftarrow$ addr + 1 + sext(rel9)} ($-256..+255$) \\
+\rowcolor{softBg}\texttt{01011} & \texttt{JNZ rel9} & B & 1/2 (1 MT) & --- & If \texttt{Z=0}: branch \\
+\texttt{01100} & \texttt{JP rel9} & B & 1/2 (1 MT) & --- & If \texttt{N=0}: branch (non-negative) \\
+\rowcolor{softBg}\texttt{01101} & \texttt{JN rel9} & B & 1/2 (1 MT) & --- & If \texttt{N=1}: branch (negative / MSB set) \\
+\texttt{01110} & \texttt{NOP} & --- & 1 & --- & Encoding \texttt{0x7000}; no side effect \\
+\rowcolor{softBg}\texttt{01111} & \textbf{\texttt{EXT}} & X & varies & varies & Extension group (32 sub-ops, Table~\ref{tab:ext-ops}) \\
+\texttt{10000} & \texttt{PIN\_W rs} & I & 1 & (Z if AT) & \texttt{OUT $\leftarrow$ rs[7:0]} (rs in \texttt{b10..b8}); timed pin write \\
+\rowcolor{softBg}\texttt{10001} & \texttt{PIN\_R rd} & I & 1 & --- & \texttt{rd $\leftarrow$ \{8'h00, uio\_f\}} (synced + glitch-filtered) \\
+\texttt{10010} & \textbf{\texttt{SETM sel, \#m}} & I & 1 & (Z if AT) & sel: 0 \texttt{OE\_SET}, 1 \texttt{PIN\_SET}, 2 \texttt{PIN\_TGL}, 3 \texttt{UO\_SET}, 4 \texttt{UO\_TGL}, 5 \texttt{OE\_TGL}, 6 \textbf{\texttt{ESEL \#m}}, 7 NOP \\
+\rowcolor{softBg}\texttt{10011} & \textbf{\texttt{CLRM sel, \#m}} & I & 1 & (Z if AT) & sel: 0 \texttt{OE\_CLR}, 1 \texttt{PIN\_CLR}, 2 \texttt{PIN\_WI}, 3 \texttt{UO\_CLR}, 4 \texttt{UO\_WI}, 5 \texttt{OE\_WI}, 6--7 NOP \\
+\texttt{10100} & \texttt{CNT\_R rd} & I & 1 & --- & \texttt{rd $\leftarrow$ CNT[15:0]} \\
+\rowcolor{softBg}\texttt{10101} & \texttt{INCR rd} & I & 1 & Z, N & \texttt{rd $\leftarrow$ rd + 1} \\
+\texttt{10110} & \texttt{DECR rd} & I & 1 & Z, N & \texttt{rd $\leftarrow$ rd $-$ 1} \\
+\rowcolor{softBg}\texttt{10111} & \texttt{IN\_RD rd} & I & 1 & --- & \texttt{rd $\leftarrow$ \{8'h00, ui\_sync\}} \\
+\texttt{11000} & \texttt{CALL imm11} & A & 2 (1 MT) & --- & \texttt{R7 $\leftarrow$ addr + 1}; \texttt{PC $\leftarrow$ imm11} \\
+\rowcolor{softBg}\texttt{11001} & \texttt{RET} & --- & 2 (1 MT) & --- & \texttt{PC $\leftarrow$ R7[10:0]} \\
+\texttt{11010} & \texttt{WAIT\_EDGE \#c} & I & 1+$k$ (blk) & Z & \texttt{c[2:0]}=pin, \texttt{c[3]}=bank (0 \texttt{uio}, 1 \texttt{ui}), \texttt{c[6:4]}=cond: 0/3/6/7 any, 1 rise, 2 fall, 4 low, 5 high \\
+\rowcolor{softBg}\texttt{11011} & \texttt{WAIT\_CMP rs} & I & 1+$k$ (blk) & Z, LATE & Block until \texttt{CNT == rs} (rs in \texttt{b10..b8}); late (0--255 behind) releases in 2 cyc w/ \texttt{Z=1, LATE=1} \\
+\texttt{11100} & \texttt{SHIFT\_OUT rs} & I & 1 & (Z if AT) & \texttt{OUT[po] $\leftarrow$ SR} MSB/LSB, shifts in \texttt{rs[0]}; SR moves now, pin write timed if \texttt{AT} armed \\
+\rowcolor{softBg}\texttt{11101} & \texttt{SHIFT\_IN} & --- & 1 & --- & Shifts synced/filtered \texttt{uio\_f[pi]} into \texttt{SR} \\
+\texttt{11110} & \texttt{MEM\_W rs} & I & 1 & --- & \texttt{SRAM[waddr] $\leftarrow$ rs}; \texttt{waddr $\leftarrow$ (waddr+1) \& 0x7FF} \\
+\rowcolor{softBg}\texttt{11111} & \texttt{LDH rd, \#imm8} & I & 1 & --- & \texttt{rd[15:8] $\leftarrow$ imm8} (\texttt{rd[7:0]} preserved) \\
+\end{longtable}}
+
+\subsection{EXT Extension Group (Opcode \texttt{01111}, All 32 Sub-Opcodes)}
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}C{0.7cm}L{2.5cm}C{1.4cm}C{1.1cm}L{10.6cm}@{}}
+\caption{Complete EXT Group Sub-Opcode Table (\texttt{sub = ir[4:0]}, \texttt{ra = ir[10:8]}, \texttt{rb = ir[7:5]})} \label{tab:ext-ops} \\
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{sub} & \color{white}\textbf{Mnemonic} & \color{white}\textbf{1-Thr Cyc} & \color{white}\textbf{Flags} & \color{white}\textbf{Semantics \& Engine Binding} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\small\textit{Table \ref{tab:ext-ops} continued}} \\
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{sub} & \color{white}\textbf{Mnemonic} & \color{white}\textbf{1-Thr Cyc} & \color{white}\textbf{Flags} & \color{white}\textbf{Semantics \& Engine Binding} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0 & \texttt{SR\_LD rb} & 1 & --- & \texttt{SR $\leftarrow$ rb} \\
+\rowcolor{softBg}1 & \texttt{SR\_RD ra} & 1 & --- & \texttt{ra $\leftarrow$ SR} \\
+2 & \texttt{XFER} & 1 & (Z if AT) & Full-duplex SR shift: output bit to \texttt{OUT[po]} (timed if AT), sample \texttt{uio\_f[pi]} into SR \\
+\rowcolor{softBg}3 & \texttt{SER\_CFG rb} & 1 & --- & \texttt{sr\_po $\leftarrow$ rb[2:0]}, \texttt{sr\_pi $\leftarrow$ rb[5:3]}, \texttt{sr\_lsb $\leftarrow$ rb[6]} \\
+4 & \texttt{OUT\_W rb} & 1 & (Z if AT) & \texttt{UO $\leftarrow$ rb[7:0]}; timed pin write \\
+\rowcolor{softBg}5 & \texttt{MEM\_A rb} & 1 & --- & \texttt{waddr $\leftarrow$ rb[10:0]} (\texttt{MEM\_W} pointer; reset \texttt{128}) \\
+6 & \texttt{LD ra, rb} & \textbf{2 (blk)} & Z (tmo) & \texttt{ra $\leftarrow$ SRAM[rb[10:0]]}; always 1 stall cycle (2 slots in MT) \\
+\rowcolor{softBg}7 & \texttt{ST ra, rb} & 1 & --- & \texttt{SRAM[ra[10:0]] $\leftarrow$ rb} \\
+8 & \texttt{SWAP ra, rb} & 1 & --- & \texttt{ra $\leftarrow$ \{rb[7:0], rb[15:8]\}} \\
+\rowcolor{softBg}9 & \texttt{JR rb} & 2 (1 MT) & --- & \texttt{PC $\leftarrow$ rb[10:0]} \\
+10 & \texttt{TMO rb} & 1 & --- & Thread's blocking-op timeout reload $\leftarrow$ \texttt{rb} (\texttt{0} = infinite; reset \texttt{0xFFFF}) \\
+\rowcolor{softBg}11 & \texttt{STAT ra} & 1 & --- & \texttt{ra $\leftarrow$ STAT} (bits 0--4, 15 follow \texttt{ESEL[0]}; Table~\ref{tab:stat-reg}) \\
+12 & \texttt{TX\_CFG rb} & 1 & --- & Configure TX engine (\texttt{ESEL[0]}); resets TX state, clears \texttt{E\_UNDER} \\
+\rowcolor{softBg}13 & \texttt{TX\_DIV rb} & 1 & --- & TX symbol period in cycles (\texttt{0} treated as \texttt{1}; Manchester: half-bit) \\
+14 & \texttt{TX\_PUSH rb} & 1 / 1+$k$ & Z & Wait until \texttt{!tx\_full}, push \texttt{rb} into TX double buffer \\
+\rowcolor{softBg}15 & \texttt{TX\_WAIT} & 1 / 1+$k$ & Z & Wait until \texttt{!tx\_busy} (active symbol and buffer empty) \\
+16 & \texttt{RX\_CFG rb} & 1 & --- & Configure RX engine (\texttt{ESEL[0]}); resets RX state, clears \texttt{E\_FRAME}/\texttt{E\_STUFF} \\
+\rowcolor{softBg}17 & \texttt{RX\_DIV rb} & 1 & --- & RX bit period (or half-bit in mode 2; $65536\times f_{\text{bit}}/f_{\text{clk}}$ in mode 3) \\
+18 & \texttt{RX\_POP ra} & 1 / 1+$k$ & Z & Wait until \texttt{rx\_avail}, pop word into \texttt{ra} \\
+\rowcolor{softBg}19 & \texttt{CRC\_CFG rb} & 1 & --- & \texttt{len\_m1 $\leftarrow$ rb[3:0]} (1--16 bits/\texttt{CRC\_W}), \texttt{refl $\leftarrow$ rb[4]} \\
+\rowcolor{softBg}20 & \texttt{CRC\_W rb} & 1 / 1+$k$ & Z & Wait until \texttt{!crc\_busy}, start shifting \texttt{len} bits of \texttt{rb} (1 bit/cycle) \\
+21 & \texttt{CRC\_RDL ra} & 1 / 1+$k$ & Z & Wait until \texttt{!crc\_busy}, \texttt{ra $\leftarrow$ CRC[15:0]} \\
+\rowcolor{softBg}22 & \texttt{CRC\_RDH ra} & 1 & --- & \texttt{ra $\leftarrow$ CRC[31:16]} (non-blocking!) \\
+\rowcolor{softBg}23 & \texttt{CRC\_SETL rb} & 1 & --- & \texttt{CRC[15:0] $\leftarrow$ rb} \\
+\rowcolor{softBg}24 & \texttt{CRC\_SETH rb} & 1 & --- & \texttt{CRC[31:16] $\leftarrow$ rb} \\
+\rowcolor{softBg}25 & \texttt{CRC\_POLL rb} & 1 & --- & \texttt{POLY[15:0] $\leftarrow$ rb} \\
+\rowcolor{softBg}26 & \texttt{CRC\_POLH rb} & 1 & --- & \texttt{POLY[31:16] $\leftarrow$ rb} \\
+\rowcolor{softBg}27 & \texttt{TSTART \#t, rb} & 1 & --- & Start/restart thread \texttt{t} (1--3; 0=T1) at \texttt{rb[10:0]}; clears RF, flags, \texttt{LATE}, \texttt{ESEL}, \texttt{AT}, \texttt{TS}; copies caller's \texttt{TMO} \\
+\rowcolor{softBg}28 & \texttt{TSTOP \#t} & 1 & --- & Stop thread \texttt{t} (1--3; 0=T1); cancels held \texttt{AT} event (unless due same cycle) \\
+29 & \texttt{TID ra} & 1 & --- & \texttt{ra $\leftarrow$ \{14'd0, executing thread id\}} (0--3) \\
+\rowcolor{softBg}30 & \texttt{PW \#p, rb} & 1 & (Z: FIFO) & Write \texttt{rb} to paged port \texttt{8*ESEL[3:1] + p} (\texttt{p} in \texttt{ra} field) \\
+31 & \texttt{PR ra, \#p} & 1 / 2* & (Z: GET) & Read paged port \texttt{8*ESEL[3:1] + p} into \texttt{ra} (\texttt{p} in \texttt{rb} field; *2 cyc for \texttt{FIFO\_GET}) \\
+\end{longtable}}
+
+\subsection{The \texttt{ESEL} Thread Selector Byte (\texttt{SETM} sel~6, v4)}
+\reghead{ESEL \#m (SETM sel=6)}{Per-Thread Selector Byte}{\bWO\ (imm 0--15)}{0x0}
+\regfig{
+  \bitboxcol{15}{8}{Opcode \texttt{10010\_110} (Fixed)}{---}{---}{neoSlate!15}
+  \bitboxcol{7}{4}{Reserved (0 enforced by asm)}{W}{0}{tiRedSoft}
+  \bitboxcol{3}{3}{\texttt{page} (Port Page 0--7)}{W}{0}{neoTealSoft}
+  \bitboxcol{0}{1}{\texttt{set}}{W}{0}{warnBg}
+}
+\noindent{\footnotesize Bit~0 (\texttt{set}): selects Engine Set 0 or 1 for all \texttt{TX\_*}, \texttt{RX\_*}, \texttt{CRC\_*}, page-2 option ports, and \texttt{STAT[4:0], STAT[15]}. Bits~3:1 (\texttt{page}): selects port page for \texttt{PW}/\texttt{PR} (Table~\ref{tab:port-pages}). Reset and \texttt{TSTART} clear \texttt{ESEL} to \texttt{0x0}. \texttt{msf.inc} constants: \texttt{ESEL\_SET0=0x00}, \texttt{ESEL\_SET1=0x01}, \texttt{ESEL\_TIMED=0x02}, \texttt{ESEL\_OPT=0x04}, \texttt{ESEL\_ID=0x06}.}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 4-Page Peripheral Port Map (\texttt{PW \#p, rb} / \texttt{PR ra, \#p}; Global Port = $8 \cdot g + p$)}
+\label{tab:port-pages}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}C{0.6cm}L{3.5cm}L{3.1cm}L{3.7cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{\#p} & \color{white}\textbf{Page 0 (\texttt{ESEL \#0/\#1})} & \color{white}\textbf{Page 1 (\texttt{ESEL \#2/\#3})} & \color{white}\textbf{Page 2 (\texttt{ESEL \#4/\#5}, per set)} & \color{white}\textbf{Page 3 (\texttt{ESEL \#6/\#7}, RO)} \\
+\midrule
+0 & W: \texttt{FIFO\_PUT} $\cdot$ R: \texttt{FIFO\_GET} & W: \texttt{AT rb} $\cdot$ R: \texttt{TS ra} & W: \texttt{TX\_OPT} $\cdot$ R: \texttt{TX\_OPT\_RD} & R: \texttt{CHIPID} (\texttt{0x4D53} = ``MS'') \\
+\rowcolor{softBg}1 & W: \texttt{FIFO\_CFG} $\cdot$ R: \texttt{FIFO\_STAT} & W: --- $\cdot$ R: \texttt{AT\_STAT ra} & W: \texttt{RX\_OPT} $\cdot$ R: \texttt{RX\_OPT\_RD} & R: \texttt{CHIPVER} (\texttt{0x0400} = v4.0) \\
+2 & W: \texttt{CAP\_BUF} $\cdot$ R: \texttt{CAP\_STAT} & --- & W: \texttt{ERR\_CLR} $\cdot$ R: \texttt{ERR\_STAT} & R: \texttt{CHIPCAPS} (\texttt{0x0BBF}) \\
+\rowcolor{softBg}3 & W: \texttt{CAP\_DIV} $\cdot$ R: \texttt{CAP\_TPOS} & --- & W: \texttt{TX\_EXT} $\cdot$ R: \texttt{TX\_EXT\_RD} & R: \texttt{CNT\_H} (high 16b of 32b CNT) \\
+4 & W: \texttt{CAP\_TRIG} $\cdot$ R: 0 & --- & W: \texttt{RX\_EXT} $\cdot$ R: \texttt{RX\_EXT\_RD} & --- \\
+\rowcolor{softBg}5 & W: \texttt{CAP\_CTL} $\cdot$ R: 0 & --- & --- & --- \\
+6 & W: \texttt{FILTER} $\cdot$ R: 0 & --- & --- & --- \\
+\rowcolor{softBg}7 & W: \texttt{LATE\_CLR} $\cdot$ R: \texttt{LATE\_RD} & --- & --- & --- \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Blocking Ops, Timeouts, and Exact Cycle Cost Rules}
+The nine blocking instructions are: \texttt{WAIT\_EDGE}, \texttt{WAIT\_CMP}, \texttt{LD}, \texttt{FIFO\_GET}, \texttt{TX\_PUSH}, \texttt{TX\_WAIT}, \texttt{RX\_POP}, \texttt{CRC\_W}, and \texttt{CRC\_RDL}.
+\begin{itemize}
+  \item \textbf{Always stall:} \texttt{WAIT\_EDGE}, \texttt{WAIT\_CMP}, \texttt{LD}, \texttt{FIFO\_GET}. Others complete in 1 cycle if ready at issue.
+  \item \textbf{Sampling vs.\ release:} While stalled, conditions (edges, levels, \texttt{CNT==target}) are checked \emph{every} clock cycle so no event in another thread's slot is lost (\texttt{whit} latches it). However, a thread can \textbf{only release in its own slot}.
+  \item \textbf{Timeout duration:} \texttt{sto} loads \texttt{TMO} at issue and decrements each stalled cycle (\texttt{TMO=0} disables timeout). Expiry occurs at \texttt{sto==0}: exactly \textbf{\texttt{TMO+1} stalled cycles} in single-thread mode, or \textbf{\texttt{TMO+1} to \texttt{TMO+4}} cycles in multi-thread mode (first own slot $\ge$ expiry; formal property \textbf{F3}).
+  \item \textbf{\texttt{WAIT\_CMP} target $T$:} Late if $(CNT - T) \bmod 2^{16} < 256$ at issue (releases in first own stall slot with \texttt{Z=1, LATE=1}, 2 cycles single-thread). Otherwise next instruction executes when \texttt{CNT == T + 1} (single-thread). Max look-ahead = \textbf{65,280 cycles}.
+\end{itemize}
+
+\subsection{Assembler Syntax, Directives, and Pseudo-Ops (\texttt{test/assembler.py})}
+\begin{itemize}
+  \item \textbf{Literals \& expressions:} decimal, \texttt{0x} hex, \texttt{0b} binary, \texttt{'c'} char, labels, \texttt{.equ} names, Python-like ops \texttt{+ - * << >> \& | \textasciitilde}, helpers \texttt{lo(x)}, \texttt{hi(x)}. Leading \texttt{\#} is optional; \texttt{LD ra, [rb]} and \texttt{ST [ra], rb} bracket forms are accepted.
+  \item \textbf{Directives:} \texttt{.org ADDR} (forward only, NOP-filled), \texttt{.word V[, V...]}, \texttt{.equ NAME, V} (or \texttt{NAME = V}; CLI \texttt{-D NAME=V} overrides), \texttt{.include "FILE"} (max depth 8, searches file dir + \texttt{firmware/}).
+  \item \textbf{Macro pseudo-op:} \texttt{LDI rd, V} always expands to 2 words (\texttt{LDR rd, \#lo(V)}; \texttt{LDH rd, \#hi(V)}).
+  \item \textbf{Page-safety lint:} The assembler rejects any paged mnemonic (\texttt{AT}, \texttt{TS}, \texttt{TX\_OPT}, \texttt{CHIPID}, etc.) if the file never contains an \texttt{ESEL} targeting that page, preventing accidental hits on Page~0 FIFO/Capture ports!
+  \item \textbf{Short forms:} Two-operand R-ops (\texttt{ADDS R1, R2} $\equiv$ \texttt{ADDS R1, R1, R2}) and shifts (\texttt{SHL R1, \#3} $\equiv$ \texttt{SHL R1, R1, \#3}) are accepted.
+\end{itemize}

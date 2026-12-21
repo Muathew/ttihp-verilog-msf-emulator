@@ -1,0 +1,187 @@
+% ============================================================================
+% Section 9: ASIC (IHP SG13CMOS5L) & FPGA (AMD XCZU3EG) Implementation
+% ============================================================================
+\clearpage
+\section{Hardware Implementation: ASIC and FPGA}
+\label{sec:impl}
+
+\subsection{ASIC Physical Design: IHP SG13CMOS5L on 8$\times$4 Tiles}
+\label{sec:asic}
+The ASIC target uses the Tiny Tapeout March 2027 shuttle flow (\texttt{tt-gds-action@ttihp27a}, LibreLane \texttt{3.1.0.dev4}, IHP Open PDK \texttt{ihp-sg13cmos5l} commit \texttt{89d42ee6}). Die dimensions: \textbf{1724.16\,$\mu$m $\times$ 710.64\,$\mu$m} ($\approx$1.225\,mm$^2$). Because \textbf{Metal3 is the only horizontal signal layer} and CMOS5L has one PDN stripe layer (Metal4, no TopMetal1; \texttt{FP\_PDN\_MULTILAYER=0}), physical integration required three specific architectural solutions:
+
+\begin{enumerate}
+  \item \textbf{Bottom-edge 4-macro floorplan (\texttt{src/config.json}):} All four \texttt{RM\_IHPSG13\_2P\_512x16\_c2\_bm\_bist} macros (each 402.61$\times$219.77\,$\mu$m) sit side-by-side at \textbf{\texttt{y = 3.78\,$\mu$m}} (core bottom edge), 8\,$\mu$m apart, oriented \texttt{MX} so Metal2 signal pins face up into the logic sea. Code banks \texttt{sram0} and \texttt{sram1} occupy the centre (nearest the fetch logic); upper banks \texttt{sram2} and \texttt{sram3} sit on the outside.
+  \item \textbf{Custom SRAM PDN stripe alignment (\texttt{odb\_sram\_stripes.py}, \texttt{librelane\_plugin\_msf\_pdn.py}):} Because the macro's irregular Metal4 supply columns (\texttt{VDD!}, \texttt{VDDARRAY!}, \texttt{VSS!}) cannot align to any uniform 50\,$\mu$m grid across 4 macros, \texttt{Project.ExtendPowerStripes} replaces \texttt{OpenROAD.GeneratePDN}: it snaps every crossing stripe onto the nearest free column of its own net, guarantees $\ge$1 VPWR/VGND pair in each of the 3 column regions (giving 8, 12, 9, and 8 pairs on \texttt{sram0--3}), connects rail via stacks outside the macro, and self-checks every shape.
+  \item \textbf{Preventing the 13--14\,Nov VPWR/VGND short (\texttt{docs/sram-power-integration.md}):} An earlier floorplan at \texttt{y=37.8\,$\mu$m} left a 24\,$\mu$m strip under the macros. Placement stranded 1,101 cells there; their signal nets had to route across the SRAMs, causing 12,129 global-route overflow, 4,972 detailed-route violations (3,126 on VPWR/VGND), and LVS failure (99 errors, VPWR shorted to VGND). Moving the macros to \texttt{y=3.78\,$\mu$m} \emph{plus} adding \texttt{ROUTING\_OBSTRUCTIONS} (Metal3 stopping 2\,$\mu$m short of pin edge at \texttt{y=221.55}, Metal4 covering full footprint to \texttt{y=223.55}) dropped overflow from 12,129 to 0, detailed route time from 19\,h\,29\,m to 30\,m, and achieved \textbf{0 DRC, 0 antenna, and LVS ``Circuits match uniquely''}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.0092cm,y=0.0092cm]
+  % Die outline: 1724.16 x 710.64 um
+  \fill[softBg] (0,0) rectangle (1724,711);
+  \draw[neoSlate,line width=1.0pt] (0,0) rectangle (1724,711);
+  % Tile grid (8x4)
+  \foreach \i in {1,...,7} {\draw[borderGray,dashed,line width=0.25pt] (\i*215.5,0) -- (\i*215.5,711);}
+  \foreach \j in {1,...,3} {\draw[borderGray,dashed,line width=0.25pt] (0,\j*177.6) -- (1724,\j*177.6);}
+  % TT I/O pin region top left
+  \fill[tiRed] (29,690) rectangle (191,711);
+  \node[font=\tiny\bfseries\color{white},anchor=south] at (110,715) {43 TT Tile Pins ($x$=29--191\,$\mu$m)};
+  % Logic region label
+  \node[font=\small\bfseries\color{neoSlateMid},align=center] at (862,485) {Standard-Cell Logic, 4$\times$ Regfiles, D/E Pipe, Timed-Pin Slots,\\2$\times$ SERDES, 2$\times$ CRC, Capture, Filter, Boot ROM, CTS \& Buffers\\{\scriptsize(\texttt{PL\_TARGET\_DENSITY\_PCT=45}, \texttt{SYNTH\_STRATEGY="AREA 0"}, 64.1\% util on 20\,Nov)}};
+  % Keep-out legend
+  \draw[warnAmber,line width=0.8pt,dashed] (42,223.5) -- (1676,223.5);
+  \node[font=\tiny\color{warnAmber},anchor=south west] at (42,228) {M2 pin edge (\texttt{y=223.55\,$\mu$m}) $\cdot$ M3 keep-out stops at 221.55 $\cdot$ M4 keep-out full footprint};
+  % 4 SRAM macros at y = 3.78
+  \foreach \x/\lbl/\sub/\pairs in {
+    42/u\_sram.sram2/Bank 2 (0x400--5FF)/9 pairs,
+    452.6/u\_sram.sram0/Bank 0 (0x000--1FF)*/8 pairs,
+    863.2/u\_sram.sram1/Bank 1 (0x200--3FF)/12 pairs,
+    1273.8/u\_sram.sram3/Bank 3 (0x600--7FF)/8 pairs
+  }{
+    \fill[neoTealSoft] (\x,3.78) rectangle (\x+402.61,223.55);
+    \draw[neoTeal,line width=0.8pt] (\x,3.78) rectangle (\x+402.61,223.55);
+    % Vertical M4 PDN stripes representation
+    \foreach \s in {30,75,120,165,200,240,290,340,375} {
+      \draw[tiRed!45,line width=0.35pt] (\x+\s,3.78) -- (\x+\s,223.55);
+    }
+    \node[font=\scriptsize\bfseries\color{neoSlate},fill=white,fill opacity=0.85,text opacity=1,inner sep=1.5pt] at (\x+201.3,128) {\lbl};
+    \node[font=\tiny\color{neoSlateMid},fill=white,fill opacity=0.85,text opacity=1,inner sep=1pt] at (\x+201.3,82) {\sub};
+    \node[font=\tiny\color{tiRedDark},fill=white,fill opacity=0.85,text opacity=1,inner sep=1pt] at (\x+201.3,42) {MX, \pairs};
+  }
+  % Dimensions
+  \draw[<->,neoSlate,line width=0.6pt] (0,-32) -- (1724,-32) node[midway,below,font=\scriptsize\bfseries]{1724.16\,$\mu$m (8 tiles)};
+  \draw[<->,neoSlate,line width=0.6pt] (-32,0) -- (-32,711) node[midway,left,font=\scriptsize\bfseries,align=right]{710.64\,$\mu$m\\(4 tiles)};
+  \node[font=\tiny\color{textMuted},anchor=north east] at (1724,-10) {*Bank 0 Port A gated off for addr 0--127 (Boot ROM)};
+\end{tikzpicture}
+\caption{Physical Floorplan of MSFCORE-V4 on IHP SG13CMOS5L (8$\times$4 Tiny Tapeout Die, Exact Coordinates from \texttt{src/config.json}). Notice 8\,$\mu$m macro gaps (cleared of cells by 10\,$\mu$m halo), \texttt{y=3.78\,$\mu$m} flush bottom edge, and side routing corridors ($x < 42$\,$\mu$m, $x > 1676$\,$\mu$m).}
+\label{fig:floorplan}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{img/chip_A3.png}
+\caption{Rendered GDS of the Hardened MSFCORE-V4 ASIC (Run A3, Die 1724.16$\times$710.64\,$\mu$m; Upper Metals and Labels Hidden). The four \texttt{RM\_IHPSG13\_2P\_512x16} SRAM macros sit flush along the bottom edge with their vertical Metal4 power stripes, below the dense standard-cell core.}
+\label{fig:chip-gds}
+\end{figure}
+
+\subsection{Timing Closure (30\,ns $\rightarrow$ 20\,ns / 50\,MHz) and Physical Optimisation (A3/B3/F2)}
+Two changes closed 20\,ns (50\,MHz) in every PVT corner (\texttt{pnr.sdc} aims at \textbf{18.0\,ns}; \texttt{signoff.sdc} checks \textbf{20.0\,ns}):
+\begin{enumerate}
+  \item \textbf{Boot ROM registered address (\texttt{784a270}):} CI \texttt{44351742340} missed 20\,ns by $-1.40$\,ns on 16 paths through the 128-word ROM lookup (8.2\,ns) in the fetch cycle. Moving the register from the ROM output to its address input (\texttt{a\_r}) runs the lookup alongside SRAM's 6.7\,ns clock-to-Q.
+  \item \textbf{Pre-extraction wire capacitance calibration (\texttt{LAYERS\_RC}, \texttt{dfa4c86}):} Extracted RCX capacitance across 11,423 routed nets averaged \textbf{0.179\,fF/$\mu$m} (median 0.183), nearly \textbf{1.95$\times$} the tech LEF's 0.092\,fF/$\mu$m. Without calibration, post-CTS repair saw no setup issue at 18\,ns and inserted 5,505 hold buffers (missing 20\,ns by $-0.02$\,ns, CI \texttt{44379389831}). Scaling \texttt{LAYERS\_RC} cap by 1.95$\times$ and enabling \texttt{PL\_TIMING\_DRIVEN} + \texttt{RUN\_POST\_GRT\_RESIZER\_TIMING} closed 50\,MHz cleanly with +3.36\,ns slow slack (+2.27\,ns after fine mode added half-cycle pad flops).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{ASIC Hardening Sign-Off History and v4 Physical Optimisation Comparison (\texttt{docs/verification.md} \S7, \texttt{physical-optimisation.md})}
+\label{tab:asic-runs}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}L{2.85cm}C{1.0cm}C{1.6cm}C{1.0cm}C{2.5cm}C{2.35cm}C{0.75cm}C{1.15cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Run / Variant} & \color{white}\textbf{Sign-Off} & \color{white}\textbf{Cell Area} & \color{white}\textbf{Wire (m)} & \color{white}\textbf{Setup S/T/F (ns)} & \color{white}\textbf{Hold F/T/S (ns)} & \color{white}\textbf{Slew} & \color{white}\textbf{Power} & \color{white}\textbf{Status} \\
+\midrule
+v2.2 CI \texttt{42393871451} (6$\times$4) & 30\,ns & 17,245 cells & --- & +3.62 / +11.93 / +14.0 & +0.08 (worst) & 3 (1 cap) & --- & Signed off \\
+\rowcolor{softBg}v4 15\,Nov (\texttt{sramfix}) & 30\,ns & 29,034 cells & 1.68 & +8.90 (slow) & +0.31 (fast) & --- & --- & Signed off \\
+v4 19\,Nov CI \texttt{44499734618} & 20\,ns & 62.7\% util & --- & +3.36 / +9.69 / +12.84 & +0.26 (fast) & 0 & --- & Signed off \\
+\rowcolor{softBg}v4 20\,Nov CI \texttt{44698976647}* & 20\,ns & 420,983\,$\mu$m$^2$ & 1.72 & +2.27 / +3.89 / +4.58 & +0.29 / +0.58 / +1.09 & 1 & 22.7\,mW & Signed off \\
+\textbf{v4 A3 (current \texttt{config.json})} & \textbf{20\,ns} & \textbf{415,046\,$\mu$m$^2$} & \textbf{1.69} & \textbf{+2.80 / +4.51 / +5.01} & \textbf{+0.26 / +0.52 / +0.98} & \textbf{0} & \textbf{22.5\,mW} & \textbf{Ready} \\
+\rowcolor{softBg}v4 B3 (0.10\,ns hold unc.) & 20\,ns & 376,062\,$\mu$m$^2$ & 1.66 & +1.68 / +3.91 / +4.57 & +0.23 / +0.43 / +0.75 & 1 & 21.8\,mW & Policy open \\
+v4 F2 (B3 + 600\,$\mu$m placer) & 20\,ns & 367,792\,$\mu$m$^2$ & 1.63 & +2.52 / +4.37 / +4.91 & +0.24 / +0.42 / +0.73 & 4 & 21.5\,mW & Policy open \\
+\bottomrule
+\end{tabularx}}
+\noindent{\tiny *CI \texttt{44698976647} (commit \texttt{970d4b8}) added fine mode; its worst typical/fast path is a pad into fine mode's falling-edge flop (half-cycle budget less 4\,ns I/O delay). Every v4 run above has \textbf{0 routing DRC, 0 antenna, and 0 LVS errors}. Magic DRC reports 416,536 errors strictly inside foundry SRAM bit-cell arrays (0 outside); the shuttle's KLayout SG13CMOS5L precheck reports \textbf{0 items}. The 84 Magic illegal overlaps are benign \texttt{obsm4/metal4} crossings of the \texttt{VDD!/VDDARRAY!} same-net split band. A3 retunes hold margins to 0.25\,ns post-CTS / 0.30\,ns post-GRT (\texttt{PL\_RESIZER\_HOLD\_SLACK\_MARGIN} / \texttt{GRT\_RESIZER\_HOLD\_SLACK\_MARGIN}).}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{img/hold_cells_old_A3_B3.png}
+\caption{Hold Delay Cell (\texttt{dlygate4sd3\_1}, Orange) and Long-Wire Repeater (Blue) Spatial Density Comparison: 20\,Nov Baseline (5,434 hold cells, 21\% of std-cell area!), Run A3 (5,116, current \texttt{src/config.json}), and Run B3 (2,857, proposed 0.10\,ns hold uncertainty cutting real hold cushion from 0.51\,ns to 0.33\,ns). Breakdown of 20\,Nov area: logic 35\%, flops 28\%, hold cells 21\%, repeaters 8\%, placement buffers 4\%, CTS/ties 3\%.}
+\label{fig:hold-cells}
+\end{figure}
+
+\textbf{SDC Key Constraints (\texttt{src/pnr.sdc}, \texttt{src/signoff.sdc}):} Both apply LibreLane's default I/O delays (20\% of period = 4.0\,ns @ 20\,ns), 5\% early/late OCV derating, propagated clocks, 0.25\,ns clock uncertainty, and one intentional timing exception:
+\begin{lstlisting}[language=Tcl,caption={The Single False-Path Exception in \texttt{src/pnr.sdc} and \texttt{src/signoff.sdc} (Debug View Select)}]
+set_false_path -from [get_ports ui_in*] -to [get_ports uo_out*]
+\end{lstlisting}
+\noindent{\footnotesize \textbf{Note:} This path is declared false from RTL analysis (the combinational debug mux is static between clock steps); it remains an open item to confirm against the full timing report (\texttt{v4-open-problems.md} B).}
+
+\subsection{FPGA Port: AMD/Xilinx Zynq UltraScale+ AUP-ZU3 (\texttt{xczu3eg-sfvc784-2-e})}
+\label{sec:fpga}
+The FPGA port (\texttt{fpga/}) executes the exact same ISA, cycle timing, and boot protocol inside the programmable logic of a RealDigital AUP-ZU3 V3I1 board. \texttt{tools/check\_fpga\_sync.py} (run in CI) verifies every file in \texttt{fpga/rtl/} matches \texttt{src/} byte-for-byte (ignoring CRLF), except for two board-specific replacements:
+\begin{itemize}
+  \item \textbf{\texttt{fpga/rtl/tt\_um\_msf\_sram.v}:} Replaces the four IHP SRAM hard macros with an inferred 2,048$\times$16 dual-port Block RAM (Vivado maps this to \textbf{2$\times$ RAMB18E2}, 1 tile). Never add \texttt{src/tt\_um\_msf\_sram.v} to a Vivado project!
+  \item \textbf{\texttt{fpga/rtl/tt\_um\_msf\_bootrom.v}:} Pastes the 128 boot ROM words inline (no \texttt{`include}). Uses a registered output rather than \texttt{src/}'s registered address (proved cycle-equivalent; keep words synced after ROM edits).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.68cm,>=Stealth]
+  \draw[neoSlate,line width=0.9pt,fill=softBg!50,rounded corners=2pt] (0,0) rectangle (17.6,4.95);
+  \node[anchor=north west,font=\scriptsize\bfseries\color{neoSlate}] at (0.2,4.82) {Vivado 2024.1 Block Design: \texttt{msf\_zynq\_system} (No AXI Bus!)};
+
+  \node[blkdark,minimum width=3.55cm,minimum height=2.45cm] (ps) at (2.15,2.05) {\texttt{zynq\_ultra\_ps\_e}\\(v3.5 Cortex-A53)\\{\tiny UART1 MIO32/33}\\{\tiny \texttt{pl\_clk0} (12\,MHz IOPLL)}\\{\tiny \texttt{pl\_resetn0}}\\{\tiny EMIO GPIO Bank 3 (32b)}};
+  \node[blk,minimum width=2.45cm,minimum height=0.80cm] (psr) at (5.55,0.82) {\texttt{proc\_sys\_reset}\\(v5.0)\\{\tiny \texttt{peripheral\_aresetn}}};
+
+  % aup_zu3_io box
+  \draw[neoTeal,line width=0.9pt,fill=neoTealSoft!50,rounded corners=2pt] (7.45,0.35) rectangle (13.95,4.05);
+  \node[anchor=north west,font=\scriptsize\bfseries\color{neoTeal}] at (7.6,3.92) {\texttt{aup\_zu3\_io} Wrapper};
+  \node[blk,minimum width=2.35cm,minimum height=0.80cm] (sync) at (8.85,2.52) {2/3-FF Sync\\{\tiny \texttt{RUN}, \texttt{PB0}, \texttt{STEP}, \texttt{REQ}}};
+  \node[blkred,minimum width=2.35cm,minimum height=0.80cm] (bufg) at (8.85,1.2) {\texttt{BUFGCE}\\{\tiny \texttt{ce = !step || req\_edge}}};
+  \node[blkdark,minimum width=2.4cm,minimum height=1.85cm] (core) at (12.35,1.9) {\texttt{tt\_um\_msf}\\(MSFCORE-V4)\\{\tiny 2$\times$ RAMB18E2}\\{\tiny \texttt{ena = 1'b1}}};
+
+  % Board I/O
+  \node[blk,fill=warnBg,draw=warnAmber,minimum width=2.65cm,minimum height=0.62cm] (sw) at (15.85,3.0) {\texttt{PL\_USER\_SW[7:0]}};
+  \node[blk,fill=warnBg,draw=warnAmber,minimum width=2.65cm,minimum height=0.62cm] (pb) at (15.85,2.2) {\texttt{PL\_USER\_PB[3:0]}};
+  \node[blk,fill=passBg,draw=passGreen,minimum width=2.65cm,minimum height=0.62cm] (led) at (15.85,1.4) {\texttt{PL\_USER\_LED[7:0]}};
+  \node[blkred,minimum width=2.65cm,minimum height=0.62cm] (ja) at (15.85,0.6) {\texttt{JA\_tri\_io[7:0]} (3.3V)};
+
+  \draw[darr] (ps.east |- 0,2.55) -- node[above,font=\tiny]{\texttt{emio\_gpio\_o/t/i}} (7.45,2.55);
+  \draw[arrt] (ps.east |- 0,1.72) -- node[above,pos=0.35,font=\tiny]{\texttt{pl\_clk0}} (7.12,1.72) |- (bufg.west |- 0,1.2);
+  \draw[arrt] (5.55,1.72) -- (psr.north);
+  \draw[arr] (psr.east) -- ++(0.45,0) |- (sync.west |- 0,2.22);
+  \draw[arr] (bufg.east) -- node[below,font=\tiny]{\texttt{core\_gclk}} (core.west |- 0,1.2);
+  \draw[arr] (sync.east) -- node[above,font=\tiny]{\texttt{rst\_n}} (core.west |- 0,2.52);
+  \draw[arr] (sw.west) -- (13.95,3.0);
+  \draw[arr] (pb.west) -- (13.95,2.2);
+  \draw[arr] (core.east |- 0,1.4) -- (led.west);
+  \draw[darr] (core.east |- 0,0.6) -- (ja.west);
+\end{tikzpicture}
+\caption{AUP-ZU3 Block Design (\texttt{fpga/vivado/msf\_bd.tcl}) and \texttt{aup\_zu3\_io.v} Step/Free-Run Wrapper. In step mode (\texttt{EMIO[11]=1}), each toggle of \texttt{REQ} pulses \texttt{BUFGCE} for exactly 1 clock cycle, captures \texttt{\{uio\_oe, uio\_out, uo\_out\}} on the following clock, and flips \texttt{ACK} one clock later.}
+\label{fig:fpga-bd}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Vivado 2024.1 Routed FPGA Reports (\texttt{fpga/reports/}, \texttt{xczu3eg-sfvc784-2-e}, 12.000\,MHz, 6\,Nov 2026) and 19\,Dec Rebuild}
+\label{tab:fpga-reports}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{3.5cm}C{2.0cm}C{2.0cm}L{3.3cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Metric} & \color{white}\textbf{Used / Value} & \color{white}\textbf{Avail / Limit} & \color{white}\textbf{Util\% / Endpoints} & \color{white}\textbf{Engineering Notes} \\
+\midrule
+CLB LUTs (Logic / SRL) & 2,620 (2,619 / 1) & 70,560 & 3.71\% (502 CLBs) & 12 \texttt{CARRY8}, 189 \texttt{F7}, 4 \texttt{F8} muxes \\
+\rowcolor{softBg}CLB Registers (FF / Latch) & 1,648 / \textbf{0} & 141,120 & 1.17\% & 1,503 async-rst, 87 async-set, 58 sync \\
+Block RAM (\texttt{RAMB18E2}) & 2 (1 tile) & 432 (216 tiles) & 0.46\% & Unified 2,048$\times$16 dual-port SRAM \\
+\rowcolor{softBg}DSPs / Bonded IOB & 0 / 25 & 360 / 252 & 0.00\% / 9.92\% & 17 HP (1.2\,V) + 8 HD (3.3\,V PMOD JA) \\
+Setup WNS (6\,Nov / 19\,Dec) & +74.354 / +40.606 & $\ge$0\,ns (83.33\,ns) & 0 / 4,750 failing & Worst path: Boot ROM $\rightarrow$ regfile ($\sim$9\,ns) \\
+\rowcolor{softBg}Hold WHS (6\,Nov / 19\,Dec) & +0.012 / +0.004 & $\ge$0\,ns & 0 / 4,750 failing & Normal router finish; inside \texttt{ctrl} \\
+Recovery / Removal / Pulse W. & +80.38 / +0.30 / +41.12 & $\ge$0\,ns & 0 / 1,653 PW failing & DRC clean; \texttt{report\_cdc} empty (1 clk) \\
+\rowcolor{softBg}On-Chip Power (Total / Dyn) & 2.649\,W / 2.307\,W & $T_J = 31.2^\circ$C & PL static 0.239\,W; PS8 2.302\,W & PL logic/BRAM $<$1\,mW each; low conf.\ (no SAIF) \\
+Methodology Warnings & \multicolumn{4}{p{13.0cm}@{}}{\texttt{LUTAR-1} (1): 4-input AND \texttt{rst\_n} drives 1,552 async clears in \texttt{aup\_zu3\_io.v}; \texttt{TIMING-18} (36): JA/SW/PB/LED lack I/O delay constraints (2-FF synced); \texttt{CLKC-9} (1 advisory): \texttt{BUFGCE} behind PS buffer.} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\textbf{Build Commands \& Clock Guard:}
+\begin{lstlisting}[language=bash,caption={AUP-ZU3 Vivado 2024.1 Batch Build and Vitis Platform Scripts}]
+python tools/check_fpga_sync.py                                   # confirm fpga/rtl matches src/
+vivado -mode batch -source fpga/vivado/build.tcl                  # 12 MHz IOPLL (1500/125), -> fpga/build/vivado/
+vivado -mode batch -source fpga/vivado/build.tcl -tclargs --mhz 48  # DPLL target (see Errata: 19 Dec got 44.4444 MHz -> rejected!)
+vitis -s fpga/ps/build_platform.py                                # rebuild platform from new XSA (MSF_CORE_MHZ=12 or 48)
+\end{lstlisting}
+\noindent{\footnotesize \textbf{Important:} \texttt{build.tcl} uses \texttt{synth\_checkpoint\_mode None} (avoiding Vivado 2024.1's \texttt{TclStackFree} OOC crash on \texttt{proc\_sys\_reset}), verifies zero \texttt{RM\_IHPSG13*} cells and zero black boxes, confirms \texttt{u\_sram} inferred as \texttt{RAMB*}, and aborts if \texttt{WNS<0}, \texttt{WHS<0}, or \texttt{clk\_pl\_0} deviates by $>$0.1\% from requested MHz (which caught the 19\,Dec 44.4444\,MHz DPLL mismatch!).}
+
+\subsection{External MCU Bench Setup (\texttt{mcu\_test}, \texttt{mcu\_v3}, LP-MSPM0G3519)}
+\label{sec:fpga-mcu}
+The PS bare-metal apps in \texttt{fpga/ps/} include: \texttt{loader/} (loads \texttt{blink.s} for 1\,Hz LED0), \texttt{hil/} (67 C protocol tests stepped cycle-by-cycle with CRC-32 execution digests; optional \texttt{-DMSF\_HIL\_MCU} runs \texttt{swd\_mcu} to read a real Cortex-M target's DPIDR/CPUID over SWD), \texttt{mcu\_test/} (loads \texttt{mcu\_protocol\_target.s}: free-running 12\,MHz UART/SPI/I$^2$C target against LP-MSPM0G3519), and \texttt{mcu\_v3/} (loads \texttt{mcu\_v3\_peer.s}, 278\,w: MSPM0 synthesises 10BASE-T frames at 5\,cyc/bit and USB FS packets at 4\,cyc/bit via 16\,Mbit/s SPI after self-calibrating $T$ against SYSOSC, plus tests the Late Guard across states A--D!). \textbf{Note:} Both MCU peers swap UART pins relative to the Boot ROM (\texttt{uio[0]}=RX, \texttt{uio[1]}=TX).

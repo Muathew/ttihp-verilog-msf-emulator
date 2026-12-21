@@ -1,0 +1,317 @@
+% ============================================================================
+% Section 1: TI-Style Cover Page, TOC, Revision History & Device Overview
+% ============================================================================
+\thispagestyle{empty}
+
+% Top TI-style banner
+\noindent
+\begin{tikzpicture}[x=\textwidth,y=1mm]
+  \fill[neoSlate] (0,0) rectangle (1,21);
+  \fill[tiRed] (0,21) rectangle (1,23.5);
+  \fill[tiRed] (0,0) rectangle (0.015,21);
+  \node[anchor=west,text=white,font=\fontsize{22}{24}\selectfont\bfseries] at (0.032,12.8) {MSFCORE-V4 \;\textnormal{\fontsize{13}{15}\selectfont\color{cyan!25}(\texttt{tt\_um\_msf})}};
+  \node[anchor=west,text=white!90,font=\footnotesize] at (0.032,5.0) {16-Bit Deterministic Four-Thread Protocol-Emulator Core};
+  \node[anchor=east,text=white,font=\small\bfseries] at (0.975,14.2) {MSFS004A};
+  \node[anchor=east,text=white!85,font=\footnotesize] at (0.975,8.6) {DECEMBER 2026};
+  \node[anchor=east,text=cyan!25,font=\scriptsize] at (0.975,3.8) {ISA v4.0 \;|\; SG13CMOS5L \;|\; XCZU3EG};
+\end{tikzpicture}
+
+\vspace{4pt}
+\noindent{\footnotesize\color{textMuted}\textbf{Technical Datasheet \& Reference Manual} \hfill Authors: Sam, Muath \;$\cdot$\; \texttt{Muathew/ttihp-verilog-msf-emulator} \;$\cdot$\; Commit: \texttt{8fa0b4a} \;$\cdot$\; Apache-2.0}
+\vspace{2pt}
+{\color{borderGray}\hrule height 0.6pt}
+\vspace{6pt}
+
+% ---- Two-column TI front page ----
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+  {\normalsize\bfseries\color{tiRed}1\; Features}
+  \vspace{2pt}{\color{tiRed}\hrule height 0.8pt}\vspace{3pt}
+  {\footnotesize
+  \begin{itemize}[leftmargin=1.2em,itemsep=1.6pt]
+    \item \textbf{Deterministic 16-bit RISC core} with fixed, ISA-specified cycle costs: 1 cycle/instr (single-thread), 2 cycles taken redirect, 1 slot/instr with 0-cycle branches in multi-thread mode
+    \item \textbf{4 barrel-interleaved hardware threads} (T0--T3): independent PC (11-bit), R0--R7, \texttt{Z}/\texttt{N} flags, \texttt{TMO}, \texttt{LATE}, \texttt{ESEL}, and timed-pin slot; strict fixed rotation
+    \item \textbf{Hardware Timed Pins (\texttt{AT} / \texttt{TS}, v4):} cycle-exact edge placement independent of thread load; zero jitter measured across 1--4 threads; late writes are \textbf{refused} (never emitted late) and proved for all time (\textbf{F17})
+    \item \textbf{Two independent engine sets (v4):} 2$\times$ TX SERDES, 2$\times$ RX SERDES, 2$\times$ 32-bit CRC units across all 24 digital pins (\texttt{uio}, \texttt{ui}, \texttt{uo})
+    \item \textbf{Generic line-code engines:} NRZ, NRZI, Manchester (IEEE~802.3), phase-tracking Manchester PLL (mode 3) with \textbf{fine half-cycle sampling} (10BASE-T $\pm$13.5\,ns jitter), HDLC/CAN/USB bit stuffing, error flags (\texttt{E\_FRAME}, \texttt{E\_STUFF}, \texttt{E\_UNDER}), and \textbf{external-clock slave mode}
+    \item \textbf{On-chip Logic Analyser (Capture Engine):} 8-ch ring buffer in SRAM (sample or change mode), level/edge trigger, pre-trigger history, zero timing impact on CPU (\textbf{F9})
+    \item \textbf{Inter-thread hardware FIFO:} 2--256 words in SRAM with hardware pointers (1-cycle \texttt{FIFO\_PUT}, 2-cycle \texttt{FIFO\_GET}, mod-128 drop counter)
+    \item \textbf{Opt-in glitch filter} per \texttt{uio} pin (1--15 cycles) and \textbf{Late Guard} (forces guarded \texttt{uio\_oe} off on deadline miss)
+    \item \textbf{Memory:} 2,048$\times$16 dual-port SRAM (4$\times$ IHP \texttt{RM\_IHPSG13\_2P\_512x16}) + 128-word Boot ROM (115 words active)
+    \item \textbf{Boot \& Debug:} framed UART loader (fixed 104\,cyc/bit or \textbf{autobaud} via \texttt{0xFF}), 2-phase parallel loader, CRC-8/0x07, zero-clock dual-page \textbf{Debug View}
+    \item \textbf{Sign-off \& Evidence:} 50\,MHz (20\,ns) all-corner STA on IHP SG13CMOS5L (8$\times$4 tiles); GL-SDF slow/fast/random-SRAM pass; \texttt{dprove} netlist=RTL; 336 cocotb tests / 81 modules; AUP-ZU3 FPGA 67/67 HIL + 304/304 MSPM0 (12\,MHz)
+  \end{itemize}}
+
+  \vspace{5pt}
+  {\normalsize\bfseries\color{tiRed}2\; Applications}
+  \vspace{2pt}{\color{tiRed}\hrule height 0.8pt}\vspace{3pt}
+  {\footnotesize
+  \begin{itemize}[leftmargin=1.2em,itemsep=1.2pt]
+    \item Multi-protocol device emulation (SPI target/25xx flash, I$^2$C EEPROM, PS/2 keyboard, 1-Wire responder, EM4100 RFID)
+    \item Real-time bus monitors, flight recorders \& timing-fault injectors (UART, SPI, I$^2$C, CAN 2.0A, USB LS/FS, 10BASE-T)
+    \item On-chip hardware-in-the-loop debug probes (JTAG IEEE~1149.1, ARM ADIv5 SWD) and UART-to-SPI bridges
+    \item Reverse engineering: automated pin finder, capture export (VCD/sigrok), protocol learning (\texttt{msf\_learn.py}), replay, margin sweeping, in-line interposers
+  \end{itemize}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  {\normalsize\bfseries\color{tiRed}3\; Description}
+  \vspace{2pt}{\color{tiRed}\hrule height 0.8pt}\vspace{3pt}
+  {\footnotesize
+  \textbf{MSFCORE-V4} (\texttt{tt\_um\_msf}) is a reprogrammable 16-bit protocol-emulator processor built for \textbf{pins and time}. Rather than embedding fixed UART, SPI, I$^2$C, USB, or Ethernet controllers in silicon, the device pairs a deterministic four-thread RISC core with generic line-code SERDES engines, dual 32-bit CRC engines, hardware timed-pin slots, a non-intrusive capture engine, and an inter-thread FIFO. Protocols are loaded into SRAM after fabrication (or FPGA configuration) over UART or a two-phase parallel port.
+
+  \vspace{2.5pt}
+  Unlike conventional MCUs where timing depends on caches, dynamic schedulers, or interrupt latency, every instruction cost in \texttt{msfcore} is a \textbf{contract of the ISA}. This enables static deadline certification (\texttt{tools/msf\_timing.py}), the timing-first compiler \texttt{msfc} (which refuses uncertifiable source lines at compile time), and cycle-exact hardware replies via \texttt{AT}/\texttt{TS}: an edge leaves on its exact cycle, or it is refused with \texttt{Z=1}, \texttt{LATE}, and optional pin tri-state by the Late Guard.
+
+  \vspace{2.5pt}
+  The design targets both \textbf{IHP SG13CMOS5L} (Tiny Tapeout 8$\times$4 shuttle, March 2027, signed off at 50\,MHz) and \textbf{AMD/Xilinx Zynq UltraScale+ XCZU3EG} (AUP-ZU3 FPGA evaluation board, running bare-metal Zynq PS software and tested free-running against a TI LP-MSPM0G3519 MCU).}
+
+  \vspace{6pt}
+  {\normalsize\bfseries\color{tiRed}Device Information}
+  \vspace{2pt}{\color{tiRed}\hrule height 0.8pt}\vspace{2pt}
+  {\scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}L{2.7cm}L{5.5cm}@{}}
+    \rowcolor{neoSlate}\color{white}\textbf{Parameter} & \color{white}\textbf{Specification} \\
+    Part Number / Top & \texttt{MSFCORE-V4} / \texttt{tt\_um\_msf} \\
+    \rowcolor{softBg}Entry / Origin & Jane Street Protocol-Emulator ASIC Competition \\
+    ASIC Process / PDK & IHP SG13CMOS5L (\texttt{89d42ee6}), LibreLane 3.1.0.dev4 \\
+    \rowcolor{softBg}Tile Size / Die Area & 8$\times$4 Tiny Tapeout tiles (1724.16$\times$710.64\,$\mu$m) \\
+    Digital I/O Pins & 24 (8 \texttt{ui\_in}, 8 \texttt{uo\_out}, 8 bidir \texttt{uio}) + \texttt{clk}, \texttt{rst\_n}, \texttt{ena} \\
+    \rowcolor{softBg}Core Clock (Sign-Off) & 50\,MHz (20\,ns), all PVT corners; 48\,MHz in \texttt{info.yaml} \\
+    Supply (Core Macro) & 1.20\,V typ (1.08\,V slow -- 1.32\,V fast); 3.3\,V board I/O \\
+    \rowcolor{softBg}Operating Temp (Lib) & $-40^\circ$C to $+125^\circ$C (std cell); $-55^\circ$C to $+125^\circ$C (SRAM) \\
+    On-Chip Memory & 2,048$\times$16 SRAM (4\,KB) + 128$\times$16 Boot ROM \\
+    \rowcolor{softBg}FPGA Target & AMD XCZU3EG (\texttt{xczu3eg-sfvc784-2-e}), AUP-ZU3 V3I1 \\
+    FPGA Clock Verified & 12.000\,MHz free-run; single-stepped via \texttt{BUFGCE} \\
+    \rowcolor{softBg}Hardware ID (Page 3) & \texttt{CHIPID=0x4D53}, \texttt{CHIPVER=0x0400}, \texttt{CAPS=0x0BBF} \\
+    Firmware Library & 80 \texttt{.s} programs (11,044 words) + 3 \texttt{msfc} sources \\
+    \rowcolor{softBg}License & Apache-2.0 (\texttt{Verilog-2005}, zero latches) \\
+    \bottomrule
+  \end{tabular}}
+\end{minipage}
+
+\begin{landscape}
+\thispagestyle{empty}
+{\large\bfseries\color{neoSlate}Simplified Functional Block Diagram \hfill {\small\normalfont\color{tiRed}\textbf{MSFCORE-V4 (\texttt{tt\_um\_msf}) \;\textbar\; MSFS004A}}}
+\vspace{2pt}{\color{tiRed}\hrule height 1.2pt}\vspace{6pt}
+
+% ---- Spacious Full-Page Landscape Block Diagram (25.6cm x 12.6cm) ----
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  % Outer chip / FPGA core boundary
+  \draw[neoSlate,line width=1.3pt,rounded corners=4pt,fill=softBg!45] (0,0) rectangle (25.8,12.6);
+  \fill[neoSlate] (0,12.02) rectangle (25.8,12.6);
+  \node[anchor=west,font=\small\bfseries\color{white}] at (0.35,12.31) {\texttt{tt\_um\_msf} --- 8$\times$4 Tiny Tapeout Die (IHP SG13CMOS5L, 50\,MHz) \;|\; AMD XCZU3EG PL Core (12\,MHz)};
+  \node[anchor=east,font=\scriptsize\color{cyan!25}] at (25.45,12.31) {Single Clock Domain: \texttt{clk} $\cdot$ \texttt{rst\_n} (2-FF release) $\cdot$ \texttt{ena} (unused)};
+
+  % ---- Row 1: Top-level Pad Interfaces (y=10.55..11.55) ----
+  \node[blkdark,minimum width=4.6cm,minimum height=0.95cm] (ui) at (2.8,11.05) {\small\texttt{ui\_in[7:0]}\\{\scriptsize 8 Dedicated Inputs $\cdot$ Boot Straps $\cdot$ Debug Sel}};
+  \node[blkdark,minimum width=5.6cm,minimum height=0.95cm] (uio) at (11.2,11.05) {\small\texttt{uio\_in / uio\_out / uio\_oe[7:0]}\\{\scriptsize 8 Bidirectional GPIO (\texttt{oe=1} drives pad)}};
+  \node[blkdark,minimum width=4.8cm,minimum height=0.95cm] (uo) at (22.0,11.05) {\small\texttt{uo\_out[7:0]}\\{\scriptsize 8 Dedicated Outputs $\cdot$ Boot Status $\cdot$ Debug Byte}};
+
+  % ---- Row 2: Input Sync / Conditioning & Output Pad Stage (y=8.55..9.65) ----
+  \node[blkteal,minimum width=4.6cm,minimum height=1.05cm] (uis) at (2.8,9.1) {2-FF Sync (\texttt{ui\_sync})\\{\scriptsize + raw pad tap (\texttt{rx\_hn1/2}) for fine RX}\\{\scriptsize + \texttt{dbg\_mode} latched at \texttt{rst\_s=0}}};
+  \node[blkteal,minimum width=5.2cm,minimum height=1.05cm] (uios) at (8.7,9.1) {2-FF Sync + Glitch Filter\\{\scriptsize \texttt{tt\_um\_msf\_filt}: 1--15 cyc/pin (\texttt{uio} only)}\\{\scriptsize Unfiltered tap $\rightarrow$ Capture Engine}};
+  \node[blkred,minimum width=5.8cm,minimum height=1.05cm] (pio) at (16.2,9.1) {Registered Pad Mux (\texttt{tt\_um\_msf\_pio})\\{\scriptsize \texttt{pad\_out}, \texttt{pad\_oe}, \texttt{pad\_uo} FFs (glitchless, \textbf{F18})}\\{\scriptsize Priority: Late Guard $>$ TX1 $>$ TX0 $>$ OUT/UO}};
+  \node[blk,minimum width=4.8cm,minimum height=1.05cm,fill=purpleBg,draw=purpleAccent] (dbg) at (22.4,9.1) {Debug View Mux (\texttt{ui\_in[2]} @ rst)\\{\scriptsize Combinational \texttt{ui\_in[7:1]} select}\\{\scriptsize Zero-clock 2-page \texttt{uo\_out} readback}};
+
+  % ---- Row 3: Core + Dual Engine Sets + Capture (y=3.45..7.65) ----
+  % Core container
+  \draw[neoSlate,line width=1.1pt,fill=white,rounded corners=3pt] (0.55,3.55) rectangle (14.55,7.65);
+  \fill[neoSlateMid] (0.55,7.15) rectangle (14.55,7.65);
+  \node[anchor=west,font=\footnotesize\bfseries\color{white}] at (0.85,7.4) {4-Thread Deterministic Barrel Core (\texttt{tt\_um\_msf\_ctrl}) --- Zero Cache $\cdot$ Zero Interrupts $\cdot$ Fixed ISA Costs};
+
+  % Inside core: 2 neat rows of 3 roomy blocks
+  \node[blk,minimum width=3.95cm,minimum height=1.35cm] (sched) at (2.85,6.05) {T0--T3 Barrel Arbiter\\{\scriptsize Strict round-robin over \texttt{run[3:0]}}\\{\scriptsize 1 cyc/instr (single), 0-cyc branch MT}\\{\scriptsize \texttt{TSTART}/\texttt{TSTOP} (\textbf{F12, F13})}};
+  \node[blk,minimum width=4.15cm,minimum height=1.35cm] (rf) at (7.45,6.05) {4$\times$ Private Regfiles\\{\scriptsize \texttt{tt\_um\_msf\_regfile}: 8$\times$16 + PC[10:0]}\\{\scriptsize \texttt{Z}/\texttt{N}/\texttt{LATE}, \texttt{TMO}, \texttt{ESEL[3:0]}}\\{\scriptsize \texttt{TS[15:0]} edge timestamp}};
+  \node[blk,minimum width=4.15cm,minimum height=1.35cm] (pipe) at (12.10,6.05) {2-Stage D/E Pipe + ALU\\{\scriptsize \texttt{tt\_um\_msf\_alu} + 1-deep E$\rightarrow$D fwd}\\{\scriptsize No branch pred. (\textbf{F14} PDR)}\\{\scriptsize 16-bit \texttt{SR} + \texttt{SER\_CFG}}};
+
+  \node[blkred,minimum width=4.05cm,minimum height=1.22cm] (at) at (2.90,4.35) {Timed-Pin Slots (4$\times$ \texttt{AT}/\texttt{TS})\\{\scriptsize 1-cyc res, 0 jitter (T3$\rightarrow$T0 tie order)}\\{\scriptsize Refuse if late (\texttt{Z=1, LATE}) --- \textbf{F17 proved}}};
+  \node[blk,minimum width=4.05cm,minimum height=1.22cm,fill=neoTealSoft!60,draw=neoTeal] (cnt) at (7.48,4.35) {32-Bit Timer + Port Decoder\\{\scriptsize \texttt{CNT[15:0]} + \texttt{CNT\_H[31:16]} (P3\#3)}\\{\scriptsize 4 Port Pages: P0--P3 (\texttt{ESEL[3:1]})}\\{\scriptsize \texttt{CHIPID=4D53} $\cdot$ \texttt{VER=0400} $\cdot$ \texttt{CAPS=0BBF}}};
+  \node[blk,minimum width=4.15cm,minimum height=1.22cm,fill=warnBg,draw=warnAmber] (fifo) at (12.10,4.35) {FIFO Ctrl + Late Guard\\{\scriptsize 2--256\,w SRAM queue (mod-128 drop)}\\{\scriptsize \texttt{LATE\_CLR} (M=1) forces \texttt{oe\_off=gpins}}\\{\scriptsize Tri-states guarded \texttt{uio\_oe} (\textbf{F15})}};
+
+  % Engine Set 0 & 1
+  \draw[neoTeal,line width=1.0pt,fill=neoTealSoft!35,rounded corners=3pt] (15.1,5.75) rectangle (20.4,7.65);
+  \node[anchor=north west,font=\scriptsize\bfseries\color{neoTeal}] at (15.3,7.55) {Engine Set 0 (\texttt{ESEL[0] = 0})};
+  \node[blkteal,minimum width=2.2cm,minimum height=0.82cm] (tx0) at (16.45,6.55) {TX SERDES 0\\{\tiny NRZ/NRZI/Manch}\\{\tiny ExtClk/Stuff}};
+  \node[blkteal,minimum width=1.6cm,minimum height=0.82cm] (rx0) at (18.55,6.55) {RX 0\\{\tiny PLL/Fine}\\{\tiny ExtClk}};
+  \node[blk,minimum width=4.6cm,minimum height=0.35cm,fill=white,draw=neoTeal,inner sep=2pt] (crc0) at (17.75,6.01) {\tiny CRC-32 Unit 0 (1--32b, 1b/cyc) + \texttt{ERR\_STAT 0}};
+
+  \draw[neoTeal,line width=1.0pt,fill=neoTealSoft!35,rounded corners=3pt] (15.1,3.55) rectangle (20.4,5.45);
+  \node[anchor=north west,font=\scriptsize\bfseries\color{neoTeal}] at (15.3,5.35) {Engine Set 1 (\texttt{ESEL[0] = 1}, wins TX mux)};
+  \node[blkteal,minimum width=2.2cm,minimum height=0.82cm] (tx1) at (16.45,4.35) {TX SERDES 1\\{\tiny NRZ/NRZI/Manch}\\{\tiny ExtClk/Stuff}};
+  \node[blkteal,minimum width=1.6cm,minimum height=0.82cm] (rx1) at (18.55,4.35) {RX 1\\{\tiny PLL/Fine}\\{\tiny ExtClk}};
+  \node[blk,minimum width=4.6cm,minimum height=0.35cm,fill=white,draw=neoTeal,inner sep=2pt] (crc1) at (17.75,3.81) {\tiny CRC-32 Unit 1 (1--32b, 1b/cyc) + \texttt{ERR\_STAT 1}};
+
+  % Capture Engine (right column)
+  \node[blk,minimum width=4.1cm,minimum height=4.05cm,fill=warnBg!80,draw=warnAmber,line width=1.0pt] (cap) at (23.15,5.6) {Capture Engine\\(\texttt{tt\_um\_msf\_cap})\\[5pt]{\scriptsize 8-ch Logic Analyser}\\{\scriptsize Unfiltered \texttt{uio\_sync}}\\{\scriptsize or \texttt{ui\_sync} source}\\[4pt]{\scriptsize Sample Mode (2/w)}\\{\scriptsize Change Mode (\{pin,dt\})}\\[4pt]{\scriptsize Level / Edge Trigger}\\{\scriptsize Post-trigger counter}\\[4pt]{\scriptsize 2-word non-blocking}\\{\scriptsize Port B write queue}\\{\scriptsize \textbf{Zero CPU stall (F9)}}};
+
+  % ---- Row 4: Unified Dual-View Memory Subsystem (y=0.65..2.55) ----
+  \draw[passGreen,line width=1.0pt,fill=passBg!45,rounded corners=3pt] (0.55,0.62) rectangle (25.25,2.58);
+  \node[anchor=north west,font=\scriptsize\bfseries\color{passGreen}] at (0.85,2.48) {Unified 2,048$\times$16 Dual-Port Memory Subsystem --- Port A: Instruction Fetch (0--2,047) \;\;|\;\; Port B: Data / \texttt{LD} / \texttt{ST} / \texttt{MEM\_W} / FIFO / Capture (0--2,047)};
+
+  \node[blkdark,minimum width=4.4cm,minimum height=1.22cm,fill=neoSlateMid] (rom) at (3.05,1.42) {Boot ROM (128$\times$16)\\{\scriptsize \texttt{0x000--0x07F} (115 active words)}\\{\scriptsize Reg.\ addr \texttt{a\_r} (50\,MHz fix)}\\{\scriptsize UART / \texttt{0xFF} Autobaud / Parallel}};
+
+  \node[blkdark,minimum width=4.4cm,minimum height=1.22cm] (b0) at (8.05,1.42) {SRAM Bank 0 (512$\times$16)\\{\scriptsize \texttt{0x000--0x1FF} (512\,w)}\\{\scriptsize Data 0--127 (FIFO def.\ 64--127)}\\{\scriptsize Code 128--511 (A gated $<$128)}};
+  \node[blkdark,minimum width=4.4cm,minimum height=1.22cm] (b1) at (12.85,1.42) {SRAM Bank 1 (512$\times$16)\\{\scriptsize \texttt{0x200--0x3FF} (512\,w)}\\{\scriptsize Def.\ Capture Ring 512--767}\\{\scriptsize \texttt{RM\_IHPSG13\_2P\_512x16}}};
+  \node[blkdark,minimum width=4.4cm,minimum height=1.22cm] (b2) at (17.65,1.42) {SRAM Bank 2 (512$\times$16)\\{\scriptsize \texttt{0x400--0x5FF} (512\,w)}\\{\scriptsize v4 Upper Code / Reloc.\ Buf}\\{\scriptsize \texttt{RM\_IHPSG13\_2P\_512x16}}};
+  \node[blkdark,minimum width=4.4cm,minimum height=1.22cm] (b3) at (22.45,1.42) {SRAM Bank 3 (512$\times$16)\\{\scriptsize \texttt{0x600--0x7FF} (512\,w)}\\{\scriptsize e.g.\ \texttt{spi\_flash.s} 512B Store}\\{\scriptsize \texttt{RM\_IHPSG13\_2P\_512x16}}};
+
+  % ---- Signal & Bus Interconnect Arrows ----
+  \draw[arr] (ui) -- node[right,font=\tiny]{8b} (uis);
+  \draw[arr] (uio.south) -- ++(0,-0.32) -| (uios.north) node[pos=0.25,above,font=\tiny]{\texttt{uio\_in[7:0]}};
+  \draw[arr] (pio.north) -- ++(0,0.32) -| (uio.south east) node[pos=0.25,above,font=\tiny]{\texttt{uio\_out/oe}};
+  \draw[arr] (pio.east) -- (dbg.west) node[midway,above,font=\tiny]{\texttt{uo\_fw}};
+  \draw[arr,color=purpleAccent] (dbg.north) -- (uo.south) node[midway,right,font=\tiny]{\texttt{uo\_out[7:0]}};
+  \draw[arr] (uis.south) -- (uis.south |- 0,7.65) node[midway,right,font=\tiny]{\texttt{ui\_sync}};
+  \draw[arr] (uios.south) -- (uios.south |- 0,7.65) node[midway,right,font=\tiny]{\texttt{uio\_f}};
+  \draw[arrt] (uios.south) -- ++(0,-0.4) -| (17.75,7.65) node[pos=0.18,above,font=\tiny]{RX pins (\texttt{ui}/\texttt{uio})};
+  \draw[arrt] (uis.east) |- (23.15,8.02) -- (cap.north) node[pos=0.42,above,font=\tiny]{raw unfiltered (\texttt{ui}/\texttt{uio\_sync})};
+  \draw[arr] (sched) -- (rf);
+  \draw[arr] (rf) -- (pipe);
+  \draw[arr] (pipe.south) -- (fifo.north);
+  \draw[arr] (rf.south) -- (cnt.north);
+  \draw[arr] (sched.south) -- (at.north);
+  \draw[arrr] (at.north west) -- ++(-0.18,0) |- (14.55,8.25) -| (pio.south west);
+  \draw[arrt] (14.55,6.55) -- (15.1,6.55);
+  \draw[arrt] (14.55,4.35) -- (15.1,4.35);
+  \draw[arrr] (17.75,7.65) -- (17.75,8.55) node[midway,right,font=\tiny]{TX0/TX1};
+  \draw[arr] (3.05,2.58) -- node[left,font=\tiny]{Port A (ROM)} (3.05,3.55);
+  \draw[darr] (8.05,2.58) -- node[right,font=\tiny]{Port A (fetch)} (8.05,3.55);
+  \draw[darr] (12.10,2.58) -- node[right,font=\tiny]{Port B (16b data)} (12.10,3.55);
+  \draw[arr,color=warnAmber,line width=0.9pt] (cap.south) -- (23.15,2.58) node[midway,right,font=\tiny]{idle-cyc Port B};
+
+  % Legend strip along very bottom of chip box
+  \node[font=\tiny\color{textMuted},anchor=west] at (0.85,0.28) {\textbf{Legend:} \;\;
+    \colorbox{neoTealSoft}{\strut Sync / Engines} \;\;
+    \colorbox{softBg}{\strut Core Logic} \;\;
+    \colorbox{tiRedSoft}{\strut Timed Pins / Pad Mux} \;\;
+    \colorbox{warnBg}{\strut Capture / Guard} \;\;
+    \colorbox{purpleBg}{\strut Debug View} \;\;
+    \colorbox{passBg}{\strut Memory (FPGA: 2$\times$ RAMB18E2)}};
+\end{tikzpicture}
+\end{center}
+
+\vspace{4pt}
+\begin{tiimp}[DOCUMENT STATUS \& PRE-SILICON NOTICE]
+No fabricated IHP SG13CMOS5L silicon exists as of December 2026; the shuttle tape-out is scheduled for March 2027. Every ASIC timing, area, and power number in this datasheet comes from post-route static timing analysis (OpenSTA/LibreLane), extracted RC parasitics, gate-level SDF simulation, and Foundry Liberty models. Every live hardware number comes from the AMD AUP-ZU3 FPGA port (12\,MHz free-run against a TI LP-MSPM0G3519 and single-stepped HIL tests). Pad switching speed on CMOS5L is \textbf{uncharacterised} (FAQ estimate: $\sim$10\,ns round trip / $\sim$66\,MHz output). See Section~\ref{sec:errata} for all open items, known limits, and specification notes.
+\end{tiimp}
+
+\vspace{4pt}
+\noindent{\scriptsize\color{textMuted}\textbf{Important Notice:} Open-source hardware documentation published under the Apache-2.0 License. This document combines the structural conventions of the Texas Instruments SLAS/SPRS datasheet series with the architectural and verification depth of the NEORV32 datasheet. All quantitative claims are traceable to repository artefacts listed in Section~\ref{sec:verification}.}
+\end{landscape}
+
+\clearpage
+% ============================================================================
+% Page 2: Table of Contents, Audience Guide & Revision History
+% ============================================================================
+\tableofcontents
+\vspace{8pt}
+{\color{borderGray}\hrule height 0.6pt}
+\vspace{6pt}
+
+\subsection*{How to Use This Datasheet (Reader Navigation)}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{3.7cm}L{6.0cm}L{7.3cm}@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Target Audience} & \color{white}\textbf{Primary Need} & \color{white}\textbf{Recommended Reading Path} \\
+\midrule
+\textbf{FPGA / Board Engineers} & Instantiating \texttt{tt\_um\_msf}, constraints, BRAM replacement, EMIO/PMOD wiring, clock/reset bring-up & \S\ref{sec:pinout} (Pinout \& Straps) $\rightarrow$ \S\ref{sec:specs} (Timing/Util) $\rightarrow$ \S\ref{sec:fpga} (FPGA Port, XDC, Vivado, PS/MCU) $\rightarrow$ \S\ref{sec:apps} (Checklists) \\
+\rowcolor{softBg}\textbf{ASIC / Physical Design Engineers} & Floorplan, SRAM PDN integration, SDC false paths, hold margins, precheck, GL-SDF, LVS/DRC & \S\ref{sec:specs} (PVT/SRAM Lib/Power) $\rightarrow$ \S\ref{sec:asic} (8$\times$4 Layout, PDN Fix, A3/B3/F2) $\rightarrow$ \S\ref{sec:verification} (STA, SDF, \texttt{dprove}) \\
+\textbf{Embedded Software / Protocol Engineers} & Writing cycle-exact firmware, configuring SERDES/CRC/Capture/FIFO, using \texttt{AT}/\texttt{TS}, \texttt{msfc}, boot loading & \S\ref{sec:arch} (Timing \& Slots) $\rightarrow$ \S\ref{sec:isa} (ISA v4) $\rightarrow$ \S\ref{sec:periph} (Registers) $\rightarrow$ \S\ref{sec:boot} (Boot/Host) $\rightarrow$ \S\ref{sec:toolchain} (\texttt{msfc}/Checker/FW) \\
+\rowcolor{softBg}\textbf{Verification / Review Engineers} & Independent checks, formal proof scope, mutation score, planted bugs, errata, AI transparency & \S\ref{sec:verification} (F1--F21, NI, GL-SDF, \texttt{sigrok}, \texttt{drand}) $\rightarrow$ \S\ref{sec:errata} (Errata, Bugs \& Open Items) \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{6pt}
+\subsection*{Revision History}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{1.8cm}L{2.0cm}L{2.0cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Version} & \color{white}\textbf{Date} & \color{white}\textbf{Process / Size} & \color{white}\textbf{Key Architectural, Verification \& Physical Changes} \\
+\midrule
+v1.0 & 2026-09-24 -- 10-14 & SG13G2 (6$\times$4) & Initial hybrid 16-bit RISC + SR, 512\,w SRAM (macro integrated 30\,Sep after flip-flop SRAM failed DRC at $\sim$31K cells), basic UART bootloader, bit-banged demos. \\
+\rowcolor{softBg}v2.0 & 2026-10-16 -- 17 & SG13G2 $\rightarrow$ CMOS5L (6$\times$4) & Fixed v1 review bugs B1--B9; 2-FF input synchronisers; ISA v2.0 (EXT group, \texttt{CALL imm11}, per-bit pins); SERDES TX/RX, CRC-32, 2 hardware threads; framed CRC-8 boot ROM v2 (UART + parallel); independent ISA model + formal F1--F7; 6,893 cells synth. First AUP-ZU3 FPGA port (18\,Oct, 14/14 stepped C tests). \\
+v2.1 & 2026-10-21 & CMOS5L (6$\times$4) & Per-thread \texttt{TMO}, hardware FIFO (\texttt{PW}/\texttt{PR}), dual-page Debug View, 2nd SRAM bank (1,024\,w), Capture Engine (LA), Manchester RX mode 2, glitch filter, 4 hardware threads (T0--T3); mutation score 38/40. \\
+\rowcolor{softBg}v2.2 & 2026-10-23 -- 11-06 & CMOS5L (6$\times$4) & Late \texttt{WAIT\_CMP} releases immediately with \texttt{Z=1} and \texttt{LATE} flag (F10/F11); shuttle flow \texttt{tt-gds-action@ttihp27a} signed off at 30\,ns (33\,MHz, CI \texttt{42393871451}, slow +3.62\,ns, hold +0.08\,ns, 17,245 cells); \texttt{netlist\_equiv.py} (\texttt{dprove}); 67/67 HIL C tests + 148/148 LP-MSPM0G3519 passes (12\,MHz). \\
+v3.0 & 2026-11-08 -- 09 & CMOS5L (6$\times$4) & Added D/E decode stage (20\,ns target), Late Guard (\texttt{LATE\_CLR} bit 15, F15), RX mode 3 phase-tracking Manchester PLL (10BASE-T), F14/F16 NI miter; 79 firmware programs; drand blind draw (6 protocols judged by \texttt{sigrok-cli}). \\
+\rowcolor{softBg}\textbf{v4.0} & \textbf{2026-11-11 -- 23} & \textbf{CMOS5L (8$\times$4)} & \textbf{Current ASIC ISA.} Review fixes (B1 store-ahead=3, B2 2-FF reset sync, B4 registered glitchless pads, B5 bank-0 port-A gate, B7 SDC false path); 4$\times$ SRAM macros (\textbf{2,048$\times$16}, 11-bit PC); \texttt{ESEL} + port pages 0--3; \textbf{Timed Pins (\texttt{AT}/\texttt{TS}, F17 proved for all time by k-induction)}; \textbf{2nd engine set}; external clock, general stuffing, error flags, \textbf{fine mode} (10BASE-T $\pm$13.5\,ns); ROM autobaud (\texttt{0xFF}); \texttt{CHIPID}/\texttt{CHIPVER}/\texttt{CHIPCAPS}/\texttt{CNT\_H}; \texttt{msfc} compiler. Fixed SRAM VPWR/VGND short (15\,Nov). \textbf{Signed off at 20\,ns (50\,MHz) all corners} (20\,Nov, CI \texttt{44698976647}, fine mode). GL-SDF slow/fast/random-SRAM pass (CI \texttt{44821883241}). AUP-ZU3 v4 board test: 304/304 vs MSPM0 (17\,Nov). \\
+v4.0-A3 & 2026-11-28 -- 29 & CMOS5L (8$\times$4) & Physical optimisation (\texttt{opt-hold}): post-CTS/GRT hold margins retuned to 0.25/0.30\,ns (run A3: $-$318 hold cells, slow setup +2.80\,ns, fast hold +0.26\,ns, \textbf{0 slew warnings}). \\
+\rowcolor{softBg}MSFS004A & 2026-12-19 -- 20 & CMOS5L / XCZU3EG & Rebuilt \texttt{main} on AUP-ZU3 (12\,MHz WNS +40.606\,ns, WHS +0.004\,ns); HIL 67/67 PASS; \texttt{mcu-gapless-slack} merged (20/20 USB checks PASS at \texttt{3647/3456 cyc}). 48\,MHz DPLL build rejected at 44.4444\,MHz by clock guard. \\
+\bottomrule
+\end{tabularx}}
+
+\clearpage
+% ============================================================================
+% Section 1 (numbered body): Overview & Architecture Comparison
+% ============================================================================
+\section{Overview and Architectural Comparison}
+\label{sec:overview}
+
+\subsection{Design Philosophy}
+Most programmable protocol interfaces fall into one of two categories: minimal pin-shifting state machines with limited decision-making logic (e.g., Raspberry Pi RP2040 PIO), or general-purpose microcontrollers whose exact edge timing is obscured by caches, pipelines, buses, or interrupt jitter. \textbf{MSFCORE-V4} takes a deliberate hybrid path inspired by PIO's exact-timing ethos, TI PRU's single-cycle determinism, and XMOS's timed ports, while adding hardware refusal and static deadline certification:
+
+\begin{enumerate}
+  \item \textbf{Time is a contract of the ISA, not an implementation detail.} Single-thread instructions take 1 cycle (2 for taken redirects or loads); multi-thread instructions take exactly one slot of their thread (no branch penalty). A static abstract interpreter (\texttt{tools/msf\_timing.py}) and compiler (\texttt{tools/msfc.py}) certify deadlines \emph{before} execution.
+  \item \textbf{An edge leaves on its cycle, or not at all.} Per-thread timed-pin slots (\texttt{AT}/\texttt{TS}, port page 1) decouple pad transitions from thread scheduling jitter. A write that arrives after its target time (1--255 cycles behind) or while the slot is occupied is \textbf{refused}---never emitted late---raising \texttt{Z=1}, setting the sticky \texttt{LATE} flag, and optionally engaging the Late Guard to release guarded output enables.
+  \item \textbf{Generic line-code hardware, firmware framing.} Two independent engine sets (TX, RX, CRC-32) handle NRZ, NRZI, Manchester, phase-tracking Manchester PLL (with dual-edge fine sampling), arbitrary run-length bit stuffing, error flags, and external-clock shifting across all 24 pins. Protocol state machines and framing remain in loadable firmware.
+  \item \textbf{Zero-trust layered verification.} RTL is checked against an independent Python ISA model written from \texttt{docs/isa.md}, formal properties (\textbf{F1--F21}) with planted bugs, gate-level SDF simulation, sequential netlist-to-RTL equivalence (\texttt{dprove}), mutation testing, \texttt{sigrok-cli} decoders, and a blind \texttt{drand} protocol draw.
+\end{enumerate}
+
+\subsection{Comparison Against Generations and Peer Architectures}
+\label{sec:compare}
+Table~\ref{tab:arch-compare} compares \texttt{msfcore} against RP2040 PIO, TI PRU, and XMOS xCORE. Table~\ref{tab:gen-compare} summarizes the evolution across \texttt{msfcore} v2.2, v3, and v4.
+
+\begin{table}[htbp]
+\centering
+\caption{Architectural Comparison: \texttt{msfcore} v4 vs.\ RP2040 PIO, TI PRU, and XMOS xCORE}
+\label{tab:arch-compare}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{2.25cm}L{3.0cm}L{2.8cm}L{3.0cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Dimension} & \color{white}\textbf{RP2040 PIO} & \color{white}\textbf{TI PRU (AM335x/Sitara)} & \color{white}\textbf{XMOS xCORE} & \color{white}\textbf{MSFCORE-V4 (\texttt{tt\_um\_msf})} \\
+\midrule
+Timing Model & 1 cyc/instr per SM; side-set \& \texttt{[n]} delays & 1 cyc/instr deterministic core (200\,MHz typ) & Up to 8 hw threads on barrel scheduler; timed ports & 1 cyc/instr (single), 1 slot/instr (1--4 threads); costs in ISA \\
+\rowcolor{softBg}On-Chip Decisions & Minimal (JMP pin/scratch); ARM core frames data & Full 32-bit ALU, branches, register file & Full 32-bit CPU threads & Full 16-bit ALU, 8 regs/thread, 2,048$\times$16 SRAM; decisions at bit rate \\
+Time as Operand & Relative delays \texttt{[0..31]}, \texttt{WAIT pin} & Free-running cycle counter (poll/compare) & \texttt{p @ t <: v}, \texttt{p :> v @ t} & Absolute \texttt{WAIT\_CMP} + \texttt{AT}/\texttt{TS} timed-pin slots + 32-bit \texttt{CNT} \\
+\rowcolor{softBg}Missed Deadline & Silent & Silent & Port stalls/waits until time wraps & \textbf{Refused} (\texttt{Z=1}, \texttt{LATE}), optional \textbf{Late Guard} tri-states \texttt{uio\_oe} \\
+Line-Code Engines & Shift regs (ISR/OSR); software stuffing/CRC & None natively (peripheral/CPU) & Software / port serialization & 2$\times$ TX/RX (NRZ/NRZI/Manch/PLL/ExtClk/Stuff) + 2$\times$ CRC-32 \\
+\rowcolor{softBg}Timing Proof / Tool & Manual cycle counting & Manual / PRU cycle count & XTA static timing analyser & Static checker (\texttt{msf\_timing.py}), \texttt{msfc} refuse-if-late, \textbf{F17}/\textbf{F21} \\
+Typical Code/Job & Smaller (e.g.\ WS2812: 4 instr, 10 cyc/bit) & Larger (full CPU + framing) & C/XC (large memory) & Whole job on chip (WS2812: 52\,w, 15 cyc/bit; UART: 29\,w) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Feature Evolution Across Signed-Off \texttt{msfcore} Generations (Also Distinguishable via Page 3 \texttt{CHIPID})}
+\label{tab:gen-compare}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{3.5cm}C{3.8cm}C{3.8cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Feature} & \color{white}\textbf{v2.2 (\texttt{main} pre-v4)} & \color{white}\textbf{v3.0 (branch \texttt{v3})} & \color{white}\textbf{v4.0 (Current, \texttt{main})} \\
+\midrule
+Tiny Tapeout Tile Size & 6$\times$4 ($\sim$0.75\,mm$^2$) & 6$\times$4 ($\sim$0.75\,mm$^2$) & \textbf{8$\times$4 (1724.16$\times$710.64\,$\mu$m, $\sim$1.225\,mm$^2$)} \\
+\rowcolor{softBg}SRAM Capacity / Macros & 1,024$\times$16 (2 macros, 10-bit) & 1,024$\times$16 (2 macros, 10-bit) & \textbf{2,048$\times$16 (4 macros, 11-bit PC/addr)} \\
+Pipeline / Pad Outputs & 1-stage fetch/exec; comb.\ mux & 2-stage D/E + fwd; comb.\ mux & 2-stage D/E + fwd; \textbf{registered glitchless pads} \\
+\rowcolor{softBg}Reset Release & Raw async \texttt{rst\_n} & Raw async \texttt{rst\_n} & \textbf{2-FF release sync (\texttt{rst\_s}); cycle 0 = +3 edges} \\
+Store-Into-Code Rule & $\ge$2 instr ahead (single) & $\ge$3 (doc mistakenly said 2) & $\ge$3 instr ahead (single); enforced in ISA model \\
+\rowcolor{softBg}Timed Pins (\texttt{AT}/\texttt{TS}) & None & None & \textbf{4 slots (page 1); F17 proved for all time} \\
+Engine Sets / Pin Banks & 1 set; \texttt{uio} only & 1 set; \texttt{uio} only & \textbf{2 independent sets; all 24 pins (\texttt{ui}/\texttt{uio}/\texttt{uo})} \\
+\rowcolor{softBg}External Clock \& Stuffing & Divider only; USB 6-ones & Divider only; USB 6-ones & \textbf{Ext clk (RX 2 cyc, TX 6 cyc); HDLC/CAN/USB; errors} \\
+10BASE-T RX Mode 3 & None & 10\,ns random / 5\,ns worst & \textbf{Fine dual-edge mode: 13.5\,ns 802.3 (15\,ns worst)} \\
+\rowcolor{softBg}Boot ROM Autobaud \& ID & Fixed 104 cyc/bit; no ID & Fixed 104 cyc/bit; no ID & \textbf{\texttt{0xFF} autobaud (\texttt{ui\_in[3]}); \texttt{CHIPID}/\texttt{VER}/\texttt{CAPS}/\texttt{CNT\_H}} \\
+All-Corner Sign-Off Clock & 30\,ns (33\,MHz, CI \texttt{42393871451}) & Not completed on 6$\times$4 & \textbf{20\,ns (50\,MHz, CI \texttt{44698976647} + A3)} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Conventions and Nomenclature}
+\begin{itemize}
+  \item \textbf{Bit ordering:} \texttt{sig[msb:lsb]} denotes inclusive bit slices, bit~0 is LSB. Hex constants use \texttt{0x}; binary uses \texttt{0b} (prose) or \texttt{b'} (RTL).
+  \item \textbf{Addressing:} All instruction memory (IMEM) and data RAM addresses are \textbf{16-bit word addresses} (\texttt{0x000--0x7FF}, 0--2,047), not byte addresses. Boot ROM frames transmit 16-bit words little-endian (\texttt{wordL}, \texttt{wordH}).
+  \item \textbf{Cycle numbering:} \textbf{Core cycle 0} is the cycle in which Boot ROM word~0 (\texttt{IN\_RD R1}) issues---the \textbf{third} rising clock edge after \texttt{rst\_n} rises (two edges later than v3 due to the 2-FF reset synchroniser).
+  \item \textbf{Access codes in register tables:} \bRO\ Read-only (writes ignored), \bWO\ Write-only (reads return 0 or unrelated port), \bRW\ Read/write.
+  \item \textbf{Signal naming:} \texttt{ui\_in[7:0]} = dedicated inputs, \texttt{uo\_out[7:0]} = dedicated outputs, \texttt{uio\_in}/\texttt{uio\_out}/\texttt{uio\_oe[7:0]} = bidirectional pad interface (Tiny Tapeout convention: \texttt{oe=1} drives output).
+\end{itemize}

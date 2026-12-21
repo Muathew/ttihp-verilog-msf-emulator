@@ -1,0 +1,279 @@
+% ============================================================================
+% MSFCORE-V4 (tt_um_msf) Technical Datasheet & Reference Manual
+% Combined Texas Instruments (SLAS/SPRS) + NEORV32 Style
+% Document ID: MSFS004A — December 2026
+% License: Apache-2.0
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,scale=0.94]{plex-sans}
+\usepackage[varqu,scaled=0.89]{zi4}
+\usepackage{sfmath}
+\usepackage[a4paper,left=15mm,right=15mm,top=21.5mm,bottom=19mm,headheight=22pt,headsep=5.5mm,footskip=9mm]{geometry}
+\usepackage{pdflscape}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array,tabularx,longtable,booktabs,multirow,colortbl}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,calc,fit,backgrounds,decorations.pathreplacing,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{hyperref}
+
+% ---- Color Palette: TI Crimson + NEORV32 Steel-Slate & Teal ----
+\definecolor{tiRed}{HTML}{C00000}
+\definecolor{tiRedDark}{HTML}{8E0000}
+\definecolor{tiRedSoft}{HTML}{FDF2F2}
+\definecolor{neoSlate}{HTML}{1B2A38}
+\definecolor{neoSlateMid}{HTML}{334E68}
+\definecolor{neoTeal}{HTML}{0B5F7A}
+\definecolor{neoTealSoft}{HTML}{E6F4F7}
+\definecolor{softBg}{HTML}{F4F6F9}
+\definecolor{codeBg}{HTML}{F7F8FA}
+\definecolor{borderGray}{HTML}{CBD5E1}
+\definecolor{textMuted}{HTML}{52606D}
+\definecolor{warnAmber}{HTML}{B45309}
+\definecolor{warnBg}{HTML}{FFFBEB}
+\definecolor{passGreen}{HTML}{166534}
+\definecolor{passBg}{HTML}{ECFDF5}
+\definecolor{purpleAccent}{HTML}{5B21B6}
+\definecolor{purpleBg}{HTML}{F5F3FF}
+
+% ---- Hyperref Setup ----
+\hypersetup{
+  colorlinks=true,
+  linkcolor=neoTeal,
+  urlcolor=neoTeal,
+  citecolor=neoTeal,
+  pdftitle={MSFCORE-V4 (tt\_um\_msf) Technical Datasheet \& Reference Manual},
+  pdfauthor={Sam, Muath — msfcore Project},
+  pdfsubject={16-Bit Deterministic Four-Thread Protocol-Emulator ASIC \& FPGA Soft-Core},
+  pdfkeywords={msfcore, tt\_um\_msf, Tiny Tapeout, IHP SG13CMOS5L, XCZU3EG, protocol emulator, timed pins, NEORV32, TI datasheet}
+}
+
+% ---- Typography & Lists ----
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist{nosep,leftmargin=1.4em,topsep=2pt,partopsep=0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% ---- TI-Style Section Formatting ----
+\titleformat{\section}
+  {\Large\bfseries\color{neoSlate}}
+  {\colorbox{tiRed}{\strut\color{white}\;\thesection\;}}
+  {0.6em}
+  {}
+  [\vspace{1.5pt}{\color{tiRed}\titlerule[1.4pt]}]
+\titlespacing*{\section}{0pt}{13pt}{5pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{neoSlateMid}}
+  {\color{tiRed}\thesubsection}
+  {0.6em}
+  {}
+  [\vspace{0.5pt}{\color{borderGray}\titlerule[0.5pt]}]
+\titlespacing*{\subsection}{0pt}{9pt}{3.5pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{neoTeal}}
+  {\thesubsubsection}
+  {0.5em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+% ---- Clean Page/Break Control (Prevent Orphaned Headings at Page Bottom) ----
+\newcommand{\subsectionbreak}{\needspace{7\baselineskip}}
+\newcommand{\subsubsectionbreak}{\needspace{5\baselineskip}}
+
+% ---- Captions ----
+\captionsetup{font=small,labelfont={bf,color=neoSlate},textfont={color=textMuted},skip=3pt}
+
+% ---- Running Headers & Footers (TI Style) ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries\color{neoSlate}MSFCORE-V4 \textnormal{\color{textMuted}(\texttt{tt\_um\_msf})}}
+\fancyhead[C]{\small\color{textMuted}Protocol-Emulator ASIC \& FPGA Core}
+\fancyhead[R]{\small\bfseries\color{tiRed}MSFS004A -- DECEMBER 2026}
+\renewcommand{\headrulewidth}{0.7pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{neoSlate}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\scriptsize\color{textMuted}Apache-2.0 $\cdot$ SG13CMOS5L \& XCZU3EG}
+\fancyfoot[C]{\scriptsize\color{tiRed}\textbf{PRE-SILICON (50\,MHz SIGN-OFF)}}
+\fancyfoot[R]{\scriptsize\bfseries\color{neoSlate}Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{borderGray}\leaders\hrule height \footrulewidth\hfill}}
+
+% ---- Callout Boxes (TI IMPORTANT / WARNING / NOTE / TIP) ----
+\newtcolorbox{tinote}[1][NOTE]{
+  enhanced, breakable, colback=neoTealSoft, colframe=neoTeal,
+  boxrule=0.6pt, leftrule=3.5pt, arc=1.5pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\footnotesize\color{white},
+  coltitle=white, colbacktitle=neoTeal,
+  title={#1}, attach boxed title to top left={yshift=-2mm,xshift=3mm},
+  boxed title style={arc=1pt,boxrule=0pt,top=1pt,bottom=1pt,left=4pt,right=4pt},
+  fontupper=\footnotesize
+}
+\newtcolorbox{tiwarn}[1][WARNING / CAUTION]{
+  enhanced, breakable, colback=warnBg, colframe=warnAmber,
+  boxrule=0.6pt, leftrule=3.5pt, arc=1.5pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\footnotesize\color{white},
+  coltitle=white, colbacktitle=warnAmber,
+  title={#1}, attach boxed title to top left={yshift=-2mm,xshift=3mm},
+  boxed title style={arc=1pt,boxrule=0pt,top=1pt,bottom=1pt,left=4pt,right=4pt},
+  fontupper=\footnotesize
+}
+\newtcolorbox{tiimp}[1][IMPORTANT]{
+  enhanced, breakable, colback=tiRedSoft, colframe=tiRed,
+  boxrule=0.6pt, leftrule=3.5pt, arc=1.5pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\footnotesize\color{white},
+  coltitle=white, colbacktitle=tiRed,
+  title={#1}, attach boxed title to top left={yshift=-2mm,xshift=3mm},
+  boxed title style={arc=1pt,boxrule=0pt,top=1pt,bottom=1pt,left=4pt,right=4pt},
+  fontupper=\footnotesize
+}
+\newtcolorbox{tiproof}[1][VERIFICATION EVIDENCE]{
+  enhanced, breakable, colback=passBg, colframe=passGreen,
+  boxrule=0.6pt, leftrule=3.5pt, arc=1.5pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries\footnotesize\color{white},
+  coltitle=white, colbacktitle=passGreen,
+  title={#1}, attach boxed title to top left={yshift=-2mm,xshift=3mm},
+  boxed title style={arc=1pt,boxrule=0pt,top=1pt,bottom=1pt,left=4pt,right=4pt},
+  fontupper=\footnotesize
+}
+
+% ---- Code Listings ----
+\lstdefinestyle{msfasm}{
+  backgroundcolor=\color{codeBg},
+  basicstyle=\ttfamily\scriptsize\color{neoSlate},
+  commentstyle=\color{textMuted},
+  keywordstyle=\bfseries\color{neoTeal},
+  stringstyle=\color{tiRedDark},
+  frame=single, rulecolor=\color{borderGray},
+  framesep=4pt, xleftmargin=4pt, xrightmargin=4pt,
+  breaklines=true, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, tabsize=4,
+  morecomment=[l]{;},
+  morecomment=[l]{//},
+  morekeywords={LDR,LDH,LDI,ADDS,SUBS,AND,OR,XOR,SHL,SHR,MOV,JMP,JZ,JNZ,JP,JN,NOP,
+    PIN_W,PIN_R,OE_SET,OE_CLR,OE_TGL,OE_WI,PIN_SET,PIN_CLR,PIN_TGL,PIN_WI,
+    UO_SET,UO_CLR,UO_TGL,UO_WI,OUT_W,CNT_R,INCR,DECR,IN_RD,CALL,RET,JR,
+    WAIT_EDGE,WAIT_CMP,SHIFT_OUT,SHIFT_IN,XFER,SR_LD,SR_RD,SER_CFG,MEM_W,MEM_A,
+    LD,ST,SWAP,TMO,STAT,TX_CFG,TX_DIV,TX_PUSH,TX_WAIT,RX_CFG,RX_DIV,RX_POP,
+    CRC_CFG,CRC_W,CRC_RDL,CRC_RDH,CRC_SETL,CRC_SETH,CRC_POLL,CRC_POLH,
+    TSTART,TSTOP,TID,PW,PR,ESEL,FIFO_PUT,FIFO_GET,FIFO_CFG,FIFO_STAT,
+    CAP_BUF,CAP_DIV,CAP_TRIG,CAP_CTL,CAP_STAT,CAP_TPOS,FILTER,LATE_CLR,LATE_RD,
+    AT,TS,AT_STAT,TX_OPT,RX_OPT,ERR_CLR,ERR_STAT,TX_EXT,RX_EXT,
+    TX_OPT_RD,RX_OPT_RD,TX_EXT_RD,RX_EXT_RD,CHIPID,CHIPVER,CHIPCAPS,CNT_H,
+    const,var,time,now,at,every,repeat,if,else,while,halt,set,clear,toggle,write,uo,oe_set,oe_clear}
+}
+\lstset{style=msfasm}
+
+% ---- Inline Badges & Register Helpers ----
+\newcommand{\badge}[2]{\colorbox{#1}{\strut\scriptsize\bfseries\color{white}\,#2\,}}
+\newcommand{\bRO}{\badge{neoSlateMid}{R}}
+\newcommand{\bWO}{\badge{tiRed}{W}}
+\newcommand{\bRW}{\badge{neoTeal}{RW}}
+\newcommand{\bPASS}{\badge{passGreen}{PASS}}
+\newcommand{\bBMC}{\badge{warnAmber}{BMC-16}}
+\newcommand{\bKIND}{\badge{passGreen}{PROVED}}
+\newcommand{\bPDR}{\badge{passGreen}{PDR}}
+\newcommand{\bOPEN}{\badge{tiRed}{OPEN}}
+\newcommand{\reghead}[4]{%
+  \vspace{5pt}\noindent
+  \begin{tcolorbox}[enhanced,colback=neoSlate,colframe=neoSlate,arc=1pt,boxrule=0pt,left=5pt,right=5pt,top=2.5pt,bottom=2.5pt,before skip=2pt,after skip=2pt]
+  \small\bfseries\color{white}\texttt{#1} \hfill {\footnotesize\normalfont\color{cyan!20}#2 \;|\; Access: #3 \;|\; Reset: \texttt{#4}}
+  \end{tcolorbox}%
+}
+
+% ---- 16-bit Register Bitfield Macro (TikZ) ----
+% Usage: \regbits{15:label|bg, 14:label|bg, ...} OR explicit helper inside tikzpicture
+\newcommand{\bitbox}[5]{% x_msb (15..0), width_bits, label, access, reset
+  \pgfmathsetmacro{\bx}{(15-#1)*0.98}%
+  \pgfmathsetmacro{\bw}{#2*0.98}%
+  \fill[softBg] (\bx,0) rectangle (\bx+\bw,0.72);
+  \draw[neoSlate,line width=0.55pt] (\bx,0) rectangle (\bx+\bw,0.72);
+  \draw[borderGray,line width=0.35pt] (\bx,-0.34) rectangle (\bx+\bw,0);
+  \ifnum#2=1
+    \node[font=\tiny\color{textMuted}] at (\bx+0.5*\bw,0.86) {#1};
+  \else
+    \pgfmathtruncatemacro{\lsb}{#1-#2+1}
+    \node[font=\tiny\color{textMuted},anchor=west] at (\bx+0.04,0.86) {#1};
+    \node[font=\tiny\color{textMuted},anchor=east] at (\bx+\bw-0.04,0.86) {\lsb};
+  \fi
+  \node[font=\tiny\bfseries\color{neoSlate},align=center,inner sep=1.5pt] at (\bx+0.5*\bw,0.36) {#3};
+  \node[font=\tiny\color{neoTeal}] at (\bx+0.5*\bw,-0.17) {#4 / \texttt{#5}};
+}
+\newcommand{\bitboxcol}[6]{% x_msb, width, label, access, reset, fillcolor
+  \pgfmathsetmacro{\bx}{(15-#1)*0.98}%
+  \pgfmathsetmacro{\bw}{#2*0.98}%
+  \fill[#6] (\bx,0) rectangle (\bx+\bw,0.72);
+  \draw[neoSlate,line width=0.55pt] (\bx,0) rectangle (\bx+\bw,0.72);
+  \draw[borderGray,line width=0.35pt] (\bx,-0.34) rectangle (\bx+\bw,0);
+  \ifnum#2=1
+    \node[font=\tiny\color{textMuted}] at (\bx+0.5*\bw,0.86) {#1};
+  \else
+    \pgfmathtruncatemacro{\lsb}{#1-#2+1}
+    \node[font=\tiny\color{textMuted},anchor=west] at (\bx+0.04,0.86) {#1};
+    \node[font=\tiny\color{textMuted},anchor=east] at (\bx+\bw-0.04,0.86) {\lsb};
+  \fi
+  \node[font=\tiny\bfseries\color{neoSlate},align=center,inner sep=1.5pt] at (\bx+0.5*\bw,0.36) {#3};
+  \node[font=\tiny\color{neoTeal}] at (\bx+0.5*\bw,-0.17) {#4 / \texttt{#5}};
+}
+\newcommand{\regfig}[1]{%
+  \begin{center}
+  \begin{tikzpicture}[x=1.06cm,y=0.92cm]
+    #1
+  \end{tikzpicture}
+  \end{center}\vspace{-3pt}%
+}
+
+% ---- Common TikZ styles ----
+\tikzset{
+  blk/.style={draw=neoSlate,line width=0.65pt,fill=softBg,rounded corners=2pt,align=center,font=\scriptsize\bfseries\color{neoSlate},inner sep=4pt},
+  blkdark/.style={draw=neoSlate,line width=0.7pt,fill=neoSlate,rounded corners=2pt,align=center,font=\scriptsize\bfseries\color{white},inner sep=4pt},
+  blkteal/.style={draw=neoTeal,line width=0.7pt,fill=neoTealSoft,rounded corners=2pt,align=center,font=\scriptsize\bfseries\color{neoSlate},inner sep=4pt},
+  blkred/.style={draw=tiRed,line width=0.7pt,fill=tiRedSoft,rounded corners=2pt,align=center,font=\scriptsize\bfseries\color{tiRedDark},inner sep=4pt},
+  arr/.style={-{Stealth[length=4pt,width=3pt]},line width=0.65pt,color=neoSlate},
+  arrt/.style={-{Stealth[length=4pt,width=3pt]},line width=0.65pt,color=neoTeal},
+  arrr/.style={-{Stealth[length=4pt,width=3pt]},line width=0.65pt,color=tiRed},
+  darr/.style={{Stealth[length=3.5pt,width=2.6pt]}-{Stealth[length=3.5pt,width=2.6pt]},line width=0.65pt,color=neoSlateMid},
+}
+
+\begin{document}
+
+% ============================================================================
+% SECTIONS
+% ============================================================================
+\input{sections/01_overview}
+\input{sections/02_pinout}
+\input{sections/03_specifications}
+\input{sections/04_architecture}
+\input{sections/05_isa}
+\input{sections/06_peripherals}
+\input{sections/07_boot_host}
+\input{sections/08_toolchain_fw}
+\input{sections/09_implementation}
+\input{sections/10_verification}
+\input{sections/11_applications_errata}
+
+\end{document}

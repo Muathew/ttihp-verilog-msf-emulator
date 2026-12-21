@@ -1,0 +1,93 @@
+% ============================================================================
+% Section 8: Software Development, Toolchain, msfc & Complete Firmware Catalog
+% ============================================================================
+\clearpage
+\section{Software Development, Toolchain, and Firmware Library}
+\label{sec:toolchain}
+
+\subsection{The \texttt{msfc} Timing-First Language (\texttt{tools/msfc.py})}
+\texttt{msfc} compiles a compact structured language with \textbf{time as a first-class syntax construct} to \texttt{msfcore} assembly, then runs \texttt{tools/msf\_timing.py} on its own output. If any deadline cannot be certified, compilation \textbf{fails and names the source line}.
+
+\begin{table}[htbp]
+\centering
+\caption{\texttt{msfc} Time Forms, Generated Assembly, and Compile-Time Guarantee}
+\label{tab:msfc-forms}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}L{4.3cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{\texttt{msfc} Construct} & \color{white}\textbf{Compiles To} & \color{white}\textbf{Timing Guarantee} \\
+\midrule
+\texttt{time t = now() + N; t += N;} & \texttt{CNT\_R}, \texttt{ADDS} & Exact integer cycle count; zero accumulated drift \\
+\rowcolor{softBg}\texttt{at t \{ ... \}} & \texttt{WAIT\_CMP t}, then block & Block begins at $t+1$ (else compile refused) \\
+\texttt{at t set(m);} (\texttt{clear}, \texttt{toggle}, \texttt{write}, \texttt{uo}, \texttt{oe\_set}, \texttt{oe\_clear}) & \texttt{AT t}, pin write, \texttt{WAIT\_CMP t} & Edge hits pad at $t+1$ \textbf{by hardware} (Page 1 \texttt{ESEL \#2}); refused if late at compile time and runtime! \\
+\rowcolor{softBg}\texttt{every N \{ ... \}} & Loop on hidden time var & Repeats with exact period $N$ if body fits \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{lstlisting}[caption={Excerpt from \texttt{firmware/msfc/spi\_mode0.msf}: Certified at \texttt{HALF=16} (48\,w), Refused at \texttt{HALF=4} with Line Number}]
+const HALF = 16;   var tx = 0xA5;   time t = now() + 40;
+oe_set(0x2C);  set(0x20);  at t clear(0x20);       // SCK/MOSI/CS out; CS low on cycle t+1
+repeat (8) {
+    t += HALF; if (tx & 0x80) { at t set(0x08); } else { at t clear(0x08); }  tx <<= 1;
+    t += HALF; at t set(0x04);                     // SCK rises half-period after MOSI
+    t += HALF; at t clear(0x04);                   // SCK falls
+}
+t += HALF; at t set(0x20); halt;
+\end{lstlisting}
+\noindent{\footnotesize \textbf{Current \texttt{msfc} limits:} single thread only (emits \texttt{ESEL \#2} for the whole program, so FIFO/Capture need assembly), no functions, no mul/div, 16-bit signed \texttt{<}/\texttt{>}, max 6 user variables (R0--R5; R6/R7 compiler temps), constant shift counts and pin masks. Verified via an independent reference interpreter on 120 random programs (\texttt{test\_msfc.py}). Code size vs.\ hand-written: \texttt{uart\_tx.msf} = 38\,w vs.\ \texttt{uart\_tx.s} = 29\,w (+31\%, zero manual cycle counting); \texttt{blink.msf} = 10\,w; \texttt{spi\_mode0.msf} = 48\,w.}
+
+\subsection{Static Deadline Checker (\texttt{tools/msf\_timing.py})}
+Explores all reachable control-flow paths with abstract register values (constants, \texttt{now + [lo..hi]} intervals, unknown). Counted loops unroll exactly; dense joins widen to thresholds spaced 16 apart inside $[-2048, +2048]$ (preserving \texttt{can.s}'s $-175$-cycle lead) and powers of two outside.
+\begin{itemize}
+  \item \textbf{Pass criterion:} $d = (\text{target} - \text{CNT}) \ge 1$ for \texttt{WAIT\_CMP} (or $\ge 0$ for timed \texttt{AT} writes) on \emph{every} path. Tracks \texttt{ESEL}, \texttt{TS} (only when Page 1 port 0 is read), \texttt{HELD\_REG}, and \texttt{RN\_REG} (refuse-next).
+  \item \textbf{Annotations:} \texttt{; @range Rx lo hi} supplies bounds for un-derivable external inputs (trusted only when abstract state is unknown, never overriding constants!). \texttt{; @late} marks an intentional deadline miss (accepted \emph{only} if proven late on every path, e.g.\ \texttt{mcu\_v3\_peer.s}).
+  \item \textbf{Representative certified slacks (\texttt{docs/verification.md} \S6b):} \texttt{uart\_tx.s} (1\,thr, 85..96, slack 84), \texttt{usb\_ls\_tx.s} (1\,thr, 10, slack 9), \texttt{ws2812.s} (1\,thr, 636, slack 635), \texttt{thread\_demo.s} (2\,thr, 492..496 exact, slack 491), \texttt{ps2\_device.s} (2\,thr, 10\,dl, slack 207), \texttt{onewire.s} (1\,thr, 8\,dl, slack 63), \texttt{can.s} (2\,thr, BT=480, 6\,dl, slack 27), \texttt{ow\_presence.s} (1\,thr, 4\,dl: \texttt{AT} 349/1435, \texttt{WC} 348/1434 exact!).
+  \item \textbf{CI cross-check:} \texttt{--check-model 20000} and \texttt{--rtl-log test/deadlines\_seen.json} verify every observed \texttt{WAIT\_CMP}/\texttt{AT} issue stays within computed bounds, and assert \texttt{uart\_tx.s -D BIT=9 -D STOP=9} and \texttt{margin\_i2c.s -D THIGH=15} are \emph{rejected}.
+\end{itemize}
+
+\subsection{Complete Host, Analysis, and Reverse-Engineering Toolchain (\texttt{tools/})}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Tool Script} & \color{white}\textbf{Purpose \& Key Command} \\
+\midrule
+\texttt{test/assembler.py} & Assembler, disassembler, and boot ROM generator (\texttt{python test/assembler.py} regenerates \texttt{tt\_um\_msf\_bootrom\_data.v}). \\
+\rowcolor{softBg}\texttt{tools/msfc.py} & Timing-first compiler + static certification + ISA-model runner (\texttt{--run N}, \texttt{-o out.s}). \\
+\texttt{tools/msf\_timing.py} & Static deadline checker (\texttt{--all}, \texttt{-D KEY=VAL}, \texttt{--check-model}, \texttt{--rtl-log}). \\
+\rowcolor{softBg}\texttt{tools/msf\_boot.py} & UART boot loader client (\texttt{--port COMx}, \texttt{--autobaud}, \texttt{--data-str}, \texttt{--data-hex}, \texttt{--dump}). \\
+\texttt{tools/devsim.py} & Fast Python ISA-model simulation against cocotb test device classes (seconds vs.\ minutes in Icarus). \\
+\rowcolor{softBg}\texttt{tools/msf\_capture.py} & Converts Capture Engine dumps into VCD / sigrok sessions (\texttt{export}) and builds \texttt{replay.s} tables (\texttt{replay --max-shift}). \\
+\texttt{tools/msf\_learn.py} & Infers line codes (pulse distance/length/width, Manchester, UART), carrier frequency, XOR/sum/GF(2) CRC check fields from single-wire VCD captures. \emph{Honest accuracy on 390 real sigrok-dumps: 42 right, 25 plausible, 15 wrong (serial model too permissive), 138 refused.} \\
+\rowcolor{softBg}\texttt{tools/msf\_gen.py} & Generates certified \texttt{msfcore} transmit firmware from a learned protocol model for arbitrary new payloads. \\
+\texttt{tools/pinfind\_all.py} & Exhaustively tests all 56 ordered pin pairs for SWD and JTAG pin finding on the ISA model. \\
+\rowcolor{softBg}\texttt{tools/sigrok\_check.py} & Runs external \texttt{sigrok-cli} decoders on saved RTL traces with mutation ``teeth'' (holding back edges must change output). \\
+\texttt{tools/mutation.py} & Yosys single-bit RTL fault injection (40 mutants/sample) with baseline pass gate. \\
+\rowcolor{softBg}\texttt{tools/fw\_mutants.py} & Injects planted timing bugs into firmware to verify \texttt{msf\_timing.py} catches every real miss. \\
+\texttt{tools/check\_signoff.py} & Parses LibreLane \texttt{metrics.csv}; fails on any setup/hold/DRC/antenna/LVS violation. \\
+\rowcolor{softBg}\texttt{tools/check\_fpga\_sync.py} & Ensures \texttt{fpga/rtl/} stays byte-identical (ignoring CRLF) to \texttt{src/} except SRAM and Boot ROM wrappers. \\
+\texttt{tools/sram\_pdn\_check.py} & OpenROAD script checking SRAM placement, VPWR/VGND overlaps, pin nets, and routing shorts over macros. \\
+\rowcolor{softBg}\texttt{tools/synth\_check.py} & Rapid Yosys+ABC area and gate-depth estimate against CMOS5L / SG13G2 Liberty libraries. \\
+\texttt{tools/power.py} & Runs steady-state gate-level VCD into OpenSTA with extracted parasitics for per-workload power. \\
+\rowcolor{softBg}\texttt{tools/ci\_replay/*} & Replays CI \texttt{GDS\_logs} from any step locally, computes hold/wire breakdowns, renders GDS PNGs (\texttt{render\_gds.py}). \\
+\texttt{tools/protocol\_draw.py} & Public \texttt{drand} round 33759424 deterministic draw selector (6 blind protocols). \\
+\rowcolor{softBg}\texttt{tools/site\_build.py} & Builds the Pyodide browser playground (\texttt{site/}). \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Key Instrument Firmware Specifications}
+\begin{itemize}
+  \item \textbf{\texttt{spi\_target.s} (240\,w, 12\,MHz):} 64-reg device, modes 0--3, \textbf{no dummy byte} (speculatively preloads even/odd registers before 8th SCK edge!). Latency: 5\,cyc next bit (even guess), 13\,cyc odd turnaround, 4\,cyc OE after CS fall. Max SCK: 16\,cyc (750\,kHz @ 12\,MHz).
+  \item \textbf{\texttt{spi\_flash.s} (323\,w, 12\,MHz):} 25xx NOR flash (\texttt{9F/9E} ID, \texttt{05} RDSR, \texttt{06/04} WREN/DI, \texttt{03/0B} READ, \texttt{02} PP w/ AND-program + 256B wrap, \texttt{20/52/D8/60/C7} erase w/ live WIP polling). 512\,B store at SRAM \texttt{1536--2047}. Max SCK: 28\,cyc (430\,kHz @ 12\,MHz).
+  \item \textbf{\texttt{i2c\_target.s} (127\,w, 12\,MHz):} 128-byte EEPROM @ \texttt{0x50}, repeated START, open-drain. 100\,kHz free; 400\,kHz with \texttt{STRETCH=1}.
+  \item \textbf{Monitors (\texttt{mon\_uart}, \texttt{mon\_i2c}, \texttt{mon\_spi}) \& Flight Recorders (\texttt{flight\_*}):} T0 watches bus, pushes raw events into hardware FIFO; T1 reports 2-byte events at 1\,Mbaud on \texttt{uio[0]} (\texttt{'O'} = dropped count). Flight versions arm Capture Engine with impossible trigger (\texttt{mask=0, val=1}) and rewrite \texttt{mask=0, val=0} on first fault to freeze 256 change words (32 post-fault) without resetting ring pointer!
+  \item \textbf{Timing-Fault Knobs (\texttt{test\_faults.py}):} \texttt{uart\_tx.s} (\texttt{BIT}, \texttt{STOP}: 1-cycle edge precision), \texttt{i2c\_master.s} (\texttt{QL}, \texttt{QH}: 3 cyc/step), \texttt{bridge.s} (\texttt{SH}, \texttt{SL}: 4 cyc/step).
+  \item \textbf{Debug Probes:} \texttt{jtag.s} (IEEE~1149.1, $\sim$700\,kHz @ 12\,MHz, multi-device chains, commands \texttt{R}/\texttt{I}/\texttt{D}) and \texttt{swd.s} (ARM ADIv5 DP + MEM-AP, commands \texttt{L}/\texttt{T}, WAIT retry, CMSIS-DAP edge phasing).
+  \item \textbf{Pin Finder (\texttt{pinfind.s}, 830\,w):} Passive listen first (never drives moving wires!), then confirms UART via capture+RX, brute-forces all 56 pairs for SWD (DPIDR$\times$2) and JTAG (IDCODE$\times$2 + BYPASS TDI scan); outputs 115200\,baud on \texttt{uo\_out[0]}.
+  \item \textbf{\texttt{ow\_presence.s} (26\,w, v4 \texttt{AT}/\texttt{TS}):} 1-Wire reset/presence responder. Start edge exactly 363 cycles (30\,$\mu$s @ 12\,MHz + 3 sync/pad) after master release; pulse width exactly 1,440 cycles (120\,$\mu$s).
+\end{itemize}
+
+\subsection{Complete Catalog of All 80 Assembly Firmware Programs}
+Total assembled footprint across all 80 \texttt{firmware/*.s} files: \textbf{11,044 words} (range: 26\,w \texttt{ow\_presence.s} to 830\,w \texttt{pinfind.s}; all fit comfortably within the 1,920-word v4 SRAM program space). Plus 3 \texttt{msfc} programs in \texttt{firmware/msfc/}: \texttt{blink.msf} (10\,w), \texttt{uart\_tx.msf} (38\,w), \texttt{spi\_mode0.msf} (48\,w).
+
+\input{sections/fw_table_auto}

@@ -1,0 +1,281 @@
+% ============================================================================
+% Section 11: Applications, Integration Checklists, Errata & Appendices
+% ============================================================================
+\clearpage
+\section{Application Information, Errata, and Integration Checklists}
+\label{sec:apps}
+
+\subsection{Firmware Programming Recipes (v4 Ready-to-Use Patterns)}
+\subsubsection{Recipe 1: Zero-Jitter Edge Responder (\texttt{AT} / \texttt{TS}, Any Thread Count)}
+\begin{lstlisting}[caption={Exact $\Delta$-Cycle Reply Independent of Thread Scheduling (See \texttt{ow\_presence.s}, \texttt{test\_timed\_pins.py})}]
+        ESEL     #2                 ; page 1: timed pins, engine set 0
+        LDR      R2, #40            ; desired reply delay delta (cycles after synced edge)
+loop:   WAIT_EDGE 0, rise, uio      ; block until rising edge on uio[0]
+        TS       R1                 ; exact CNT when edge appeared at uio_sync (E+2)
+        ADDS     R1, R1, R2         ; target CNT = E + 2 + delta
+        AT       R1                 ; arm thread's 1-entry timed-pin slot
+        PIN_TGL  0x02               ; queued, fires when CNT == R1 (pad changes at E+delta+3!)
+        JZ       loop               ; Z=0 -> accepted; Z=1 -> REFUSED (LATE=1, Late Guard acts!)
+        JMP      fault_handler
+\end{lstlisting}
+
+\subsubsection{Recipe 2: Dual-Engine Simultaneous Links (\texttt{ESEL} Bit 0)}
+Thread 0 runs on \texttt{ESEL \#0} (Engine Set 0, e.g.\ \texttt{TX\_CFG} on \texttt{uio[0]}, \texttt{RX\_CFG} on \texttt{uio[1]}). Thread 1 calls \texttt{ESEL \#1} (Engine Set 1, e.g.\ \texttt{TX\_CFG} with \texttt{TX\_UO=0x8000} on \texttt{uo[3]}, \texttt{RX\_CFG} with \texttt{RX\_UI=0x0008} on \texttt{ui[5]}). Neither thread shares any TX, RX, or CRC state or stalls on the other's engine. Remember: if both sets drive the same pin, \textbf{Set 1 wins}.
+
+\subsubsection{Recipe 3: Fast SPI Slave on Master's Clock (\texttt{TX\_EXT} / \texttt{RX\_EXT}, v4)}
+\begin{lstlisting}[caption={SPI Mode 0 Target (SCK=\texttt{uio[2]}, MOSI=\texttt{uio[3]}, MISO=\texttt{uio[4]}, CS\_n=\texttt{uio[5]}); RX $\ge$2 cyc/b, TX $\ge$6 cyc/b}]
+        ESEL     #4                 ; page 2, engine set 0 (options + ext clk)
+        LDI      R1, (EXT_GATE | (5 << 8) | EXT_EN | 2)          ; CS low active, rising SCK on uio[2]
+        RX_EXT   R1
+        LDI      R1, (EXT_GATE | (5 << 8) | EXT_PRE | EXT_EN | EXT_FALL | 2) ; shift on falling, pre-load bit 0
+        TX_EXT   R1
+        LDI      R1, (TX_RELEASE | TX_EN | (7 << 8) | 4)         ; NRZ, 8b, MISO on uio[4], tri-state when CS=1
+        TX_CFG   R1
+        LDI      R1, (RX_EN | (7 << 8) | 3)                      ; NRZ, 8b, MOSI on uio[3] (resets divider state!)
+        RX_CFG   R1
+        OE_SET   0x10               ; enable uio[4] pad driver; TX_RELEASE still controls value during CS=0
+\end{lstlisting}
+
+\subsubsection{Recipe 4: 10BASE-T Fine-Mode Receive at 50\,MHz}
+Set \texttt{ESEL \#4}; write \texttt{RX\_OPT = OPT\_FINE (0x0040)}; write \texttt{RX\_DIV = 13107} ($65536 \times 10/50$); write \texttt{RX\_CFG = RX\_EN | RX\_MANPLL | (7<<8) | pin}. Ensure the pin's \textbf{glitch filter is OFF} (\texttt{FILTER} bit clear) and allow $\ge$31 alternating preamble bits (standard 10BASE-T sends 56).
+
+\subsection{Integration Checklists}
+\begin{minipage}[t]{0.485\textwidth}
+\textbf{FPGA Engineer Checklist}
+{\footnotesize
+\begin{itemize}[leftmargin=1.1em,itemsep=1.2pt]
+  \item[$\square$] Use \texttt{fpga/rtl/sources.f} ONLY (never \texttt{src/}).
+  \item[$\square$] Run \texttt{python tools/check\_fpga\_sync.py} before build.
+  \item[$\square$] Confirm \texttt{RAMB*} inferred, 0 \texttt{RM\_IHPSG13*}, 0 black boxes.
+  \item[$\square$] Verify \texttt{clk\_pl\_0} matches target MHz (12.000\,MHz verified; 48\,MHz DPLL currently rejects at 44.4444\,MHz).
+  \item[$\square$] Regenerate Vitis platform from new XSA (never reuse stale platform!).
+  \item[$\square$] Keep LP-MSPM0G3519 J16/J17 on \textbf{1--2 (3.3\,V)} + common GND.
+  \item[$\square$] Hold \texttt{ui\_in[2]=0} at reset unless using Debug View.
+  \item[$\square$] Do not press PB0 with SW0=0 while external MCU drives \texttt{uio[0]}.
+  \item[$\square$] Add series resistors when probing unknown boards (\texttt{pinfind.s}).
+\end{itemize}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\textbf{Embedded Software Engineer Checklist}
+{\footnotesize
+\begin{itemize}[leftmargin=1.1em,itemsep=1.2pt]
+  \item[$\square$] Always follow \texttt{AND}/\texttt{OR}/\texttt{XOR}/\texttt{SHL}/\texttt{SHR} with \texttt{ADDS}/\texttt{SUBS}/\texttt{INCR}/\texttt{DECR} before branching on \texttt{Z}/\texttt{N}.
+  \item[$\square$] Remember \texttt{ESEL} resets to \texttt{0x0} on reset and \texttt{TSTART}; switch back to \texttt{ESEL \#0} for FIFO/Capture/Late Guard.
+  \item[$\square$] When storing into code, keep target $\ge$3 cycles ahead ($k \cdot n \ge 3$).
+  \item[$\square$] Write \texttt{RX\_CFG} after changing \texttt{RX\_EXT} (clears divider state; E3).
+  \item[$\square$] Clear \texttt{OPT\_STREAM} on the final \texttt{TX\_PUSH} to avoid spurious \texttt{E\_UNDER}.
+  \item[$\square$] Keep \texttt{FILTER} off on pins using Mode 3 fine half-cycle sampling.
+  \item[$\square$] Run \texttt{tools/msf\_timing.py} (or compile via \texttt{msfc}) before flashing.
+  \item[$\square$] Check \texttt{v4} identity via \texttt{ESEL \#6; CHIPID R1} (\texttt{0x4D53}).
+  \item[$\square$] Mask \texttt{CAP\_STAT}/\texttt{CAP\_TPOS} with \texttt{0x7FF} (not \texttt{0x3FF}!) above SRAM 1023.
+\end{itemize}}
+\end{minipage}
+
+\subsection{Errata, Spec Discrepancies, and Known Limitations}
+\label{sec:errata}
+\label{sec:errata-serdes}
+Table~\ref{tab:errata} collects every known discrepancy, subtle corner case, unbuilt item, and unvalidated claim observed directly in the repository as of commit \texttt{8fa0b4a} (20\,Dec 2026).
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}C{1.0cm}L{2.5cm}L{6.9cm}L{5.9cm}@{}}
+\caption{Complete Errata, Documentation Notes, Unbuilt Items, and Validation Limits} \label{tab:errata} \\
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{ID} & \color{white}\textbf{Area} & \color{white}\textbf{Observed Behaviour / Issue} & \color{white}\textbf{Workaround / Resolution / Status} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\small\textit{Table \ref{tab:errata} continued}} \\
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{ID} & \color{white}\textbf{Area} & \color{white}\textbf{Observed Behaviour / Issue} & \color{white}\textbf{Workaround / Resolution / Status} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textbf{E1} & \texttt{serdes.v} Stuffing & When \texttt{TX\_OPT[3:0]=0} with \texttt{KIND=1} and \texttt{CFG[6]=1}, RTL stuffs using kind~1, $n=6$ (docs say ``classic rule'' = six 1s $\rightarrow$ 0). & Consistent between TX and RX on both sets; avoid mixing \texttt{n=0} with \texttt{KIND=1} unless intentional. \\
+\rowcolor{softBg}\textbf{E2} & \texttt{serdes.v} ExtClk/Manch & TX applies stuffing in Manchester and external-clock modes when enabled; RX skips de-stuffing in both. & Only enable stuffing in NRZ/NRZI divider modes (per \texttt{isa.md} \S6.9). \\
+\textbf{E3} & \texttt{serdes.v} \texttt{RX\_EXT} & Writing \texttt{RX\_EXT} mid-frame clears only \texttt{rx\_cnt}; \texttt{rx\_run}/\texttt{tmr}/\texttt{stop}/\texttt{srun} persist if returning to divider mode. & Always write \texttt{RX\_CFG} after modifying \texttt{RX\_EXT}. \\
+\rowcolor{softBg}\textbf{E4} & \texttt{serdes.v} \texttt{E\_UNDER} & With \texttt{TX\_EXT} + \texttt{STRM}, \texttt{E\_UNDER} sets on \emph{every} active clock edge with no word (including before first/after last). & Clear \texttt{OPT\_STREAM} on the final word, or clear \texttt{E\_UNDER} via \texttt{ERR\_CLR} after CS deasserts. \\
+\textbf{B10} & RX Mode 3 PLL & Phase sum overflows if \texttt{RX\_DIV} exceeds $\sim$16,384 ($<$4 cyc/bit). In fine mode at 5 cyc/bit, a late centre can skip one boundary clear (delays EOF by 1 bit only). & Keep Mode 3 bit period $\ge$4 cycles ($\ge$5 characterised; \texttt{RX\_DIV=13107} @ 50\,MHz). \\
+\rowcolor{softBg}\textbf{SW1} & \texttt{firmware/msf.inc} & Header comments say \texttt{FIFO\_CFG}/\texttt{CAP\_BUF} base is 10 bits (\texttt{9:0}) and \texttt{CAP\_STAT} addr is \texttt{9:0}; \texttt{ST\_LATE} (\texttt{0x4000}) is omitted. & Actual v4 RTL puts base bit~10 in \texttt{FIFO\_CFG[13]} and \texttt{CAP\_BUF[14]}; \texttt{CAP\_STAT[10:0]}. Define \texttt{ST\_LATE=0x4000} locally. \\
+\textbf{SW2} & Legacy \texttt{0x3FF} mask & \texttt{la\_stream.s}, \texttt{logic\_analyzer.s}, \texttt{pinfind.s}, \texttt{flight.inc} mask \texttt{CAP\_STAT}/\texttt{TPOS} with \texttt{0x3FF}. & Safe as shipped (buffers $<$1,024); change to \texttt{0x7FF} if relocating buffers to 1,024--2,047. \\
+\rowcolor{softBg}\textbf{SW3} & \texttt{bootloader.s} & Line 19 comment says ``128--1023 code''; \texttt{fpga/ps/loader/src/main.c} still checks 1,024 words. & Hardware/ROM write all 2,048 words (\texttt{MEM\_A} uses \texttt{qb[10:0]}); update host loader if image $>$1,024\,w. \\
+\textbf{SW4} & \texttt{site/results.json} & Existing Pyodide playground JSON still shows v2.2 6$\times$4 30\,ns CI \texttt{42393871451} metrics. & This datasheet reflects v4.0 8$\times$4 50\,MHz (CI \texttt{44698976647} + A3). \\
+\rowcolor{softBg}\textbf{HW1} & FPGA 48\,MHz DPLL & On 19\,Dec 2026, \texttt{build.tcl --mhz 48} generated \texttt{pl\_clk0 = 44.4444\,MHz} instead of 48.000\,MHz; clock guard rejected it. & No board run has executed above 12\,MHz yet. Adjust DPLL divider/config before 48\,MHz bench run. \\
+\textbf{HW2} & \texttt{fpga/rtl} ROM & Unused \texttt{fpga/rtl/tt\_um\_msf\_bootrom\_data.v} remains in tree; ROM wrapper registers output vs.\ \texttt{src/} addr. & 128 words match (verified 23\,Nov); re-compare manually after any ROM edit. \\
+\rowcolor{softBg}\textbf{HW3} & ASIC Open Items & No CMOS5L silicon; pad speed unmeasured; \texttt{ui\_in$\rightarrow$uo\_out} false path not checked vs.\ STA report; B3 hold unc.\ (0.10\,ns) undecided; \texttt{d\_mode} Magic DRC noise. & Tracked in \texttt{v4-open-problems.md} \& \texttt{physical-optimisation.md}. KLayout precheck is 0 items. \\
+\textbf{FV1} & Formal / Tools & F3 timeouts (5) \& F8 (1) bounded at depth 16; unmutated \textbf{F16} (\texttt{ni}) unrun at depth 16; SERDES/CRC no formal; v4 mutation score unrun; \texttt{msfc} 1-thread only. & All 336 sims, GL-SDF, \texttt{dprove}, and \textbf{F17} k-induction pass. \\
+\rowcolor{softBg}\textbf{NB1} & Planned, Not Built & Fractional divider (4g), ROM read-back \& SRAM memory test (\texttt{CHIPCAPS[6]=0}), envelope sweep CI script, \texttt{msfc} threads/functions, TT RP2350 board run of \texttt{host/}. & Explicitly excluded by cut order (\texttt{plan-v4.md} \S14); \texttt{CHIPCAPS} honestly reports \texttt{0}. \\
+\end{longtable}}
+
+\subsection{Historical Bugs Fixed \& AI-Assisted Engineering Transparency}
+In keeping with the competition brief's transparency requirement (\texttt{docs/ai.md}, \texttt{docs/v4-bugs.md}):
+\begin{itemize}
+  \item \textbf{v1 Review Fixes (B1--B9):} Duplicate post-\texttt{WAIT} execute (B1), mixed \texttt{WAIT\_EDGE}/\texttt{WAIT\_CMP} (B2), combinational ROM/SRAM mux (B3), back-to-back UART boot corruption (B4), ignored loader timeout (B5), missing synchronisers (B6), invalid \texttt{0x0000} terminator (B7), RTL-mirroring golden model (B8), zeroing SRAM GL model (B9).
+  \item \textbf{v4 Review \& Build Fixes:} Store-ahead 2$\rightarrow$3 rule (B1), 2-FF reset sync (B2/B3), glitchless registered pads (B4), bank-0 Port-A gate (B5), autobaud (B6), debug false path (B7), error flags (B8), hold margins (B9), Mode 3 limit (B10), \texttt{bootloader.s} \texttt{AND}$\rightarrow$\texttt{JZ} hang (R1), \texttt{TS} gated on \texttt{run} (R2), \texttt{at\_bad} cleared on use (R3), \texttt{spi\_flash.s} 10-bit wrap moved to \texttt{0x600} (F1), F6 missing timed-write flag event (V1), \texttt{ni\_miter.v} unwired v4 inputs (V3), checker \texttt{TS}/\texttt{ERR\_STAT}/full-slot fixes (T1--T5).
+  \item \textbf{Major AI Mistakes Caught by Independent Checks:} Using SG13G2 instead of CMOS5L (human review, 23\,Oct); overlapping Liberty patterns timing slow corner with typ SRAM (reading clk$\rightarrow$Q in STA report); pushing failing 4-thread timing under green GDS badge (now gated by \texttt{check\_signoff.py}); dead \texttt{dprove} miter folding to constant (inspecting AIGER gate count); MCU SPI timeout bug (caught on live LP-MSPM0G3519!). \textbf{Largest residual risk:} \texttt{isa.md} \S6.8--6.9, \texttt{isa\_model.py}, and RTL for \texttt{AT}/\texttt{TS}/engine-options were authored in one session; a fully independent reader tracing \texttt{test\_timed\_pins.py} edge predictions is still recommended (though \textbf{F17} k-induction and \texttt{ow\_presence.s} cross-check agree).
+\end{itemize}
+
+\clearpage
+% ============================================================================
+% Appendix A: 1-Page Engineer Quick-Reference Card
+% ============================================================================
+\section*{Appendix A: MSFCORE-V4 Quick-Reference Card}
+\addcontentsline{toc}{section}{Appendix A: Quick-Reference Card}
+
+{\scriptsize\setlength{\tabcolsep}{2.2pt}
+\noindent
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{\color{tiRed}Base Opcodes (\texttt{b15:11})}\par\vspace{2pt}
+\begin{tabular}{@{}C{0.85cm}L{2.7cm}L{4.5cm}@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}Op & \color{white}Mnemonic & \color{white}Effect / Flags \\
+\midrule
+\texttt{00000} & \texttt{LDR rd,\#i8} & \texttt{rd=\{0,i8\}} \\
+\rowcolor{softBg}\texttt{00001} & \texttt{ADDS rd,rs,rt} & \texttt{rs+rt} (Z,N) \\
+\texttt{00010} & \texttt{SUBS rd,rs,rt} & \texttt{rs-rt} (Z,N) \\
+\rowcolor{softBg}\texttt{00011} & \texttt{AND rd,rs,rt} & \texttt{rs\&rt} \\
+\texttt{00100} & \texttt{OR rd,rs,rt} & \texttt{rs|rt} \\
+\rowcolor{softBg}\texttt{00101} & \texttt{XOR rd,rs,rt} & \texttt{rs\^{}rt} \\
+\texttt{00110} & \texttt{SHL rd,rs,\#i3} & \texttt{rs<<i3} (0..7) \\
+\rowcolor{softBg}\texttt{00111} & \texttt{SHR rd,rs,\#i3} & \texttt{rs>>i3} (log.) \\
+\texttt{01000} & \texttt{MOV rd,rs} & \texttt{rd=rs} \\
+\rowcolor{softBg}\texttt{01001} & \texttt{JMP imm11} & 2 cyc (1 MT) \\
+\texttt{01010} & \texttt{JZ rel9} & if Z=1 \\
+\rowcolor{softBg}\texttt{01011} & \texttt{JNZ rel9} & if Z=0 \\
+\texttt{01100} & \texttt{JP rel9} & if N=0 \\
+\rowcolor{softBg}\texttt{01101} & \texttt{JN rel9} & if N=1 \\
+\texttt{01110} & \texttt{NOP} & \texttt{0x7000} \\
+\rowcolor{softBg}\texttt{01111} & \texttt{EXT} & see right \\
+\texttt{10000} & \texttt{PIN\_W rs} & \texttt{OUT=rs[7:0]}* \\
+\rowcolor{softBg}\texttt{10001} & \texttt{PIN\_R rd} & \texttt{rd=\{0,uio\_f\}} \\
+\texttt{10010} & \texttt{SETM sel,\#m} & 0:\texttt{OE|}, 1:\texttt{OUT|}, 2:\texttt{OUT\^{}}, 3:\texttt{UO|}, 4:\texttt{UO\^{}}, 5:\texttt{OE\^{}}, 6:\texttt{ESEL} \\
+\rowcolor{softBg}\texttt{10011} & \texttt{CLRM sel,\#m} & 0:\texttt{OE\&\textasciitilde}, 1:\texttt{OUT\&\textasciitilde}, 2:\texttt{OUT=}, 3:\texttt{UO\&\textasciitilde}, 4:\texttt{UO=}, 5:\texttt{OE=} \\
+\texttt{10100} & \texttt{CNT\_R rd} & \texttt{rd=CNT[15:0]} \\
+\rowcolor{softBg}\texttt{10101} & \texttt{INCR rd} & \texttt{rd+1} (Z,N) \\
+\texttt{10110} & \texttt{DECR rd} & \texttt{rd-1} (Z,N) \\
+\rowcolor{softBg}\texttt{10111} & \texttt{IN\_RD rd} & \texttt{rd=\{0,ui\_sync\}} \\
+\texttt{11000} & \texttt{CALL imm11} & \texttt{R7=PC+1; PC=i11} \\
+\rowcolor{softBg}\texttt{11001} & \texttt{RET} & \texttt{PC=R7[10:0]} \\
+\texttt{11010} & \texttt{WAIT\_EDGE \#c} & 0:any 1:r 2:f 4:L 5:H; b3=ui \\
+\rowcolor{softBg}\texttt{11011} & \texttt{WAIT\_CMP rs} & \texttt{CNT==rs} (Z,LATE) \\
+\texttt{11100} & \texttt{SHIFT\_OUT rs} & SR out* + in \texttt{rs[0]} \\
+\rowcolor{softBg}\texttt{11101} & \texttt{SHIFT\_IN} & SR in \texttt{uio\_f[pi]} \\
+\texttt{11110} & \texttt{MEM\_W rs} & \texttt{SRAM[ptr++]=rs} \\
+\rowcolor{softBg}\texttt{11111} & \texttt{LDH rd,\#i8} & \texttt{rd[15:8]=i8} \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\textbf{\color{tiRed}Reset Defaults}
+\begin{itemize}[leftmargin=1em,itemsep=0.8pt]
+  \item \texttt{run=4'b0001} (T0 @ PC=0); T1--T3 stopped
+  \item \texttt{R0--R7=0}, \texttt{Z=N=0}, \texttt{LATE=0}, \texttt{ESEL=0}, \texttt{TS=0}
+  \item \texttt{OUT=OE=UO=0}, \texttt{SR=0}, \texttt{SER\_CFG=0x3F} (po=7, pi=7, MSB)
+  \item \texttt{TMO=0xFFFF}, \texttt{MEM\_W=128}, \texttt{CNT=CNT\_H=0}
+  \item FIFO: base \texttt{64}, size \texttt{64\,w} (\texttt{64--127})
+  \item Capture: base \texttt{512}, size \texttt{256\,w}, \texttt{div=1}, disarmed
+  \item Filter: \texttt{0x0000} (off); Late Guard: \texttt{0x0000} (off)
+  \item Engines (sets 0 \& 1): disabled, \texttt{DIV=1}, \texttt{CRC len=8}
+\end{itemize}
+
+\vspace{5pt}
+\textbf{\color{tiRed}Latency Cheat Sheet}
+\begin{itemize}[leftmargin=1em,itemsep=0.8pt]
+  \item Reset $\rightarrow$ Cycle 0: 3rd \texttt{clk} edge after \texttt{rst\_n} rises
+  \item Direct boot (\texttt{ui\_in[0]=1}): PC=128 @ cycle 8
+  \item Input sync: 2 cyc (+$L$ if \texttt{FILTER} enabled on \texttt{uio})
+  \item Output flop: 1 cyc (\texttt{TX\_EXT}: 3 cyc from edge)
+  \item \texttt{WAIT\_CMP} / \texttt{AT} max ahead: 65,280 cyc (0--255 behind = late/refused)
+  \item Store into code: $\ge$3 cyc ahead ($k \cdot n \ge 3$)
+  \item \texttt{AT} same-cycle collision: T3$\rightarrow$T2$\rightarrow$T1$\rightarrow$T0, then instr
+\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{\color{tiRed}EXT Sub-Opcodes (\texttt{op=01111, b4:0})}\par\vspace{2pt}
+\begin{tabular}{@{}C{0.6cm}L{2.3cm}C{0.6cm}L{2.8cm}@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}sub & \color{white}Mnemonic & \color{white}sub & \color{white}Mnemonic \\
+\midrule
+0 & \texttt{SR\_LD rb} & 16 & \texttt{RX\_CFG rb} \\
+\rowcolor{softBg}1 & \texttt{SR\_RD ra} & 17 & \texttt{RX\_DIV rb} \\
+2 & \texttt{XFER}* & 18 & \texttt{RX\_POP ra} (blk) \\
+\rowcolor{softBg}3 & \texttt{SER\_CFG rb} & 19 & \texttt{CRC\_CFG rb} \\
+4 & \texttt{OUT\_W rb}* & 20 & \texttt{CRC\_W rb} (blk) \\
+\rowcolor{softBg}5 & \texttt{MEM\_A rb} & 21 & \texttt{CRC\_RDL ra} (blk) \\
+6 & \texttt{LD ra,rb} (2 cyc) & 22 & \texttt{CRC\_RDH ra} \\
+\rowcolor{softBg}7 & \texttt{ST ra,rb} & 23 & \texttt{CRC\_SETL rb} \\
+8 & \texttt{SWAP ra,rb} & 24 & \texttt{CRC\_SETH rb} \\
+\rowcolor{softBg}9 & \texttt{JR rb} (2 cyc) & 25 & \texttt{CRC\_POLL rb} \\
+10 & \texttt{TMO rb} & 26 & \texttt{CRC\_POLH rb} \\
+\rowcolor{softBg}11 & \texttt{STAT ra} & 27 & \texttt{TSTART \#t,rb} \\
+12 & \texttt{TX\_CFG rb} & 28 & \texttt{TSTOP \#t} \\
+\rowcolor{softBg}13 & \texttt{TX\_DIV rb} & 29 & \texttt{TID ra} \\
+14 & \texttt{TX\_PUSH rb} (blk) & 30 & \texttt{PW \#p,rb} \\
+\rowcolor{softBg}15 & \texttt{TX\_WAIT} (blk) & 31 & \texttt{PR ra,\#p} \\
+\bottomrule
+\end{tabular}\par\vspace{2pt}
+{\tiny *Timed pin write if \texttt{AT} armed (\texttt{SETM/CLRM} sel 0--5 too).}
+
+\vspace{6pt}
+\textbf{\color{tiRed}\texttt{ESEL} \& Paged Ports}\par\vspace{2pt}
+\begin{tabular}{@{}C{1.2cm}L{7.0cm}@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\texttt{ESEL \#m} & \color{white}Ports \texttt{\#0..\#7} (\texttt{PW} write / \texttt{PR} read) \\
+\midrule
+\texttt{\#0} / \texttt{\#1} & P0: \texttt{FIFO\_PUT/GET}(0), \texttt{CFG/STAT}(1), \texttt{CAP\_BUF/STAT}(2), \texttt{DIV/TPOS}(3), \texttt{TRIG}(4), \texttt{CTL}(5), \texttt{FILTER}(6), \texttt{LATE\_CLR/RD}(7) \\
+\rowcolor{softBg}\texttt{\#2} / \texttt{\#3} & P1: \texttt{AT / TS}(0), \texttt{AT\_STAT}(1) \\
+\texttt{\#4} / \texttt{\#5} & P2 (set 0/1): \texttt{TX\_OPT}(0), \texttt{RX\_OPT}(1), \texttt{ERR\_CLR/STAT}(2), \texttt{TX\_EXT}(3), \texttt{RX\_EXT}(4) \\
+\rowcolor{softBg}\texttt{\#6} / \texttt{\#7} & P3 (RO): \texttt{CHIPID}=\texttt{4D53}(0), \texttt{CHIPVER}=\texttt{0400}(1), \texttt{CHIPCAPS}=\texttt{0BBF}(2), \texttt{CNT\_H}(3) \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\textbf{\color{tiRed}Boot ROM Protocol \& Straps}
+\begin{itemize}[leftmargin=1em,itemsep=0.8pt]
+  \item Frame: \texttt{A5 cmd addrL addrH lenL lenH [wL wH]*len crc8}
+  \item \texttt{cmd}: \texttt{'W'=0x57} write words, \texttt{'G'=0x47} jump (\texttt{len=0})
+  \item \texttt{crc8}: poly \texttt{0x07}, init \texttt{0x00} over \texttt{cmd..last payload byte}
+  \item Reply on \texttt{uio[0]}: ACK \texttt{0x06} / NAK \texttt{0x15}
+  \item \texttt{uo\_out}: b0 wait, b1 OK, b2 CRC err, b3 go, b7 par ACK
+  \item Straps: \texttt{ui[0]}=direct, \texttt{ui[1]}=par, \texttt{ui[2]}=dbg, \texttt{ui[3]}=autobaud
+\end{itemize}
+
+\vspace{5pt}
+\textbf{\color{tiRed}Key Numbers (\texttt{MSFS004A})}
+\begin{itemize}[leftmargin=1em,itemsep=0.8pt]
+  \item Die: 1724.16$\times$710.64\,$\mu$m (8$\times$4 CMOS5L), 4$\times$ 512$\times$16 SRAM
+  \item ASIC Sign-Off: \textbf{20\,ns (50\,MHz)} all corners (A3: +2.80\,ns slow, +0.26\,ns fast hold, 0 slew warn, 22.5\,mW typ)
+  \item FPGA (XCZU3EG): 2,620 LUT, 1,648 FF, 2 RAMB18, 0 DSP
+  \item Evidence: 336 cocotb / 81 mods; F17 proved all time; 67/67 HIL; 304/304 MSPM0 (12\,MHz); 80 \texttt{.s} + 3 \texttt{.msf}
+\end{itemize}
+\end{minipage}
+}
+
+\clearpage
+\section*{Appendix B: Glossary and License}
+\addcontentsline{toc}{section}{Appendix B: Glossary and License}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}X L{2.4cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Term} & \color{white}\textbf{Definition} & \color{white}\textbf{Term} & \color{white}\textbf{Definition} \\
+\midrule
+\textbf{BMC} & Bounded Model Checking (finite cycle depth from reset) & \textbf{MSFC} & Timing-first language compiling to certified \texttt{msfcore} asm \\
+\rowcolor{softBg}\textbf{BUFGCE} & AMD/Xilinx gated global clock buffer (used for step mode) & \textbf{NRZ / NRZI} & Non-Return-to-Zero / Inverted line codings \\
+\textbf{CTS / GRT} & Clock Tree Synthesis / Global Routing (OpenROAD) & \textbf{OCV} & On-Chip Variation timing derate (5\% early/late in SDC) \\
+\rowcolor{softBg}\textbf{dprove} & ABC sequential equivalence prover (latch corr.\ + induction) & \textbf{PDR} & Property Directed Reachability (unbounded formal prover) \\
+\textbf{EMIO} & Zynq PS Extended Multiplexed I/O (bank 3 = 32 PL signals) & \textbf{PDN} & Power Distribution Network (Metal4 stripes on CMOS5L) \\
+\rowcolor{softBg}\textbf{ESEL} & Per-thread 4-bit selector: \texttt{\{port\_page[2:0], engine\_set\}} & \textbf{PVT} & Process, Voltage, and Temperature sign-off corner \\
+\textbf{FCS} & Frame Check Sequence (Ethernet IEEE~802.3 CRC-32) & \textbf{SDF} & Standard Delay Format (cell/wire delay back-annotation) \\
+\rowcolor{softBg}\textbf{HIL} & Hardware-in-the-Loop (Zynq C protocol peer testing PL core) & \textbf{SERDES} & Serializer/Deserializer (generic line-code TX/RX engines) \\
+\textbf{k-induction} & Unbounded induction proof (used for \textbf{F17} at depth 4) & \textbf{STA} & Static Timing Analysis (OpenSTA / Vivado timing engine) \\
+\rowcolor{softBg}\textbf{LVS / DRC} & Layout-vs-Schematic / Design Rule Check & \textbf{TP\_IDL / NLP} & 10BASE-T idle pulse / Normal Link Pulse \\
+\bottomrule
+\end{tabularx}}
+
+\vspace{8pt}
+\begin{tcolorbox}[enhanced,colback=softBg,colframe=neoSlate,boxrule=0.5pt,arc=1.5pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\scriptsize\color{neoSlate}
+\textbf{License \& Attribution:} \texttt{ttihp-verilog-msf-emulator} (\texttt{msfcore} v4.0) is Copyright \copyright\ 2026 Sam, Muath and contributors, licensed under the \textbf{Apache License, Version 2.0}. The IHP \texttt{RM\_IHPSG13\_2P\_512x16\_c2\_bm\_bist} SRAM macro is Copyright \copyright\ 2025 IHP PDK Authors (Apache-2.0). Power-stripe alignment follows \texttt{MarcosAsh/protocol-emulator} and \texttt{kdp1965/ihp-um-janestreet-prism} (Apache-2.0). Document ID \textbf{MSFS004A}, generated directly from repository commit \texttt{8fa0b4a} (December 2026).
+\end{tcolorbox}

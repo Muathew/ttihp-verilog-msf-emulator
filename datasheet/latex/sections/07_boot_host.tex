@@ -1,0 +1,143 @@
+% ============================================================================
+% Section 7: Boot ROM, Memory Loading & Host Interfaces
+% ============================================================================
+\clearpage
+\section{Boot ROM, Memory Loading, and Host Interfaces}
+\label{sec:boot}
+
+\subsection{Boot ROM Architecture (\texttt{test/bootloader.s}, 115 / 128 Words Active)}
+IMEM words \texttt{0--127} map to the synthesizable Boot ROM (\texttt{tt\_um\_msf\_bootrom.v}, registered address \texttt{a\_r} for 50\,MHz timing closure; 13 trailing NOPs at \texttt{115--127}). On reset release, T0 starts at PC=\texttt{0} with \texttt{TMO=0} disabled inside the loader. Direct boot (\texttt{ui\_in[0]=1}) reaches SRAM address \texttt{128} at \textbf{cycle 8}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=0.80cm,>=Stealth]
+  \node[blkdark,minimum width=2.45cm,minimum height=0.85cm] (rst) at (1.25,2.7) {Reset Release\\{\tiny 3rd edge, PC=0}};
+  \node[blk,minimum width=2.25cm,minimum height=0.85cm] (b0) at (4.25,2.7) {\texttt{ui\_in[0] == 1}?\\{\tiny \texttt{IN\_RD R1}}};
+  \node[blkred,minimum width=2.25cm,minimum height=0.85cm] (jmp) at (4.25,0.7) {\texttt{JMP 128}\\{\tiny Cycle 8 (Direct)}};
+  \node[blk,minimum width=2.4cm,minimum height=0.85cm] (b1) at (7.35,2.7) {\texttt{ui\_in[1] == 1}?\\{\tiny \texttt{div=104, TMO=0}}};
+  \node[blkteal,minimum width=2.5cm,minimum height=0.95cm] (par) at (7.35,0.7) {Parallel Mode\\{\tiny \texttt{par\_get1/0}}\\2-phase \texttt{uio[1]}};
+  \node[blk,minimum width=2.25cm,minimum height=0.85cm] (b3) at (10.45,2.7) {\texttt{ui\_in[3] == 1}?\\{\tiny Autobaud strap}};
+  \node[blkteal,minimum width=2.5cm,minimum height=0.95cm] (ab) at (10.45,0.7) {Time \texttt{0xFF} start\\{\tiny \texttt{uo[0]=1}; set}\\{\tiny \texttt{TX\_DIV=RX\_DIV}}};
+  \node[blkdark,minimum width=2.65cm,minimum height=1.0cm] (frm) at (13.85,2.7) {Hunt \texttt{0xA5}\\{\tiny \texttt{uo[0]=1}; reset CRC-8}\\Read hdr+data+crc};
+  \node[blk,fill=passBg,draw=passGreen,minimum width=2.65cm,minimum height=0.92cm] (ok) at (13.85,0.7) {Residue == 0?\\{\tiny Y: ACK \texttt{0x06}, \texttt{uo[1]=1}}\\N: NAK \texttt{0x15}, \texttt{uo[2]=1}};
+  \node[blkred,minimum width=2.65cm,minimum height=0.92cm] (go) at (17.25,0.7) {If \texttt{'G'}: \texttt{TX\_WAIT}\\{\tiny \texttt{uo[3]=1}, rel TX/OE}\\{\tiny \texttt{JR R4} (no glitch!)}};
+
+  \draw[arr] (rst) -- (b0);
+  \draw[arrr] (b0) -- node[right,font=\tiny]{1} (jmp);
+  \draw[arr] (b0) -- node[above,font=\tiny]{0} (b1);
+  \draw[arrt] (b1) -- node[right,font=\tiny]{1} (par);
+  \draw[arr] (b1) -- node[above,font=\tiny]{0} (b3);
+  \draw[arrt] (b3) -- node[right,font=\tiny]{1} (ab);
+  \draw[arr] (b3) -- node[above,font=\tiny]{0} (frm);
+  \draw[arrt] (ab.east) -| (12.15,2.35) -- (frm.west);
+  \draw[arrt] (par.south) -- ++(0,-0.25) -| (12.35,2.15) -- (frm.south west);
+  \draw[arr] (frm) -- (ok);
+  \draw[arrr] (ok) -- node[above,font=\tiny]{\texttt{'G'}} (go);
+  \draw[arr] (ok.west) -- ++(-0.35,0) |- (12.5,3.55) -| (frm.north) node[pos=0.25,above,font=\tiny]{\texttt{'W'} / NAK loop};
+\end{tikzpicture}
+\caption{Boot ROM Control Flow (\texttt{test/bootloader.s}). Note clean handover on \texttt{'G'}: \texttt{RX\_CFG 0}; \texttt{OE\_CLR 1}; \texttt{TX\_CFG 0} releases \texttt{uio[0]} while the TX engine still drives it high, preventing a spurious 1-cycle low start-bit glitch (caught by GL test in v2.2 commit \texttt{6ea46bd}).}
+\label{fig:boot-flow}
+\end{figure}
+
+\subsection{Boot Frame Format, CRC-8/0x07, and Status Encoding}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=0.82cm]
+  \fill[neoSlate]    (0.0,0) rectangle (1.2,0.85); \draw[neoSlate,line width=0.55pt] (0.0,0) rectangle (1.2,0.85);
+  \node[font=\tiny\bfseries,text=white,align=center] at (0.6,0.425) {\texttt{0xA5}\\Sync};
+  \fill[neoTealSoft] (1.2,0) rectangle (2.5,0.85); \draw[neoSlate,line width=0.55pt] (1.2,0) rectangle (2.5,0.85);
+  \node[font=\tiny\bfseries,text=neoSlate,align=center] at (1.85,0.425) {\texttt{cmd}\\`W' / `G'};
+  \fill[softBg]      (2.5,0) rectangle (3.9,0.85); \draw[neoSlate,line width=0.55pt] (2.5,0) rectangle (3.9,0.85);
+  \node[font=\tiny\bfseries,text=neoSlate,align=center] at (3.2,0.425) {\texttt{addrL}\\bits 7:0};
+  \fill[softBg]      (3.9,0) rectangle (5.3,0.85); \draw[neoSlate,line width=0.55pt] (3.9,0) rectangle (5.3,0.85);
+  \node[font=\tiny\bfseries,text=neoSlate,align=center] at (4.6,0.425) {\texttt{addrH}\\bits 15:8};
+  \fill[softBg]      (5.3,0) rectangle (6.6,0.85); \draw[neoSlate,line width=0.55pt] (5.3,0) rectangle (6.6,0.85);
+  \node[font=\tiny\bfseries,text=neoSlate,align=center] at (5.95,0.425) {\texttt{lenL}\\words L};
+  \fill[softBg]      (6.6,0) rectangle (7.9,0.85); \draw[neoSlate,line width=0.55pt] (6.6,0) rectangle (7.9,0.85);
+  \node[font=\tiny\bfseries,text=neoSlate,align=center] at (7.25,0.425) {\texttt{lenH}\\words H};
+  \fill[passBg]      (7.9,0) rectangle (12.1,0.85); \draw[neoSlate,line width=0.55pt] (7.9,0) rectangle (12.1,0.85);
+  \node[font=\tiny\bfseries,text=neoSlate,align=center] at (10.0,0.425) {\texttt{(wordL, wordH)} $\times$ \texttt{len}\\Little-endian 16-bit words};
+  \fill[tiRedSoft]   (12.1,0) rectangle (13.9,0.85); \draw[neoSlate,line width=0.55pt] (12.1,0) rectangle (13.9,0.85);
+  \node[font=\tiny\bfseries,text=neoSlate,align=center] at (13.0,0.425) {\texttt{crc8}\\poly \texttt{0x07}};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt},neoTeal,line width=0.7pt] (1.2,-0.12) -- (12.1,-0.12)
+    node[midway,below=4pt,font=\tiny\bfseries\color{neoTeal}]{CRC-8/0x07 Coverage (init 0, normal MSB-first; feed received \texttt{crc8} $\Rightarrow$ residue must = \texttt{0x00})};
+  \node[font=\tiny\color{textMuted},anchor=west] at (0,1.15) {Commands: \textbf{\texttt{'W'} (\texttt{0x57})} writes \texttt{len} words to SRAM \texttt{addr} (0--2,047) \;\;|\;\; \textbf{\texttt{'G'} (\texttt{0x47})} (\texttt{len=0}) jumps to \texttt{addr} after ACK \;\;|\;\; Reply on \texttt{uio[0]}: \textbf{ACK \texttt{0x06}} / \textbf{NAK \texttt{0x15}}};
+\end{tikzpicture}
+\caption{Framed Boot Protocol v2 Packet Format (Identical for UART and Parallel Modes). \texttt{uo\_out} mirrors loader status: bit~0 waiting (\texttt{0x01}), bit~1 frame OK (\texttt{0x02}), bit~2 CRC error/NAK (\texttt{0x04}), bit~3 starting firmware (\texttt{0x08}), bit~7 parallel byte ack (\texttt{0x80}).}
+\label{fig:boot-frame}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.68cm,y=0.55cm,>=Stealth]
+  % Left: Parallel 2-phase
+  \node[font=\scriptsize\bfseries\color{neoSlate},anchor=west] at (0,3.6) {(A) Parallel Loader (\texttt{ui\_in[1:0]=10}, Any Clock)};
+  \node[anchor=east,font=\tiny\ttfamily] at (-0.1,2.7) {ui\_in[7:0]};
+  \draw[neoSlate,line width=0.8pt] (0,2.4) -- (0.6,2.4) -- (0.9,3.0) -- (3.6,3.0) -- (3.9,2.4) -- (6.6,2.4) -- (6.9,3.0) -- (8.8,3.0);
+  \node[font=\tiny] at (2.25,2.7) {byte 0}; \node[font=\tiny] at (5.25,2.7) {byte 1}; \node[font=\tiny] at (7.85,2.7) {byte 2};
+  \node[anchor=east,font=\tiny\ttfamily] at (-0.1,1.6) {uio[1] STB};
+  \draw[neoTeal,line width=1.0pt] (0,1.3) -- (1.3,1.3) -- (1.3,1.9) -- (4.3,1.9) -- (4.3,1.3) -- (7.3,1.3) -- (7.3,1.9) -- (8.8,1.9);
+  \node[font=\tiny\color{neoTeal}] at (2.8,2.1) {=1}; \node[font=\tiny\color{neoTeal}] at (5.8,2.1) {=0};
+  \node[anchor=east,font=\tiny\ttfamily] at (-0.1,0.5) {uo[7] ACK};
+  \draw[tiRed,line width=1.0pt] (0,0.2) -- (2.7,0.2) -- (2.7,0.8) -- (5.7,0.8) -- (5.7,0.2) -- (8.7,0.2) -- (8.7,0.8);
+  \draw[<->,color=textMuted] (0.9,2.15) -- (1.3,2.15) node[midway,below=2pt,font=\tiny]{$\ge$1 clk};
+  \node[font=\tiny\color{textMuted}] at (4.4,-0.3) {Set data $\ge$1 clock before toggling strobe; wait \texttt{uo[7]==STB}};
+
+  % Right: Autobaud 0xFF
+  \node[font=\scriptsize\bfseries\color{neoSlate},anchor=west] at (10.5,3.6) {(B) UART Autobaud (\texttt{ui\_in[3:0]=1000})};
+  \node[anchor=east,font=\tiny\ttfamily] at (10.4,2.5) {uio[1] RX};
+  \draw[neoTeal,line width=1.1pt] (10.5,2.8) -- (12.0,2.8) -- (12.0,2.0) -- (14.2,2.0) -- (14.2,2.8) -- (19.5,2.8);
+  \node[font=\tiny\color{neoTeal},above] at (13.1,2.05) {Start=0};
+  \node[font=\tiny\color{neoSlate},above] at (16.8,2.85) {8 data bits = \texttt{11111111} + stop (1)};
+  \draw[<->,tiRed,line width=0.8pt] (12.0,1.5) -- (14.2,1.5) node[midway,below,font=\tiny\bfseries]{$T_{\text{bit}}$ measured via \texttt{CNT}};
+  \node[font=\tiny\color{textMuted},align=center] at (15.0,0.35) {Wait \texttt{uo[0]=1} before sending \texttt{0xFF}.\\Sets \texttt{TX\_DIV = RX\_DIV = $T_{\text{bit}}$}; frames follow back-to-back.};
+\end{tikzpicture}
+\caption{Boot Loader Timing Diagrams: (A) Two-Phase Clock-Independent Parallel Handshake; (B) v4 \texttt{0xFF} Autobaud Pulse Measurement.}
+\label{fig:boot-timing}
+\end{figure}
+
+\subsection{Host Tools and MicroPython Demo-Board Driver}
+\begin{itemize}
+  \item \textbf{\texttt{tools/msf\_boot.py}} (PC over 3.3\,V USB-UART): assembles \texttt{.s} or loads \texttt{.hex}, supports \texttt{--addr}, \texttt{--baud}, \texttt{--autobaud} (sends \texttt{0xFF}), \texttt{--no-run}, \texttt{--dump}, \texttt{--data-str S} (loads ASCII+NUL into RAM 0..), and \texttt{--data-hex F}.
+  \item \textbf{\texttt{host/msf\_host.py} \& \texttt{host/tt\_board.py}} (RP2350 MicroPython on Tiny Tapeout demo board; generator-based so the exact same code runs against RTL in \texttt{test/test\_host\_driver.py}, 5/5 pass, \emph{not yet run on physical TT board}):
+\end{itemize}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{4.5cm}L{3.5cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Method (\texttt{Board} / \texttt{Msf})} & \color{white}\textbf{Mode} & \color{white}\textbf{Operation} \\
+\midrule
+\texttt{stepped()} / \texttt{free(hz)} & Clock control & Toggle single-stepped (\texttt{clock\_project\_once}) vs.\ PWM free-running clock \\
+\rowcolor{softBg}\texttt{reset(ui, uio, oe)} & Either & Drives \texttt{rst\_n=0} for 4 clocks with straps, releases, clocks 2 sync edges (returns at cycle 0) \\
+\texttt{load\_parallel(words, addr=128, run=True)} & Either & Resets into parallel mode (\texttt{ui=0x02}), streams 64-word frames, checks \texttt{PAR\_ACK} \& \texttt{ST\_OK/GO} \\
+\rowcolor{softBg}\texttt{load\_uart(words, addr=128, run=True, bit=40)} & Stepped only & Resets into autobaud (\texttt{ui=0x08}), sends \texttt{0xFF} + frames with exact \texttt{bit} clocks/bit \\
+\texttt{start(debug=True)} & Either & Direct boot into SRAM 128 (\texttt{ui=0x01 | 0x04}) with Debug View active \\
+\rowcolor{softBg}\texttt{step(n)} / \texttt{run\_to(pc, limit)} & Stepped & Step $n$ cycles or run until \texttt{lpc == pc} (software breakpoint via Debug View!) \\
+\texttt{view(sel, page)} / \texttt{regs(t)} / \texttt{last()} / \texttt{counter()} / \texttt{pins()} & Debug mode & Zero-clock inspection of all 4 threads, last PC/word (11-bit), \texttt{CNT}, \texttt{OUT}/\texttt{OE}/\texttt{UO} \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Zynq PS EMIO Bank 3 Interface (\texttt{fpga/ps/common/msf\_emio.h}, \texttt{msf\_link.h})}
+On the AUP-ZU3 FPGA port, the Cortex-A53 PS controls the PL core purely through 32 EMIO GPIO bits (Bank 3, PS GPIO 78--109) with \textbf{no AXI bus}.
+
+\begin{table}[htbp]
+\centering
+\caption{PS EMIO GPIO Bank 3 Bit Assignment (Shared Between \texttt{aup\_zu3\_io.v} and \texttt{msf\_emio.h})}
+\label{tab:emio}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}C{1.4cm}L{2.0cm}L{4.8cm}C{1.4cm}L{2.0cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\multicolumn{3}{c}{\color{white}\textbf{PS $\rightarrow$ PL (\texttt{ps\_gpio\_o \& \textasciitilde ps\_gpio\_t})}} & \multicolumn{3}{c}{\color{white}\textbf{PL $\rightarrow$ PS (\texttt{ps\_gpio\_i})}} \\
+\rowcolor{neoSlateMid}\color{white}\textbf{Bits} & \color{white}\textbf{Macro} & \color{white}\textbf{Function} & \color{white}\textbf{Bits} & \color{white}\textbf{Macro} & \color{white}\textbf{Function} \\
+\midrule
+7:0 & \texttt{MSF\_O\_UI} & \texttt{ui\_in[7:0]} when \texttt{OWN=1} & 2:0 & --- & Constant \texttt{3'b000} \\
+\rowcolor{softBg}8 & \texttt{MSF\_O\_OWN} & 1 = PS owns \texttt{ui}/\texttt{uio}; PMOD JA hi-Z & 10:3 & \texttt{MSF\_I\_UO} & Captured \texttt{uo\_out[7:0]} \\
+9 & \texttt{MSF\_O\_RUN} & Active-high core reset release (2-FF) & 11 & \texttt{MSF\_I\_ACK} & Equals \texttt{REQ} after step completes \\
+\rowcolor{softBg}10 & \texttt{MSF\_O\_STB} & Parallel strobe ORed into \texttt{uio\_in[1]} & 19:12 & \texttt{MSF\_I\_OUT} & Captured \texttt{uio\_out[7:0]} \\
+11 & \texttt{MSF\_O\_STEP} & 1 = gated single-step mode (\texttt{BUFGCE}) & 27:20 & \texttt{MSF\_I\_OE} & Captured \texttt{uio\_oe[7:0]} \\
+\rowcolor{softBg}12 & \texttt{MSF\_O\_REQ} & Toggle = execute exactly 1 core cycle & 28 & \texttt{MSF\_I\_RSTN} & Core \texttt{rst\_n} status (registered) \\
+20:13 & \texttt{MSF\_O\_UIO} & \texttt{uio\_in[7:0]} when \texttt{OWN=1} & 29 & \texttt{MSF\_I\_STEP} & Step mode active (\texttt{step\_sync[1]}) \\
+\rowcolor{softBg}31:21 & --- & Unused (\texttt{MSF\_O\_MASK = 0x1FFFFF}) & 31:30 & --- & Constant \texttt{2'b00} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+\noindent{\footnotesize \textbf{Execution Digest:} \texttt{msf\_link.c} computes a CRC-32 (\texttt{msf\_digest()}) across \texttt{\{ui\_in, uio\_in, uo\_out, uio\_out, uio\_oe\}} on every \texttt{msf\_step()}, enabling cycle-exact board-vs-cocotb comparison independent of PS GPIO access speed (2 vs.\ 7 PL clocks/access). \texttt{MSF\_SRAM\_WORDS} defaults to \texttt{2048U} (pass \texttt{-DMSF\_SRAM\_WORDS=1024U} for legacy v3 bitstreams).}

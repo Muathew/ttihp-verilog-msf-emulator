@@ -1,0 +1,287 @@
+% ============================================================================
+% Section 4: Architecture & Microarchitecture
+% ============================================================================
+\clearpage
+\section{Architecture and Microarchitecture}
+\label{sec:arch}
+
+\subsection{Module Hierarchy}
+The synthesizable RTL resides in \texttt{src/} (Verilog-2005, one module per file, synchronous flops with active-low async reset, zero latches). Table~\ref{tab:modules} maps every RTL module to its architectural responsibility.
+
+\begin{table}[htbp]
+\centering
+\caption{RTL Module Hierarchy (\texttt{info.yaml} \texttt{source\_files})}
+\label{tab:modules}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{4.0cm}C{1.4cm}C{1.5cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Module / File} & \color{white}\textbf{Instances} & \color{white}\textbf{Reset} & \color{white}\textbf{Responsibility} \\
+\midrule
+\texttt{tt\_um\_msf} (\texttt{project.v}) & 1 (Top) & 2-FF \texttt{rst\_sr} & Top wrapper, reset sync, 2-FF input sync, debug mux, IMEM/SRAM B arb., 2 engine sets \\
+\rowcolor{softBg}\texttt{tt\_um\_msf\_ctrl} & 1 & \texttt{rst\_s} & 4-thread scheduler, D/E pipeline + forwarding, blocking engine, FIFO ctrl, \texttt{AT}/\texttt{TS}, Late Guard, Debug View \\
+\texttt{tt\_um\_msf\_regfile} & 4 & \texttt{rst\_s} + \texttt{clr} & 8$\times$16-bit register file per thread (2 comb.\ read ports + 1 debug port, 1 write port) \\
+\rowcolor{softBg}\texttt{tt\_um\_msf\_alu} & 1 & Comb. & ADD, SUB, AND, OR, XOR, SHL, SHR, INCR, DECR, MOV; \texttt{Z}/\texttt{N} flags for arithmetic only \\
+\texttt{tt\_um\_msf\_pio} & 1 & \texttt{rst\_s} & \texttt{OUT}/\texttt{OE}/\texttt{UO} registers + v4 registered glitchless pad outputs (\texttt{pad\_out}/\texttt{oe}/\texttt{uo}) \\
+\rowcolor{softBg}\texttt{tt\_um\_msf\_serdes} & 2 (Set 0/1) & \texttt{rst\_s} & TX \& RX engines, NRZ/NRZI/Manch/PLL/Fine, stuffing, error flags, \texttt{TX\_EXT}/\texttt{RX\_EXT} \\
+\texttt{tt\_um\_msf\_crc} & 2 (Set 0/1) & \texttt{rst\_s} & Bit-serial 1--32-bit configurable CRC (normal/reflected, 1--16 bits/\texttt{CRC\_W}) \\
+\rowcolor{softBg}\texttt{tt\_um\_msf\_cap} & 1 & \texttt{rst\_s} & 8-ch logic analyser ring buffer, sample/change modes, 2-word non-blocking write queue \\
+\texttt{tt\_um\_msf\_filt} & 1 & \texttt{rst\_s} & Per-pin \texttt{uio[7:0]} glitch filter (1--15 cycles); bypassed at reset; capture sees unfiltered pins \\
+\rowcolor{softBg}\texttt{tt\_um\_msf\_sram} & 1 & None (macro) & 4$\times$ \texttt{RM\_IHPSG13\_2P\_512x16\_c2\_bm\_bist} (ASIC) or inferred dual-port BRAM (FPGA) \\
+\texttt{tt\_um\_msf\_bootrom} & 1 & \texttt{rst\_s} & 128$\times$16 boot ROM with registered address \texttt{a\_r} (v4 50\,MHz fix); \texttt{bootrom\_data.v} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Two-Stage Pipeline (D/E) and Operand Forwarding}
+Introduced in v3 to close 20\,ns timing and retained in v4, \texttt{tt\_um\_msf\_ctrl} decouples memory read latency from execute logic using a two-stage pipeline with \textbf{zero visible cost change} relative to v2.2:
+\begin{itemize}
+  \item \textbf{Next-value fetch address:} The instruction memory address \texttt{imem\_raddr} is driven by \texttt{pcs\_n} (the \emph{next} PC of the \emph{next} cycle's owner \texttt{fth\_n}, or \texttt{pcs\_n[10:0]} in single-thread mode), delivering the fetched instruction word \texttt{imem\_rd} one cycle earlier than v2.2.
+  \item \textbf{Decode stage (D):} At the clock edge, \texttt{dir} captures \texttt{imem\_rd}; simultaneously, combinational read ports \texttt{ra\_i}/\texttt{rb\_i} of the target thread's register file (\texttt{d\_thr}) latch operands into \texttt{dqa}/\texttt{dqb} with register tags \texttt{dra}/\texttt{drb}.
+  \item \textbf{Execute stage (E) + 1-deep bypass:} In the next cycle, E executes \texttt{dir}. If E's immediately preceding write-back (\texttt{fw\_en}, \texttt{fw\_thr}, \texttt{fw\_a}, \texttt{fw\_d}) targeted the same thread and register tag, forwarding muxes substitute \texttt{fw\_d} for \texttt{dqa}/\texttt{dqb} (\textbf{F14} proves \texttt{qa}/\texttt{qb} always match a shadow register file).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.94cm,y=0.82cm,>=Stealth]
+  \node[blkteal,minimum width=2.45cm,minimum height=1.35cm] (imem) at (1.25,2.2) {ROM / SRAM\\Port A\\{\tiny Addr \texttt{imem\_raddr}}\\{\tiny (from \texttt{pcs\_n}, \texttt{fth\_n})}};
+  \node[blk,minimum width=2.1cm,minimum height=1.35cm] (rf) at (4.55,2.2) {4$\times$ Regfile\\{\tiny \texttt{ra\_i}, \texttt{rb\_i}}\\{\tiny Thread \texttt{d\_thr}}};
+  \draw[neoSlate,line width=1.1pt,fill=neoSlate!15] (6.65,0.65) rectangle (7.05,3.85);
+  \node[rotate=90,font=\tiny\bfseries\color{neoSlate}] at (6.85,2.25) {D $\rightarrow$ E Pipe Regs};
+  \node[blk,minimum width=1.9cm,minimum height=0.72cm] (fwdm) at (8.75,2.2) {Fwd Mux\\{\tiny \texttt{fwd\_a}, \texttt{fwd\_b}}};
+  \node[blkdark,minimum width=2.55cm,minimum height=1.5cm] (exe) at (11.85,2.2) {Execute Stage (E)\\{\tiny ALU $\cdot$ Branch/Redirect}\\{\tiny Blocking Op $\cdot$ \texttt{AT} Slot}\\{\tiny Port B / Periph Bus}};
+  \node[blkred,minimum width=2.45cm,minimum height=0.82cm] (fw) at (8.75,0.38) {Write-Back Reg\\{\tiny \texttt{fw\_en}, \texttt{fw\_thr}, \texttt{fw\_a}, \texttt{fw\_d}}};
+  \node[blkteal,minimum width=2.45cm,minimum height=1.0cm] (pcp) at (15.4,2.2) {Next-State PC\\{\tiny \texttt{pcs\_n}, \texttt{own\_n}, \texttt{run\_n}}};
+
+  \draw[arr] (imem.east) -- node[above,font=\tiny]{\texttt{imem\_rd}} (rf.west);
+  \draw[arr] (imem.east) |- (6.65,3.42) node[pos=0.75,above,font=\tiny]{\texttt{dir}};
+  \draw[arr] (rf.east) -- node[above,font=\tiny]{\texttt{qa\_w,qb\_w}} (6.65,2.2);
+  \draw[arr] (7.05,3.42) -| (exe.north);
+  \draw[arr] (7.05,2.2) -- node[above,font=\tiny]{\texttt{dqa,dqb}} (fwdm.west);
+  \draw[arr] (fwdm.east) -- node[above,font=\tiny]{\texttt{qa,qb}} (exe.west);
+  \draw[arr] (exe.east) -- (pcp.west);
+  \draw[arrr] (exe.south) |- (fw.east) node[pos=0.25,right,font=\tiny]{\texttt{wb\_en,wb\_d}};
+  \draw[arrr] (fw.north) -- (fwdm.south);
+  \draw[arrr] (fw.west) -| (rf.south) node[pos=0.25,below,font=\tiny]{RF write};
+  \draw[arrt] (pcp.south) -- ++(0,-2.05) -| (imem.south) node[pos=0.28,below,font=\tiny]{\texttt{imem\_raddr} (cycle $N \rightarrow$ executes $N+2$)};
+  \node[font=\tiny\color{neoSlateMid},anchor=south] at (1.5,4.05) {\textbf{Stage F / Read ($N-2$)}};
+  \node[font=\tiny\color{neoSlateMid},anchor=south] at (4.9,4.05) {\textbf{Stage D (edge $N-1$)}};
+  \node[font=\tiny\color{neoSlateMid},anchor=south] at (11.85,4.05) {\textbf{Stage E (cycle $N$)}};
+\end{tikzpicture}
+\caption{v4 Two-Stage Decode/Execute Pipeline with 1-Deep Operand Forwarding. The word issuing in cycle $c$ was read from SRAM at the clock edge ending cycle $c-2$, which directly produces the 3-instruction store-into-code rule (Section~\ref{sec:store-code}).}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Four-Thread Barrel Scheduler}
+\label{sec:threads}
+\texttt{msfcore} implements four hardware threads (\textbf{T0--T3}). T0 always runs (\texttt{run[0]=1}); T1--T3 are started or stopped by any running thread via \texttt{TSTART \#t,rb} and \texttt{TSTOP \#t}. Note that \texttt{ra=0} aliases T1 for v2.0 backwards compatibility; the assembler rejects \texttt{\#4--\#7}.
+
+\begin{itemize}
+  \item \textbf{Single-thread mode} (\texttt{run == 4'b0001}): T0 owns every cycle. Taken branches, \texttt{JMP}, \texttt{CALL}, \texttt{RET}, and \texttt{JR} insert one bubble (cost = 2 cycles).
+  \item \textbf{Multi-thread mode} (\texttt{|run[3:1]}): Each cycle belongs to \texttt{next\_after(own, run)} cyclically in the order \texttt{T0 $\rightarrow$ T1 $\rightarrow$ T2 $\rightarrow$ T3 $\rightarrow$ T0}. With $n$ threads running, each owns every $n$-th cycle. \textbf{Branches have zero extra penalty} because the target word is fetched for the thread's next slot while other threads execute.
+  \item \textbf{Dynamic rotation transitions:} When \texttt{TSTART}/\texttt{TSTOP} changes \texttt{run} in cycle $c$, cycle $c+1$ goes to the thread whose word was already in flight if it still runs and was not just restarted; otherwise cycle $c+1$ becomes a bubble for the next running thread. Table~\ref{tab:tstart-costs} summarises exact transition costs.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.92cm,y=0.62cm]
+  % Grid header
+  \node[anchor=east,font=\scriptsize\bfseries\color{neoSlate}] at (-0.2,3.4) {Cycle};
+  \foreach \c in {0,...,11} {
+    \node[font=\tiny\bfseries\color{neoSlateMid}] at (\c+0.5,3.4) {$c+\c$};
+    \draw[borderGray,line width=0.3pt] (\c,0) -- (\c,3.1);
+  }
+  \draw[borderGray,line width=0.3pt] (12,0) -- (12,3.1);
+
+  % Row 1: Single mode T0 + branch
+  \node[anchor=east,font=\scriptsize\color{neoSlate}] at (-0.2,2.55) {1-thr (T0, \texttt{JMP})};
+  \foreach \c/\lbl/\fc in {0/T0:I/neoTealSoft,1/T0:JMP/tiRedSoft,2/bub/softBg,3/T0:Tgt/neoTealSoft,4/T0:I+1/neoTealSoft,5/T0:LD/warnBg,6/T0:st/warnBg,7/T0:I+2/neoTealSoft,8/T0:I+3/neoTealSoft,9/T0:I+4/neoTealSoft,10/T0:I+5/neoTealSoft,11/T0:I+6/neoTealSoft}{
+    \fill[\fc] (\c+0.03,2.2) rectangle (\c+0.97,2.9);
+    \draw[neoSlate,line width=0.4pt] (\c+0.03,2.2) rectangle (\c+0.97,2.9);
+    \node[font=\fontsize{4.4}{5}\selectfont\bfseries] at (\c+0.5,2.55) {\lbl};
+  }
+
+  % Row 2: 2-thread (T0, T1)
+  \node[anchor=east,font=\scriptsize\color{neoSlate}] at (-0.2,1.55) {2-thr (T0, T1)};
+  \foreach \c/\lbl/\fc in {0/T0:I0/neoTealSoft,1/T1:I0/purpleBg,2/T0:JMP/tiRedSoft,3/T1:I1/purpleBg,4/T0:Tgt/neoTealSoft,5/T1:LD/warnBg,6/T0:I2/neoTealSoft,7/T1:st/warnBg,8/T0:I3/neoTealSoft,9/T1:I2/purpleBg,10/T0:I4/neoTealSoft,11/T1:I3/purpleBg}{
+    \fill[\fc] (\c+0.03,1.2) rectangle (\c+0.97,1.9);
+    \draw[neoSlate,line width=0.4pt] (\c+0.03,1.2) rectangle (\c+0.97,1.9);
+    \node[font=\fontsize{4.4}{5}\selectfont\bfseries] at (\c+0.5,1.55) {\lbl};
+  }
+
+  % Row 3: 4-thread (T0-T3)
+  \node[anchor=east,font=\scriptsize\color{neoSlate}] at (-0.2,0.55) {4-thr (T0--T3)};
+  \foreach \c/\lbl/\fc in {0/T0/neoTealSoft,1/T1/purpleBg,2/T2/passBg,3/T3/warnBg,4/T0/neoTealSoft,5/T1/purpleBg,6/T2/passBg,7/T3/warnBg,8/T0/neoTealSoft,9/T1/purpleBg,10/T2/passBg,11/T3/warnBg}{
+    \fill[\fc] (\c+0.03,0.2) rectangle (\c+0.97,0.9);
+    \draw[neoSlate,line width=0.4pt] (\c+0.03,0.2) rectangle (\c+0.97,0.9);
+    \node[font=\tiny\bfseries] at (\c+0.5,0.55) {\lbl};
+  }
+\end{tikzpicture}
+\caption{Fixed Barrel-Interleaved Slot Schedule Across 1, 2, and 4 Active Threads. Branches cost 2 cycles in single-thread mode (bubble at $c+2$) and 0 extra cycles in multi-thread mode (T0 jumps from $c+2$ directly to target at $c+4$). \texttt{LD} / \texttt{FIFO\_GET} always takes exactly 2 slots of its own thread. Formal property \textbf{F12} guarantees every running thread owns $\ge$1 cycle in any 4; \textbf{F13} guarantees slot timing never depends on stalls or instructions.}
+\label{fig:barrel}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact \texttt{TSTART}/\texttt{TSTOP} Transition Costs (Command Issued in Cycle $c$)}
+\label{tab:tstart-costs}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{4.8cm}L{3.5cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Transition Event (in Cycle $c$)} & \color{white}\textbf{Cycle $c+1$} & \color{white}\textbf{Next Execution Slot} \\
+\midrule
+Single mode: T0 executes \texttt{TSTART \#1, rb} & T0 issues (no bubble) & T1 executes first instruction at $c+2$ \\
+\rowcolor{softBg}2-thread (T0,T1): T0 restarts T1 & Bubble (T1's in-flight word killed) & T0 at $c+2$; T1 restarts at $c+3$ \\
+2-thread (T0,T1): T1 restarts itself & T0 issues (no bubble) & T1 restarts at $c+2$ \\
+\rowcolor{softBg}2-thread (T0,T1): T1 stops itself & Single mode; T0 issues (no bubble) & T0 continues every cycle from $c+1$ \\
+2-thread (T0,T1): T0 stops T1 & Bubble (single mode from $c+1$) & T0 resumes at $c+2$ \\
+\rowcolor{softBg}2-thread (T0,T1): T0 starts T2 & T1 issues (no bubble) & T2 at $c+2$; T0 at $c+3$ (3-thread rotation) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\textbf{Shared vs.\ private thread state:} Each thread has private PC (11-bit), R0--R7 (16-bit), \texttt{Z}/\texttt{N}, blocking state (\texttt{st}, \texttt{sk}, \texttt{srd}, \texttt{sop}, \texttt{wsel}, \texttt{wcond}, \texttt{wprev}, \texttt{whit}, \texttt{sto}, \texttt{ldh}, \texttt{fge}, \texttt{wlate}), \texttt{TMO} (reset \texttt{0xFFFF}; copied from starter on \texttt{TSTART}), \texttt{LATE} flag, \texttt{ESEL[3:0]} (reset 0 on \texttt{TSTART}), \texttt{TS} (reset 0 on \texttt{TSTART}), and one timed-pin slot (\texttt{AT}). \textbf{Shared:} SRAM, \texttt{OUT}/\texttt{OE}/\texttt{UO}, \texttt{SR}, \texttt{MEM\_W} pointer, FIFO, \texttt{CNT}/\texttt{CNT\_H}, capture engine, glitch filter, late guard mask, and the two engine sets (threads on different \texttt{ESEL[0]} values share \emph{no} engine).
+
+\subsection{Memory Map and Dual-Port SRAM Architecture}
+\label{sec:memmap}
+The unified 2,048$\times$16 word address space (4\,KB) is backed by four 512$\times$16 dual-port banks (\texttt{bank = addr[10:9]}). Crossing bank boundaries incurs zero extra cycles; both \texttt{a\_bank} and \texttt{b\_bank} (plus \texttt{imem\_sel\_sram}) are registered to match the 1-cycle synchronous read latency. On ASIC, bank 0 Port A is gated off (\texttt{a\_on0}) for fetch addresses 0--127 to prevent idle power burn and Port A/B collisions during boot loading (\texttt{plan-v4} B5).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.62cm]
+  % Left bar: Instruction Fetch Space
+  \node[font=\footnotesize\bfseries\color{neoSlate}] at (2.8,5.1) {Instruction Fetch (Port A / ROM)};
+  \fill[tiRedSoft] (0.6,4.0) rectangle (5.0,4.7); \draw[tiRed,line width=0.6pt] (0.6,4.0) rectangle (5.0,4.7);
+  \node[font=\scriptsize\bfseries\color{tiRedDark}] at (2.8,4.35) {Boot ROM (128\,w; 115 active)};
+  \fill[neoTealSoft] (0.6,3.0) rectangle (5.0,4.0); \draw[neoTeal,line width=0.6pt] (0.6,3.0) rectangle (5.0,4.0);
+  \node[font=\scriptsize\bfseries\color{neoSlate}] at (2.8,3.5) {SRAM Bank 0 (384\,w code)};
+  \fill[neoTealSoft] (0.6,2.0) rectangle (5.0,3.0); \draw[neoTeal,line width=0.6pt] (0.6,2.0) rectangle (5.0,3.0);
+  \node[font=\scriptsize\bfseries\color{neoSlate}] at (2.8,2.5) {SRAM Bank 1 (512\,w code/data)};
+  \fill[softBg] (0.6,1.0) rectangle (5.0,2.0); \draw[neoSlate,line width=0.6pt] (0.6,1.0) rectangle (5.0,2.0);
+  \node[font=\scriptsize\bfseries\color{neoSlate}] at (2.8,1.5) {SRAM Bank 2 (512\,w code/data)};
+  \fill[softBg] (0.6,0.0) rectangle (5.0,1.0); \draw[neoSlate,line width=0.6pt] (0.6,0.0) rectangle (5.0,1.0);
+  \node[font=\scriptsize\bfseries\color{neoSlate}] at (2.8,0.5) {SRAM Bank 3 (512\,w code/data)};
+
+  % Addresses in middle
+  \foreach \y/\lbl in {4.7/0x000 (0),4.0/0x080 (128),3.0/0x200 (512),2.0/0x400 (1024),1.0/0x600 (1536),0.0/0x7FF (2047)}{
+    \node[font=\scriptsize\ttfamily\color{neoSlateMid}] at (6.3,\y) {\lbl};
+    \draw[dashed,borderGray] (5.0,\y) -- (5.5,\y); \draw[dashed,borderGray] (7.1,\y) -- (7.6,\y);
+  }
+
+  % Right bar: Data Space (Port B)
+  \node[font=\footnotesize\bfseries\color{neoSlate}] at (10.4,5.1) {Data Access (Port B: \texttt{LD/ST/MEM\_W/FIFO/CAP})};
+  \fill[passBg] (7.6,4.35) rectangle (13.2,4.7); \draw[passGreen,line width=0.5pt] (7.6,4.35) rectangle (13.2,4.7);
+  \node[font=\tiny\bfseries\color{passGreen}] at (10.4,4.52) {SRAM 0--63: Free Data RAM (64\,w)};
+  \fill[warnBg] (7.6,4.0) rectangle (13.2,4.35); \draw[warnAmber,line width=0.5pt] (7.6,4.0) rectangle (13.2,4.35);
+  \node[font=\tiny\bfseries\color{warnAmber}] at (10.4,4.17) {SRAM 64--127: Default FIFO (64\,w, reset)};
+  \fill[softBg] (7.6,3.0) rectangle (13.2,4.0); \draw[neoSlate,line width=0.6pt] (7.6,3.0) rectangle (13.2,4.0);
+  \node[font=\scriptsize\color{neoSlate}] at (10.4,3.5) {SRAM Bank 0 (128--511)};
+  \fill[purpleBg] (7.6,2.0) rectangle (13.2,3.0); \draw[purpleAccent,line width=0.6pt] (7.6,2.0) rectangle (13.2,3.0);
+  \node[font=\scriptsize\color{purpleAccent}] at (10.4,2.5) {Bank 1: Default Capture Ring (512, 256\,w)*};
+  \fill[softBg] (7.6,1.0) rectangle (13.2,2.0); \draw[neoSlate,line width=0.6pt] (7.6,1.0) rectangle (13.2,2.0);
+  \node[font=\scriptsize\color{neoSlate}] at (10.4,1.5) {Bank 2 (relocatable FIFO / Capture / Frames)};
+  \fill[softBg] (7.6,0.0) rectangle (13.2,1.0); \draw[neoSlate,line width=0.6pt] (7.6,0.0) rectangle (13.2,1.0);
+  \node[font=\scriptsize\color{neoSlate}] at (10.4,0.5) {Bank 3 (\texttt{spi\_flash.s} 512-byte store: 1536--2047)};
+
+  % Side annotations
+  \node[anchor=west,font=\tiny\color{textMuted},align=left] at (13.5,4.35) {Never collides\\with firmware\\(128--2047)};
+  \node[anchor=west,font=\tiny\color{textMuted},align=left] at (13.5,2.5) {*Reset: \texttt{base=512},\\size=256\,w (512--767)\\reconfigurable};
+  \node[anchor=west,font=\tiny\color{textMuted},align=left] at (13.5,0.5) {1,920\,w max\\firmware space\\(\texttt{0x080--0x7FF})};
+\end{tikzpicture}
+\caption{Dual-View Memory Map of MSFCORE-V4 (2,048$\times$16 Word Address Space). Words 0--127 fetch from Boot ROM and access SRAM Bank 0 for data, giving 128 words of collision-free RAM. All 4 banks are physically identical \texttt{RM\_IHPSG13\_2P\_512x16} macros on ASIC and a single inferred dual-port BRAM (2$\times$ RAMB18E2) on XCZU3EG.}
+\label{fig:memmap}
+\end{figure}
+
+\subsubsection{Store-Into-Code Hazard Rule (\texttt{isa.md} \S1, \texttt{plan-v4} B1)}
+\label{sec:store-code}
+Because self-modifying code is useful (e.g.\ \texttt{pinfind.s} patches \texttt{OE\_SET} immediates at run time), the pipeline contract specifies exact distance requirements with \textbf{no hardware bypass}:
+\begin{itemize}
+  \item A store (\texttt{ST}, \texttt{MEM\_W}, or \texttt{FIFO\_PUT}) issued in cycle $w$ commits to SRAM at the clock edge ending cycle $w$.
+  \item An instruction issued in cycle $c$ was read from SRAM at the edge ending cycle $c-2$.
+  \item Therefore, the modified word is \textbf{safe to issue from cycle $w+3$ onwards}. Issuing at $w+1$ or $w+2$ executes the \emph{old} word (and a concurrent Port A/B same-address access at one clock edge is undefined on SRAM silicon).
+  \item Minimum instruction offset $k$ ahead of the same thread: \textbf{$k \cdot n \ge 3$} ($n=1$: $W+3$; $n=2$: $W+2$; $n=3,4$: $W+1$). The independent Python ISA model raises \texttt{StoreAheadError} on violations.
+\end{itemize}
+
+\subsection{Reset Synchroniser, Input Synchronisers, and Timed-Pin Event Slots}
+\begin{itemize}
+  \item \textbf{Reset release (\texttt{rst\_s}):} \texttt{rst\_n} resets \texttt{rst\_sr} and every core flip-flop asynchronously at once, then shifts \texttt{1'b1} through two flops (\texttt{rst\_sr[1:0]}) so every flop leaves reset on the \emph{same} clock edge regardless of \texttt{rst\_n} release phase (\texttt{plan-v4} B2). \texttt{ui\_sync[2]} is sampled into \texttt{dbg\_mode} on every clock edge while \texttt{rst\_s=0}; hold \texttt{rst\_n} low for $\ge$3 cycles.
+  \item \textbf{Input synchronisers:} \texttt{ui\_in} and \texttt{uio\_in} pass through unreset 2-FF synchronisers (\texttt{ui\_s1/ui\_sync}, \texttt{uio\_s1/uio\_sync}), continuously tracking pads even during reset so Boot ROM word~0 immediately sees valid straps. \texttt{uio\_sync} then feeds \texttt{tt\_um\_msf\_filt} (for core/SERDES) and bypasses the filter into \texttt{tt\_um\_msf\_cap} (so the logic analyser still sees raw glitches). In RX fine mode (\texttt{RX\_OPT[6]}), \texttt{uio\_raw}/\texttt{ui\_raw} also feed two falling-edge flops into one rising-edge flop (\texttt{rx\_hq}).
+  \item \textbf{Timed-pin event slots (\texttt{AT}/\texttt{TS}, \S\ref{sec:timed-pins}):} Each thread owns a 1-entry event slot holding target time (16-bit), target register (\texttt{OUT}/\texttt{OE}/\texttt{UO}), operation kind (\texttt{WR}/\texttt{SET}/\texttt{CLR}/\texttt{TGL}), and 8-bit operand. Storing the \emph{operation} rather than a snapshot ensures interleaved writes by other threads are preserved. Figure~\ref{fig:timed-wave} contrasts software-polled jitter with zero-jitter \texttt{AT}/\texttt{TS}.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.72cm,y=0.62cm,>=Stealth]
+  % Cycle ticks
+  \foreach \c in {0,2,4,6,8,10,12,14,16,18,20} {
+    \draw[borderGray,line width=0.3pt,dashed] (\c,0) -- (\c,4.5);
+    \node[font=\tiny\color{textMuted}] at (\c,-0.25) {\c};
+  }
+  \node[font=\tiny\color{textMuted}] at (10,-0.7) {Core Clock Cycles (Example: 4 Threads Active, Reply Target $\Delta = 12$ Cycles After Synced Edge at $E+2$)};
+
+  % Input pad
+  \node[anchor=east,font=\scriptsize\bfseries\color{neoSlate}] at (-0.2,4.0) {Input Pad};
+  \draw[neoSlate,line width=1.1pt] (0,3.7) -- (1,3.7) -- (1,4.3) -- (20,4.3);
+  \node[font=\tiny\color{tiRed},above] at (1,4.3) {Edge $E$};
+
+  % Synced input
+  \node[anchor=east,font=\scriptsize\bfseries\color{neoTeal}] at (-0.2,2.9) {\texttt{uio\_sync}};
+  \draw[neoTeal,line width=1.1pt] (0,2.6) -- (3,2.6) -- (3,3.2) -- (20,3.2);
+  \node[font=\tiny\color{neoTeal},above] at (3,3.2) {\texttt{TS = E+2}};
+
+  % Old software reply (jittery)
+  \node[anchor=east,font=\scriptsize\color{warnAmber}] at (-0.2,1.8) {Untimed SW Reply};
+  \draw[warnAmber,line width=1.0pt] (0,1.5) -- (15,1.5) -- (15,2.1) -- (20,2.1);
+  \draw[warnAmber,dashed,line width=0.8pt] (16,1.5) -- (16,2.1);
+  \draw[warnAmber,dashed,line width=0.8pt] (17,1.5) -- (17,2.1);
+  \draw[warnAmber,dashed,line width=0.8pt] (18,1.5) -- (18,2.1);
+  \node[font=\tiny\color{warnAmber},above] at (16.5,2.1) {0..3 cyc thread jitter};
+
+  % AT/TS Timed-Pin reply
+  \node[anchor=east,font=\scriptsize\bfseries\color{passGreen}] at (-0.2,0.65) {\texttt{AT}/\texttt{TS} Reply Pad};
+  \draw[passGreen,line width=1.2pt] (0,0.35) -- (16,0.35) -- (16,0.95) -- (20,0.95);
+  \draw[passGreen,<->] (3,0.12) -- node[below,font=\tiny\bfseries]{Exact $\Delta$ + 1 pad FF = $E+\Delta+3$} (16,0.12);
+  \node[font=\tiny\bfseries\color{passGreen},above] at (16,0.95) {0 jitter!};
+
+  % Annotations of thread issue
+  \fill[purpleBg,draw=purpleAccent] (3.85,2.42) rectangle (5.15,2.78);
+  \node[font=\tiny] at (4.5,2.6) {rel};
+  \fill[purpleBg,draw=purpleAccent] (7.85,2.42) rectangle (9.15,2.78);
+  \node[font=\tiny] at (8.5,2.6) {\texttt{TS}};
+  \fill[purpleBg,draw=purpleAccent] (11.55,2.42) rectangle (13.45,2.78);
+  \node[font=\tiny] at (12.5,2.6) {\texttt{AT+WR}};
+  \node[font=\tiny\color{purpleAccent}] at (15.0,0.65) {due};
+\end{tikzpicture}
+\caption{Zero-Jitter Hardware Reply Using \texttt{WAIT\_EDGE; TS; ADDS; AT; PIN\_TGL} (\texttt{test\_timed\_pins.py}). Regardless of which cycle phase the input edge arrives relative to the 4-thread rotation (or whether other threads stall/load), \texttt{TS} captures exact \texttt{CNT} at $E+2$, and the slot fires when \texttt{CNT == TS + $\Delta$}, changing the pad at $E+\Delta+3$ with zero jitter.}
+\label{fig:timed-wave}
+\end{figure}
+
+\subsection{Late Guard Mechanism}
+When a \texttt{WAIT\_CMP} target is already 0--255 cycles behind \texttt{CNT} (or an \texttt{AT} write is refused), the executing thread's sticky \texttt{LATE} flag rises. If that thread is enabled in \texttt{lguard[3:0]} (loaded via \texttt{LATE\_CLR} with bit~15 = 1), \texttt{oe\_off} immediately equals \texttt{gpins[7:0]}, forcing \texttt{uio\_oe} to \texttt{0} at the pads (tri-stating both firmware \texttt{OE} and any TX engine override) from the very next cycle until the \texttt{LATE} flag is cleared or the guard is reconfigured (\textbf{F15}). \texttt{OE} itself is preserved, so clearing \texttt{LATE} restores the bus cleanly. Note: the Late Guard acts on \texttt{uio[7:0]} only; it does \emph{not} reach \texttt{uo\_out[7:0]}.
+
+\subsection{On-Chip Debug View (\texttt{isa.md} \S8)}
+\label{sec:debug-view}
+Holding \texttt{ui\_in[2]=1} during reset latches \texttt{dbg\_mode=1} until the next reset. Firmware runs normally while \texttt{uo\_out} displays the byte chosen by \texttt{ui\_in[7:2]} (6-bit index) on page \texttt{ui\_in[1]} with \textbf{zero clock edges required}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Dual-Page Debug View Selector Map (\texttt{dbg\_sel = \{ui\_in[1], ui\_in[7:2]\}})}
+\label{tab:debug-view}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}C{1.4cm}L{6.8cm}C{1.4cm}L{6.8cm}@{}}
+\toprule
+\rowcolor{neoSlate}\multicolumn{2}{c}{\color{white}\textbf{Page 0 (\texttt{ui\_in[1] = 0}): T0/T1 \& Core}} & \multicolumn{2}{c}{\color{white}\textbf{Page 1 (\texttt{ui\_in[1] = 1}): T2/T3 \& Multi-Thread}} \\
+\rowcolor{neoSlateMid}\color{white}\texttt{ui\_in[7:2]} & \color{white}\textbf{\texttt{uo\_out[7:0]} Contents} & \color{white}\texttt{ui\_in[7:2]} & \color{white}\textbf{\texttt{uo\_out[7:0]} Contents} \\
+\midrule
+\texttt{0x00--0x0F} & T0 \texttt{R(sel[3:1])}: low byte (\texttt{sel[0]=0}) / high byte (\texttt{1}) & \texttt{0x00--0x0F} & T2 \texttt{R(sel[3:1])}: low byte (\texttt{sel[0]=0}) / high byte (\texttt{1}) \\
+\rowcolor{softBg}\texttt{0x10--0x1F} & T1 \texttt{R(sel[3:1])}: low byte / high byte & \texttt{0x10--0x1F} & T3 \texttt{R(sel[3:1])}: low byte / high byte \\
+\texttt{0x20} & Last issued PC \texttt{[7:0]} (\texttt{lpc}) & \texttt{0x20} & \texttt{\{run[3:0], st[3:0]\}} (running \& stalled masks) \\
+\rowcolor{softBg}\texttt{0x21} & \texttt{\{lpc[10], lthr[1], st[1], st[0], multi, lthr[0], lpc[9:8]\}} & \texttt{0x21} & \texttt{\{N3,Z3, N2,Z2, N1,Z1, N0,Z0\}} flags \\
+\texttt{0x22, 0x23} & Last issued instruction word (\texttt{lir}) low / high byte & \texttt{0x22--0x25} & T0--T3 fetch pointer \texttt{pcs} bits \texttt{[7:0]} (T0 single: +1) \\
+\rowcolor{softBg}\texttt{0x24} & \texttt{\{0000, N1, Z1, N0, Z0\}} & \texttt{0x26} & T3--T0 fetch ptr bits \texttt{[9:8]} (\texttt{[7:6]}..\texttt{[1:0]}) \\
+\texttt{0x25, 0x26} & \texttt{CNT[7:0]} / \texttt{CNT[15:8]} & \texttt{0x27} & \texttt{\{0000, pc3[10], pc2[10], pc1[10], pc0[10]\}} \\
+\rowcolor{softBg}\texttt{0x27, 0x28} & \texttt{SR[7:0]} / \texttt{SR[15:8]} & \texttt{0x28--0x3F} & Reserved (\texttt{0x00}) \\
+\texttt{0x29, 2A, 2B} & \texttt{OUT}, \texttt{OE}, \texttt{UO} internal registers & & \\
+\rowcolor{softBg}\texttt{0x2C, 0x2D} & FIFO \texttt{count[7:0]} / \texttt{\{drops[6:0], count[8]\}} & & (\texttt{0x2E--0x3F}: \texttt{0x00}) \\
+\bottomrule
+\end{tabularx}}
+\end{table}

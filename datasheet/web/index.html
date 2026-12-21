@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSFCORE-V4 (tt_um_msf) Technical Datasheet &amp; Reference Manual — MSFS004A</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top Bar (TI Crimson Accent + NEORV32 Dark Slate) -->
+  <header class="topbar">
+    <div class="brand">
+      <button class="btn btn-menu" id="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+      <span class="brand-mark">MSFS004A</span>
+      <span class="brand-title">MSFCORE-V4</span>
+      <span class="brand-sub">tt_um_msf &middot; IHP SG13CMOS5L (8&times;4) &amp; XCZU3EG</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" id="search-open" title="Quick Search">Search <span class="kbd">Ctrl+K</span></button>
+      <button class="btn" id="theme-toggle">Dark Mode</button>
+      <a class="btn btn-red" href="../msfcore-v4-datasheet.pdf" target="_blank" rel="noopener">PDF Datasheet</a>
+    </div>
+  </header>
+
+  <!-- Sidebar Navigation (Scroll-Spy) -->
+  <nav class="sidebar" id="sidebar" aria-label="Datasheet Table of Contents">
+    <div class="sidebar-docid">
+      <strong>MSFS004A &mdash; DECEMBER 2026</strong><br>
+      Rev A &middot; Commit <code>8fa0b4a</code><br>
+      Pre-Silicon / Signed Off 50&nbsp;MHz<br>
+      Apache-2.0 Open-Source Hardware
+    </div>
+
+    <div class="nav-group">Front Matter</div>
+    <a class="nav-link active" href="#sec-cover"><span class="num">0</span>Cover &amp; Key Features</a>
+    <a class="nav-link" href="#sec-overview"><span class="num">1</span>Overview &amp; Comparisons</a>
+
+    <div class="nav-group">Hardware &amp; Specs</div>
+    <a class="nav-link" href="#sec-pinout"><span class="num">2</span>Pin Configuration &amp; Wiring</a>
+    <a class="nav-link sub" href="#sub-pin-explorer">Interactive Pinout Explorer</a>
+    <a class="nav-link sub" href="#sub-pad-mux">Output Override &amp; Pad Mux</a>
+    <a class="nav-link" href="#sec-specs"><span class="num">3</span>Specifications &amp; Envelope</a>
+    <a class="nav-link sub" href="#sub-clk-calc">Clock &amp; Rate Calculator</a>
+    <a class="nav-link sub" href="#sub-sram-lib">SRAM Macro Liberty Table</a>
+
+    <div class="nav-group">Core &amp; Programming</div>
+    <a class="nav-link" href="#sec-arch"><span class="num">4</span>Architecture &amp; Microarch</a>
+    <a class="nav-link sub" href="#sub-pipeline">D/E Pipeline &amp; Forwarding</a>
+    <a class="nav-link sub" href="#sub-threads">4-Thread Barrel Scheduler</a>
+    <a class="nav-link sub" href="#sub-memmap">Dual-View Memory Map</a>
+    <a class="nav-link sub" href="#sub-debug">Dual-Page Debug View</a>
+    <a class="nav-link" href="#sec-isa"><span class="num">5</span>ISA v4 Reference</a>
+    <a class="nav-link sub" href="#sub-isa-explorer">Interactive ISA Explorer</a>
+    <a class="nav-link" href="#sec-periph"><span class="num">6</span>Peripherals &amp; Registers</a>
+    <a class="nav-link sub" href="#sub-reg-builder">Config Word Builder</a>
+    <a class="nav-link sub" href="#sub-timed-pins">Timed Pins (AT/TS)</a>
+
+    <div class="nav-group">System &amp; Tools</div>
+    <a class="nav-link" href="#sec-boot"><span class="num">7</span>Boot ROM &amp; Host Links</a>
+    <a class="nav-link" href="#sec-toolchain"><span class="num">8</span>Toolchain, msfc &amp; Firmware</a>
+    <a class="nav-link sub" href="#sec-fw-catalog">83-Program Firmware Catalog</a>
+
+    <div class="nav-group">Physical &amp; Assurance</div>
+    <a class="nav-link" href="#sec-impl"><span class="num">9</span>ASIC &amp; FPGA Implementation</a>
+    <a class="nav-link sub" href="#sub-fpga">AUP-ZU3 FPGA &amp; MSPM0</a>
+    <a class="nav-link" href="#sec-verif"><span class="num">10</span>Verification &amp; Board Runs</a>
+    <a class="nav-link sub" href="#sub-formal">F1&ndash;F21 Formal Matrix</a>
+    <a class="nav-link" href="#sec-apps"><span class="num">11</span>Recipes, Checklists &amp; Errata</a>
+    <a class="nav-link sub" href="#sub-errata">Complete Errata Table</a>
+
+    <div class="nav-group">Appendices</div>
+    <a class="nav-link" href="#app-a"><span class="num">A</span>Quick-Reference Card</a>
+    <a class="nav-link" href="#app-b"><span class="num">B</span>Glossary &amp; License</a>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- ==================================================================== -->
+    <!-- COVER CARD (TI SLAS/SPRS Style)                                      -->
+    <!-- ==================================================================== -->
+    <div class="cover-card" id="sec-cover">
+      <div class="cover-banner">
+        <div>
+          <h1>MSFCORE-V4 <span>(tt_um_msf)</span></h1>
+          <p class="cover-tagline">16-Bit Deterministic Four-Thread Protocol-Emulator ASIC &amp; FPGA Soft-Core with Hardware Timed-Pin Scheduling, Dual Line-Code SERDES/CRC-32 Engines, and Static Deadline Certification</p>
+          <div class="cover-pills">
+            <span class="pill green">IHP SG13CMOS5L &middot; 50 MHz Sign-Off (All Corners)</span>
+            <span class="pill">Tiny Tapeout 8&times;4 Tiles</span>
+            <span class="pill">AMD XCZU3EG AUP-ZU3 Verified</span>
+            <span class="pill red">PRE-SILICON &middot; NO CMOS5L DIE YET</span>
+          </div>
+        </div>
+        <div class="cover-meta">
+          <div class="docnum">MSFS004A</div>
+          DECEMBER 2026<br>
+          Revision A (v4.0 ISA)<br>
+          Source Commit: 8fa0b4a<br>
+          License: Apache-2.0
+        </div>
+      </div>
+
+      <div class="cover-grid">
+        <div>
+          <div class="cover-sub">1 &middot; Key Features</div>
+          <ul>
+            <li><strong>Deterministic 4-Thread Barrel Core:</strong> 16-bit RISC, 2-stage D/E pipeline with full forwarding, 4&times;8 private 16-bit registers, zero cache, zero interrupts, zero branch prediction.</li>
+            <li><strong>Cycle-Exact Time as Operand:</strong> 32-bit free-running cycle counter (<code>CNT</code> + <code>CNT_H</code>), absolute <code>WAIT_CMP</code>, hardware <code>AT</code>/<code>TS</code> timed-pin event slots (1-cyc resolution, 0 jitter, <strong>F17 proved</strong>), refuse-if-late (<code>Z=1, LATE=1</code>), and optional Late Guard pad tri-state.</li>
+            <li><strong>2,048&times;16 Unified Dual-Port Memory:</strong> 4&times; <code>RM_IHPSG13_2P_512x16_c2_bm_bist</code> macros (1,920&nbsp;w writable SRAM at <code>128..2047</code>) + 128-word registered-address Boot ROM (115&nbsp;w active).</li>
+            <li><strong>Two Independent Engine Sets (24 Pins):</strong> Each set pairs TX/RX line-code engines (NRZ, NRZI, Manchester, 10BASE-T Mode 3 dual-edge fine PLL, external clock 2&nbsp;cyc RX / 6&nbsp;cyc TX, USB/HDLC/CAN stuffing, error flags) with a 1&ndash;32-bit CRC engine.</li>
+            <li><strong>Zero-Perturbation Instruments:</strong> Hardware SRAM FIFO (2&ndash;256&nbsp;w), 8-pin Capture Engine / logic analyser (Port B idle-cycle stealing), per-pin Glitch Filter (1&ndash;15&nbsp;cyc), and dual-page combinational Debug View.</li>
+            <li><strong>Closed-Loop Tooling &amp; Assurance:</strong> <code>msfc</code> timing-first compiler, <code>msf_timing.py</code> static checker, 336 cocotb tests (81 modules), GL-SDF @ 20&nbsp;ns, ABC <code>dprove</code> netlist equivalence, 6 blind <code>drand</code> protocols, and live AUP-ZU3 + TI LP-MSPM0G3519 hardware runs.</li>
+          </ul>
+          <div class="cover-sub">2 &middot; Applications</div>
+          <ul>
+            <li>Multi-protocol lab probes, bus monitors &amp; in-line interposers (UART, SPI, I&sup2;C, CAN 2.0A, JTAG, SWD, 1-Wire, PS/2)</li>
+            <li>Reactive target &amp; peripheral emulation (25xx NOR flash, 24C01 EEPROM, WS2812, HDMI-CEC, Commodore IEC, S/PDIF)</li>
+            <li>Deterministic fault injection, margin characterization &amp; silicon bring-up without host USB jitter</li>
+            <li>10BASE-T Ethernet &amp; USB 1.x LS/FS packet capture/generation (with external analog PHY/transceiver)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="cover-sub">3 &middot; Simplified Top-Level Block Diagram</div>
+          <figure class="diag" style="margin:6px 0 0;padding:10px">
+            <svg viewBox="0 0 460 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simplified top-level block diagram of tt_um_msf">
+              <rect x="6" y="6" width="448" height="273" rx="6" fill="var(--surface)" stroke="var(--slate)" stroke-width="1.8"/>
+              <text x="16" y="23" font-size="10.5" font-weight="800" fill="var(--slate)">tt_um_msf &mdash; MSFCORE-V4 (24 User I/O, 1 Clock Domain)</text>
+              <!-- Input sync -->
+              <rect x="18" y="42" width="84" height="58" rx="4" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.2"/>
+              <text x="60" y="63" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">2-FF Sync</text>
+              <text x="60" y="76" text-anchor="middle" font-size="8" fill="var(--muted)">rst_s, ui_sync</text>
+              <text x="60" y="88" text-anchor="middle" font-size="8" fill="var(--muted)">uio_sync, rx_hq</text>
+              <!-- Glitch Filter -->
+              <rect x="18" y="114" width="84" height="44" rx="4" fill="var(--surface-alt)" stroke="var(--slate)" stroke-width="1.1"/>
+              <text x="60" y="133" text-anchor="middle" font-size="9" font-weight="700" fill="var(--slate)">Glitch Filter</text>
+              <text x="60" y="146" text-anchor="middle" font-size="7.8" fill="var(--muted)">uio[7:0], 1-15 cyc</text>
+              <!-- Core -->
+              <rect x="122" y="38" width="144" height="106" rx="5" fill="#1B2A38" stroke="#1B2A38"/>
+              <text x="194" y="57" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">4-Thread Barrel Core</text>
+              <text x="194" y="72" text-anchor="middle" font-size="8.2" fill="#A5D8EA">2-Stage D/E + Forwarding</text>
+              <text x="194" y="86" text-anchor="middle" font-size="8.2" fill="#E2ECF2">4&times;8 Regs &middot; 16b ALU &middot; 32b CNT</text>
+              <text x="194" y="100" text-anchor="middle" font-size="8.2" fill="#FCA5A5">AT/TS Timed-Pin Slots (4&times;)</text>
+              <text x="194" y="114" text-anchor="middle" font-size="8.2" fill="#E2ECF2">FIFO Ctrl &middot; Late Guard &middot; ESEL</text>
+              <text x="194" y="130" text-anchor="middle" font-size="7.8" fill="#94B8CA">tt_um_msf_ctrl.v</text>
+              <!-- Memory -->
+              <rect x="122" y="160" width="144" height="62" rx="4" fill="var(--pass-bg)" stroke="var(--pass)" stroke-width="1.2"/>
+              <text x="194" y="178" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--slate)">2,048&times;16 Dual-Port Mem</text>
+              <text x="194" y="192" text-anchor="middle" font-size="8" fill="var(--muted)">0&ndash;127: Boot ROM (reg addr)</text>
+              <text x="194" y="204" text-anchor="middle" font-size="8" fill="var(--muted)">128&ndash;2047: 4&times; 512&times;16 SRAM</text>
+              <text x="194" y="216" text-anchor="middle" font-size="7.5" fill="var(--pass)">Port A: Fetch &middot; Port B: Data/Cap</text>
+              <!-- Capture -->
+              <rect x="18" y="174" width="84" height="48" rx="4" fill="var(--purple-bg)" stroke="var(--purple)" stroke-width="1.1"/>
+              <text x="60" y="193" text-anchor="middle" font-size="9" font-weight="700" fill="var(--slate)">Capture Eng.</text>
+              <text x="60" y="206" text-anchor="middle" font-size="7.8" fill="var(--muted)">8-pin LA (Port B)</text>
+              <text x="60" y="216" text-anchor="middle" font-size="7.5" fill="var(--purple)">Zero CPU stall</text>
+              <!-- Engine Set 0 & 1 -->
+              <rect x="288" y="38" width="152" height="58" rx="4" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.2"/>
+              <text x="364" y="55" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--slate)">Engine Set 0 (ESEL[0]=0)</text>
+              <text x="364" y="69" text-anchor="middle" font-size="8" fill="var(--muted)">TX/RX SERDES + ExtClk + Stuff</text>
+              <text x="364" y="82" text-anchor="middle" font-size="8" fill="var(--muted)">CRC-32 (1b/cyc) + Error Flags</text>
+              <rect x="288" y="106" width="152" height="58" rx="4" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.2"/>
+              <text x="364" y="123" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--slate)">Engine Set 1 (ESEL[0]=1)</text>
+              <text x="364" y="137" text-anchor="middle" font-size="8" fill="var(--muted)">TX/RX SERDES + ExtClk + Stuff</text>
+              <text x="364" y="150" text-anchor="middle" font-size="8" fill="var(--muted)">CRC-32 (Wins TX mux over Set 0)</text>
+              <!-- Pad Mux -->
+              <rect x="288" y="178" width="152" height="46" rx="4" fill="var(--ti-red-soft)" stroke="var(--ti-red)" stroke-width="1.3"/>
+              <text x="364" y="196" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--ti-red-dark)">Registered Pad Mux (F18)</text>
+              <text x="364" y="210" text-anchor="middle" font-size="7.8" fill="var(--muted)">pad_out / pad_oe / pad_uo + Dbg</text>
+              <!-- Arrows -->
+              <line x1="102" y1="71" x2="122" y2="71" stroke="var(--teal)" stroke-width="1.4"/>
+              <line x1="60" y1="100" x2="60" y2="114" stroke="var(--slate)" stroke-width="1.2"/>
+              <line x1="102" y1="136" x2="122" y2="118" stroke="var(--slate)" stroke-width="1.2"/>
+              <line x1="102" y1="198" x2="122" y2="198" stroke="var(--purple)" stroke-width="1.3"/>
+              <line x1="194" y1="144" x2="194" y2="160" stroke="var(--pass)" stroke-width="1.6"/>
+              <line x1="266" y1="67" x2="288" y2="67" stroke="var(--teal)" stroke-width="1.4"/>
+              <line x1="266" y1="120" x2="288" y2="132" stroke="var(--teal)" stroke-width="1.4"/>
+              <line x1="364" y1="164" x2="364" y2="178" stroke="var(--ti-red)" stroke-width="1.4"/>
+              <line x1="266" y1="196" x2="288" y2="196" stroke="var(--ti-red)" stroke-width="1.2" stroke-dasharray="3,2"/>
+              <!-- Footer bar -->
+              <rect x="18" y="236" width="422" height="28" rx="3" fill="var(--surface-alt)" stroke="var(--border)"/>
+              <text x="229" y="254" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--slate)">Pins: clk &middot; rst_n &middot; ena (unused) &middot; ui_in[7:0] &middot; uo_out[7:0] &middot; uio[7:0] (oe=1 drives)</text>
+            </svg>
+            <figcaption><strong>Figure 0-1.</strong> Simplified top-level architecture of <code>tt_um_msf</code> (MSFCORE-V4). Every output pad is registered one cycle ahead in <code>tt_um_msf_pio.v</code> (except the combinational Debug View mux on <code>uo_out</code> when <code>dbg_mode=1</code>).</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div style="padding:0 28px 20px">
+        <div class="kpi-grid" style="margin-bottom:10px">
+          <div class="kpi red"><div class="val">50 MHz</div><div class="lbl">CMOS5L Sign-Off (All PVT)</div></div>
+          <div class="kpi"><div class="val">2,048&times;16</div><div class="lbl">Unified ROM+SRAM Words</div></div>
+          <div class="kpi"><div class="val">4 Threads</div><div class="lbl">Barrel Scheduler (0 Jitter)</div></div>
+          <div class="kpi green"><div class="val">336 / 81</div><div class="lbl">Cocotb Tests / Modules</div></div>
+          <div class="kpi"><div class="val">22.5 mW</div><div class="lbl">Est. Power @ 50 MHz (A3)</div></div>
+          <div class="kpi green"><div class="val">0 DRC / LVS</div><div class="lbl">KLayout Precheck &amp; Sign-Off</div></div>
+        </div>
+        <div class="callout imp" style="margin-bottom:0">
+          <div class="ctitle">Pre-Silicon Status Notice (TI-Style Product Status)</div>
+          IHP SG13CMOS5L physical sign-off is closed at <strong>20.0&nbsp;ns (50.0&nbsp;MHz)</strong> across Slow/Typ/Fast corners (CI <code>44698976647</code> and local Run <strong>A3</strong>, 0 routing DRC, 0 LVS, 0 antenna, 0 KLayout precheck items), and the identical RTL runs live on AMD AUP-ZU3 (<code>xczu3eg-2</code>) at 12.000&nbsp;MHz against a physical TI LP-MSPM0G3519 MCU. <strong>No fabricated CMOS5L silicon die exists yet</strong>; pad DC electrical limits and analog I/O bandwidth remain unmeasured.
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 1: OVERVIEW & COMPARISONS                                    -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="sec-overview">
+      <h2 class="sec-head"><span class="sec-badge">1</span>Overview, Revision History &amp; Architectural Positioning</h2>
+      <p><strong>msfcore</strong> (<code>tt_um_msf</code>) is a programmable, cycle-deterministic 16-bit protocol-emulator core targeting both a Tiny Tapeout 8&times;4-tile IHP SG13CMOS5L ASIC (<code>1724.16 &times; 710.64&nbsp;&micro;m</code>) and an AMD Zynq UltraScale+ AUP-ZU3 FPGA. Unlike a general-purpose microcontroller running software delays, every instruction cost, synchroniser delay, timed-pin action, and deadline miss is part of the architectural contract and verified by formal proofs and static analysis.</p>
+
+      <h3>Document Revision History</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rev</th><th>Date</th><th>Git Ref / CI</th><th>Summary of Changes</th></tr></thead>
+          <tbody>
+            <tr><td class="mono"><b>A (MSFS004A)</b></td><td class="mono">2026-12-21</td><td class="mono">8fa0b4a / A3</td><td>Initial complete dual-format datasheet (LaTeX PDF + interactive web) covering MSFCORE-V4 ASIC 50&nbsp;MHz sign-off, 80+3 firmware catalog, AUP-ZU3 + LP-MSPM0G3519 Dec 19&ndash;20 runs, F1&ndash;F21 formal matrix, and errata audit.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Audience Quick-Navigation</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Role</th><th>Start Here</th><th>Key Engineering Artefacts</th></tr></thead>
+          <tbody>
+            <tr><td><strong>FPGA Engineers</strong></td><td><a href="#sec-pinout">Sec 2</a>, <a href="#sec-specs">Sec 3</a>, <a href="#sub-fpga">Sec 9.2</a>, <a href="#sec-apps">Sec 11</a></td><td><code>fpga/rtl/sources.f</code>, <code>build.tcl</code>, <code>msf_aup_zu3.xdc</code>, <code>aup_zu3_io.v</code>, EMIO Bank 3 map</td></tr>
+            <tr><td><strong>ASIC / Physical Design</strong></td><td><a href="#sub-sram-lib">Sec 3.2</a>, <a href="#sec-impl">Sec 9.1</a>, <a href="#sec-verif">Sec 10</a></td><td><code>src/config.json</code> (A3), <code>pnr.sdc</code>/<code>signoff.sdc</code>, <code>chip_A3.png</code>, Liberty/PDN, <code>dprove</code></td></tr>
+            <tr><td><strong>Embedded / FW Engineers</strong></td><td><a href="#sec-arch">Sec 4</a>, <a href="#sec-isa">Sec 5</a>, <a href="#sec-periph">Sec 6</a>, <a href="#sec-toolchain">Sec 8</a></td><td>ISA v4 explorer, Register builder, <code>msfc</code>, <code>msf_timing.py</code>, 83-program catalog, Recipes</td></tr>
+            <tr><td><strong>Verification / Reviewers</strong></td><td><a href="#sec-verif">Sec 10</a>, <a href="#sub-errata">Sec 11.3</a></td><td>F1&ndash;F21 matrix, F16 NI miter, GL-SDF @ 20&nbsp;ns, <code>drand</code> 33759424 draw, errata &amp; AI disclosure</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Comparison Against Comparable Deterministic I/O Architectures</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dimension</th><th>RP2040 PIO</th><th>TI PRU (AM335x/Sitara)</th><th>XMOS xCORE</th><th>MSFCORE-V4 (<code>tt_um_msf</code>)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Timing Model</strong></td><td>1 cyc/instr per SM; side-set &amp; <code>[n]</code> delays</td><td>1 cyc/instr deterministic (200&nbsp;MHz typ)</td><td>Up to 8 hw threads on barrel; timed ports</td><td>1 cyc/instr (single), 1 slot/instr (1&ndash;4 thr); costs in ISA</td></tr>
+            <tr><td><strong>On-Chip Decisions</strong></td><td>Minimal (JMP pin/scratch); host frames</td><td>Full 32-bit ALU, branches, regfile</td><td>Full 32-bit CPU threads</td><td>16-bit ALU, 8 regs/thr, 2,048&times;16 SRAM; bit-rate decisions</td></tr>
+            <tr><td><strong>Time as Operand</strong></td><td>Relative <code>[0..31]</code>, <code>WAIT pin</code></td><td>Cycle counter (poll/compare)</td><td><code>p @ t &lt;: v</code>, <code>p :&gt; v @ t</code></td><td>Absolute <code>WAIT_CMP</code> + <code>AT</code>/<code>TS</code> slots + 32b <code>CNT</code></td></tr>
+            <tr><td><strong>Missed Deadline</strong></td><td>Silent</td><td>Silent</td><td>Port stalls until time wraps</td><td><strong>Refused</strong> (<code>Z=1, LATE=1</code>), optional Late Guard tri-states OE</td></tr>
+            <tr><td><strong>Line-Code Engines</strong></td><td>Shift regs; SW stuffing/CRC</td><td>None natively</td><td>SW / port serialization</td><td>2&times; TX/RX (NRZ/NRZI/Manch/PLL/ExtClk/Stuff) + 2&times; CRC-32</td></tr>
+            <tr><td><strong>Timing Proof</strong></td><td>Manual counting</td><td>Manual / PRU count</td><td>XTA static analyser</td><td><code>msf_timing.py</code>, <code>msfc</code> refuse-if-late, <strong>F17/F21</strong></td></tr>
+            <tr><td><strong>Typical Job Size</strong></td><td>Small (WS2812: 4 instr, 10 cyc/b)</td><td>Full CPU + framing</td><td>C/XC (large RAM)</td><td>Whole job on chip (WS2812: 52&nbsp;w, 15 cyc/b; UART: 29&nbsp;w)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Feature Evolution: v2.2 &rarr; v3.0 &rarr; v4.0</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>v2.2 (<code>main</code> pre-v4)</th><th>v3.0 (branch <code>v3</code>)</th><th>v4.0 (Current, <code>main</code>)</th></tr></thead>
+          <tbody>
+            <tr><td>Tiny Tapeout Tile Size</td><td>6&times;4 (~0.75&nbsp;mm&sup2;)</td><td>6&times;4 (~0.75&nbsp;mm&sup2;)</td><td><strong>8&times;4 (1724.16&times;710.64&nbsp;&micro;m, ~1.225&nbsp;mm&sup2;)</strong></td></tr>
+            <tr><td>SRAM Capacity / Macros</td><td>1,024&times;16 (2 macros, 10-bit)</td><td>1,024&times;16 (2 macros, 10-bit)</td><td><strong>2,048&times;16 (4 macros, 11-bit PC/addr)</strong></td></tr>
+            <tr><td>Pipeline / Output Pads</td><td>1-stage; comb. mux</td><td>2-stage D/E + fwd; comb. mux</td><td>2-stage D/E + fwd; <strong>registered glitchless pads</strong></td></tr>
+            <tr><td>Reset Release</td><td>Raw async <code>rst_n</code></td><td>Raw async <code>rst_n</code></td><td><strong>2-FF sync (<code>rst_s</code>); cycle 0 = +3 edges</strong></td></tr>
+            <tr><td>Store-Into-Code Rule</td><td>&ge;2 instr ahead (single)</td><td>&ge;3 (doc said 2)</td><td>&ge;3 instr ahead (enforced by ISA model)</td></tr>
+            <tr><td>Timed Pins (<code>AT</code>/<code>TS</code>)</td><td>None</td><td>None</td><td><strong>4 slots (page 1); F17 proved for all time</strong></td></tr>
+            <tr><td>Engine Sets / Pin Banks</td><td>1 set; <code>uio</code> only</td><td>1 set; <code>uio</code> only</td><td><strong>2 independent sets; all 24 pins</strong></td></tr>
+            <tr><td>Ext Clock / Stuffing / Errors</td><td>Divider only; USB 6-ones</td><td>Divider only; USB 6-ones</td><td><strong>ExtClk (RX 2, TX 6 cyc); HDLC/CAN/USB; errs</strong></td></tr>
+            <tr><td>10BASE-T RX Mode 3</td><td>None</td><td>10&nbsp;ns rand / 5&nbsp;ns worst</td><td><strong>Fine dual-edge: 13.5&nbsp;ns 802.3 (15&nbsp;ns worst)</strong></td></tr>
+            <tr><td>Boot Autobaud &amp; Chip ID</td><td>Fixed 104 cyc/bit; no ID</td><td>Fixed 104 cyc/bit; no ID</td><td><strong><code>0xFF</code> autobaud; CHIPID/VER/CAPS/CNT_H</strong></td></tr>
+            <tr><td>All-Corner Sign-Off Clock</td><td>30&nbsp;ns (33&nbsp;MHz, CI 42393871451)</td><td>Incomplete on 6&times;4</td><td><strong>20&nbsp;ns (50&nbsp;MHz, CI 44698976647 + A3)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 2: PINOUT & SIGNAL MULTIPLEXING                              -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="sec-pinout">
+      <h2 class="sec-head"><span class="sec-badge">2</span>Pin Configuration, Multiplexing &amp; Board Wiring</h2>
+      <p><code>tt_um_msf</code> implements the standard Tiny Tapeout digital wrapper: 24 user I/O signals (<code>ui_in[7:0]</code>, <code>uo_out[7:0]</code>, <code>uio[7:0]</code>) plus <code>clk</code>, <code>rst_n</code>, and <code>ena</code> (unused). No analog pins are used. After boot, every <code>uo_out</code> and <code>uio</code> function is firmware-controlled.</p>
+
+      <h3 id="sub-pin-explorer">Interactive Pinout Explorer (Click Any Pin)</h3>
+      <figure class="diag">
+        <svg viewBox="0 0 820 385" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive tt_um_msf 24-pin diagram">
+          <!-- Package Body -->
+          <rect x="275" y="18" width="270" height="350" rx="8" fill="#1B2A38" stroke="#0F172A" stroke-width="2"/>
+          <rect x="275" y="18" width="270" height="14" rx="4" fill="#C00000"/>
+          <circle cx="297" cy="48" r="6" fill="#FFFFFF"/>
+          <text x="410" y="168" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF" font-family="var(--mono)">tt_um_msf</text>
+          <text x="410" y="191" text-anchor="middle" font-size="12" fill="#A5D8EA" font-weight="600">MSFCORE-V4 &middot; 8&times;4 Tiles</text>
+          <text x="410" y="211" text-anchor="middle" font-size="10.5" fill="#CBD5E1">IHP SG13CMOS5L &middot; 1724.16&times;710.64 &micro;m</text>
+          <text x="410" y="229" text-anchor="middle" font-size="10" fill="#94A3B8">Click any pin stub to inspect details</text>
+
+          <!-- Left Pins: clk, rst_n, ena, ui[0..3], ui[4:7] -->
+          <g class="pin-hit selected" data-pin="clk">
+            <rect x="235" y="42" width="40" height="20" rx="2" fill="#0B5F7A" stroke="#1B2A38"/>
+            <text x="228" y="56" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="var(--mono)">clk</text>
+            <text x="150" y="56" text-anchor="end" font-size="9.5" fill="var(--muted)">&le;50 MHz (12M FPGA)</text>
+          </g>
+          <g class="pin-hit" data-pin="rst_n">
+            <rect x="235" y="76" width="40" height="20" rx="2" fill="#0B5F7A" stroke="#1B2A38"/>
+            <text x="228" y="90" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="var(--mono)">rst_n</text>
+            <text x="150" y="90" text-anchor="end" font-size="9.5" fill="var(--muted)">Active-low (&ge;3 clk)</text>
+          </g>
+          <g class="pin-hit" data-pin="ena">
+            <rect x="235" y="110" width="40" height="20" rx="2" fill="#64748B" stroke="#1B2A38"/>
+            <text x="228" y="124" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="var(--mono)">ena</text>
+            <text x="150" y="124" text-anchor="end" font-size="9.5" fill="var(--muted)">Unused (tie high)</text>
+          </g>
+          <g class="pin-hit" data-pin="ui[0]">
+            <rect x="235" y="156" width="40" height="20" rx="2" fill="#0B5F7A" stroke="#1B2A38"/>
+            <text x="228" y="170" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="var(--mono)">ui[0]</text>
+            <text x="150" y="170" text-anchor="end" font-size="9.5" fill="var(--muted)">BOOT_DIRECT</text>
+          </g>
+          <g class="pin-hit" data-pin="ui[1]">
+            <rect x="235" y="190" width="40" height="20" rx="2" fill="#0B5F7A" stroke="#1B2A38"/>
+            <text x="228" y="204" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="var(--mono)">ui[1]</text>
+            <text x="150" y="204" text-anchor="end" font-size="9.5" fill="var(--muted)">BOOT_PAR / Dbg page</text>
+          </g>
+          <g class="pin-hit" data-pin="ui[2]">
+            <rect x="235" y="224" width="40" height="20" rx="2" fill="#B45309" stroke="#1B2A38"/>
+            <text x="228" y="238" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="var(--mono)">ui[2]</text>
+            <text x="150" y="238" text-anchor="end" font-size="9.5" fill="var(--warn)">DBG_MODE (0 for boot!)</text>
+          </g>
+          <g class="pin-hit" data-pin="ui[3]">
+            <rect x="235" y="258" width="40" height="20" rx="2" fill="#0B5F7A" stroke="#1B2A38"/>
+            <text x="228" y="272" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="var(--mono)">ui[3]</text>
+            <text x="150" y="272" text-anchor="end" font-size="9.5" fill="var(--muted)">AUTOBAUD (0xFF)</text>
+          </g>
+          <g class="pin-hit" data-pin="ui[4:7]">
+            <rect x="235" y="294" width="40" height="52" rx="2" fill="#0B5F7A" stroke="#1B2A38"/>
+            <text x="228" y="324" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="var(--mono)">ui[4:7]</text>
+            <text x="150" y="324" text-anchor="end" font-size="9.5" fill="var(--muted)">Par[7:4] / Dbg sel[5:2]</text>
+          </g>
+
+          <!-- Right Pins: uo[0..7] + uio[0..7] -->
+          <g class="pin-hit" data-pin="uo[0]">
+            <rect x="545" y="32" width="40" height="17" rx="2" fill="#166534" stroke="#1B2A38"/>
+            <text x="593" y="44" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uo[0]</text>
+            <text x="652" y="44" font-size="9.2" fill="var(--muted)">ST_WAIT / TX_UO / pinfind</text>
+          </g>
+          <g class="pin-hit" data-pin="uo[1]">
+            <rect x="545" y="54" width="40" height="17" rx="2" fill="#166534" stroke="#1B2A38"/>
+            <text x="593" y="66" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uo[1]</text>
+            <text x="652" y="66" font-size="9.2" fill="var(--muted)">ST_OK / UO[1]</text>
+          </g>
+          <g class="pin-hit" data-pin="uo[2]">
+            <rect x="545" y="76" width="40" height="17" rx="2" fill="#166534" stroke="#1B2A38"/>
+            <text x="593" y="88" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uo[2]</text>
+            <text x="652" y="88" font-size="9.2" fill="var(--muted)">ST_CRC (NAK) / UO[2]</text>
+          </g>
+          <g class="pin-hit" data-pin="uo[3]">
+            <rect x="545" y="98" width="40" height="17" rx="2" fill="#166534" stroke="#1B2A38"/>
+            <text x="593" y="110" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uo[3]</text>
+            <text x="652" y="110" font-size="9.2" fill="var(--muted)">ST_GO / UO[3]</text>
+          </g>
+          <g class="pin-hit" data-pin="uo[4:6]">
+            <rect x="545" y="120" width="40" height="24" rx="2" fill="#166534" stroke="#1B2A38"/>
+            <text x="593" y="136" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uo[4:6]</text>
+            <text x="652" y="136" font-size="9.2" fill="var(--muted)">UO[6:4] / Dbg[6:4]</text>
+          </g>
+          <g class="pin-hit" data-pin="uo[7]">
+            <rect x="545" y="149" width="40" height="17" rx="2" fill="#166534" stroke="#1B2A38"/>
+            <text x="593" y="161" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uo[7]</text>
+            <text x="652" y="161" font-size="9.2" fill="var(--muted)">PAR_ACK / UO[7]</text>
+          </g>
+
+          <g class="pin-hit" data-pin="uio[0]">
+            <rect x="545" y="182" width="40" height="18" rx="2" fill="#C00000" stroke="#1B2A38"/>
+            <text x="593" y="195" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uio[0]</text>
+            <text x="652" y="195" font-size="9.2" fill="var(--muted)">Boot TX / USB D&minus; / WS2812</text>
+          </g>
+          <g class="pin-hit" data-pin="uio[1]">
+            <rect x="545" y="205" width="40" height="18" rx="2" fill="#C00000" stroke="#1B2A38"/>
+            <text x="593" y="218" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uio[1]</text>
+            <text x="652" y="218" font-size="9.2" fill="var(--muted)">Boot RX / Strobe / USB D+</text>
+          </g>
+          <g class="pin-hit" data-pin="uio[2]">
+            <rect x="545" y="228" width="40" height="18" rx="2" fill="#C00000" stroke="#1B2A38"/>
+            <text x="593" y="241" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uio[2]</text>
+            <text x="652" y="241" font-size="9.2" fill="var(--muted)">SCK / ETH TD+ / TCK / SWCLK</text>
+          </g>
+          <g class="pin-hit" data-pin="uio[3]">
+            <rect x="545" y="251" width="40" height="18" rx="2" fill="#C00000" stroke="#1B2A38"/>
+            <text x="593" y="264" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uio[3]</text>
+            <text x="652" y="264" font-size="9.2" fill="var(--muted)">MOSI / ETH TD&minus; / TDI / 1-Wire</text>
+          </g>
+          <g class="pin-hit" data-pin="uio[4]">
+            <rect x="545" y="274" width="40" height="18" rx="2" fill="#C00000" stroke="#1B2A38"/>
+            <text x="593" y="287" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uio[4]</text>
+            <text x="652" y="287" font-size="9.2" fill="var(--muted)">SPI MISO / JTAG TDO</text>
+          </g>
+          <g class="pin-hit" data-pin="uio[5]">
+            <rect x="545" y="297" width="40" height="18" rx="2" fill="#C00000" stroke="#1B2A38"/>
+            <text x="593" y="310" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uio[5]</text>
+            <text x="652" y="310" font-size="9.2" fill="var(--muted)">SPI CS / I&sup2;C SDA / TMS</text>
+          </g>
+          <g class="pin-hit" data-pin="uio[6]">
+            <rect x="545" y="320" width="40" height="18" rx="2" fill="#C00000" stroke="#1B2A38"/>
+            <text x="593" y="333" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uio[6]</text>
+            <text x="652" y="333" font-size="9.2" fill="var(--muted)">I&sup2;C SCL (open-drain)</text>
+          </g>
+          <g class="pin-hit" data-pin="uio[7]">
+            <rect x="545" y="343" width="40" height="18" rx="2" fill="#C00000" stroke="#1B2A38"/>
+            <text x="593" y="356" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">uio[7]</text>
+            <text x="652" y="356" font-size="9.2" fill="var(--muted)">SR def / Mon MISO / CAN RX</text>
+          </g>
+        </svg>
+        <div class="pin-detail" id="pin-detail">
+          <strong><code>clk</code></strong> &nbsp;<span class="tag tag-teal">Input</span> &nbsp;<span class="mono" style="color:var(--muted)">Clock tree</span><br>
+          <b>Reset/Boot:</b> Rising-edge clock (falling tap in RX fine mode) &nbsp;|&nbsp; <b>Debug View:</b> Single-stepped or free-running<br>
+          <b>Firmware / Board Role:</b> Signed off at 50 MHz (20 ns) all corners; AUP-ZU3 runs 12 MHz.
+        </div>
+        <figcaption><strong>Figure 2-1.</strong> Interactive logical pinout of <code>tt_um_msf</code>. Click any pin bar to inspect reset straps, Debug View override, and default protocol/board mapping.</figcaption>
+      </figure>
+
+      <div class="callout warn">
+        <div class="ctitle">Parallel Boot Trap: ui_in[2] During Reset</div>
+        Keep <code>ui_in[2]</code> <strong>LOW</strong> while <code>rst_n=0</code> (and during the two clock edges after <code>rst_n</code> rises) unless Debug View is intentionally requested. If parallel data leaves bit 2 high during reset, <code>dbg_mode</code> latches 1 and replaces <code>uo_out</code> with internal state, hiding <code>ST_WAIT/OK/CRC/GO</code> and <code>PAR_ACK</code>. Furthermore, <code>ui_in[7:1]</code> drive the debug mux <em>combinationally</em> (bypassing the 2-FF sync).
+      </div>
+
+      <h3>Boot Mode Strap Matrix (Sampled by <code>ui_sync[3:0]</code>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th><code>ui[3]</code></th><th><code>ui[2]</code></th><th><code>ui[1]</code></th><th><code>ui[0]</code></th><th>Mode</th><th>Behaviour After <code>rst_n</code> Rises (&ge;3 clks low)</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">X</td><td class="mono">0</td><td class="mono">X</td><td class="mono">1</td><td><strong>Direct Boot (SRAM)</strong></td><td>Jumps to SRAM <code>128</code> (<code>0x080</code>) at cycle 8. SRAM must already hold firmware.</td></tr>
+            <tr><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td><strong>UART Boot (Fixed)</strong></td><td>Boot ROM sets TX/RX divider = <code>104</code> (115200 8N1 @ 12&nbsp;MHz; scales with <code>clk</code>).</td></tr>
+            <tr><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td><strong>UART Boot (Autobaud, v4)</strong></td><td>Asserts <code>uo_out[0]=1</code>, measures low pulse of host <code>0xFF</code> start bit on <code>uio[1]</code>, sets <code>TX_DIV=RX_DIV</code>.</td></tr>
+            <tr><td class="mono">X</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td><strong>Parallel Boot (2-Phase)</strong></td><td>Byte on <code>ui_in[7:0]</code>, strobe on <code>uio[1]</code> (toggle per byte); ack on <code>uo_out[7]</code>.</td></tr>
+            <tr><td class="mono">X</td><td class="mono">1</td><td class="mono">X</td><td class="mono">1</td><td><strong>Direct + Debug View</strong></td><td>Runs SRAM at 128; <code>uo_out</code> displays Debug View page <code>ui_in[1]</code>, sel <code>ui_in[7:2]</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="sub-pad-mux">Output Override Priority &amp; Glitchless Registered Pads (<code>tt_um_msf_pio.v</code>)</h3>
+      <figure class="diag">
+        <svg viewBox="0 0 780 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Output override priority and glitchless pad mux">
+          <defs>
+            <marker id="ah" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1B2A38"/></marker>
+            <marker id="ahr" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C00000"/></marker>
+            <marker id="aht" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0B5F7A"/></marker>
+          </defs>
+          <rect x="16" y="72" width="108" height="44" rx="4" fill="var(--surface-alt)" stroke="var(--slate)"/>
+          <text x="70" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="var(--slate)">OUT_n (FW+AT)</text>
+          <text x="70" y="106" text-anchor="middle" font-size="8.5" fill="var(--muted)">Lowest prio</text>
+          <rect x="16" y="132" width="108" height="44" rx="4" fill="var(--surface-alt)" stroke="var(--slate)"/>
+          <text x="70" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="var(--slate)">UO_n (FW+AT)</text>
+          <text x="70" y="166" text-anchor="middle" font-size="8.5" fill="var(--muted)">Lowest prio</text>
+          <rect x="158" y="14" width="136" height="42" rx="4" fill="var(--ti-red-soft)" stroke="var(--ti-red)"/>
+          <text x="226" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ti-red-dark)">OE_n &amp; ~oe_off_n</text>
+          <text x="226" y="46" text-anchor="middle" font-size="8.2" fill="var(--muted)">Late Guard forces OE=0</text>
+          <rect x="158" y="96" width="118" height="44" rx="4" fill="var(--teal-soft)" stroke="var(--teal)"/>
+          <text x="217" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">TX Set 0 (tx0_n)</text>
+          <text x="217" y="129" text-anchor="middle" font-size="8" fill="var(--muted)">Overrides OUT/UO</text>
+          <rect x="306" y="96" width="118" height="44" rx="4" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.6"/>
+          <text x="365" y="116" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--slate)">TX Set 1 (tx1_n)</text>
+          <text x="365" y="129" text-anchor="middle" font-size="8" fill="var(--teal)">Wins over Set 0!</text>
+          <rect x="458" y="14" width="96" height="42" rx="4" fill="#1B2A38"/>
+          <text x="506" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">pad_oe FF</text>
+          <text x="506" y="46" text-anchor="middle" font-size="8.2" fill="#A5D8EA">uio_oe[7:0]</text>
+          <rect x="458" y="72" width="96" height="44" rx="4" fill="#1B2A38"/>
+          <text x="506" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">pad_out FF</text>
+          <text x="506" y="106" text-anchor="middle" font-size="8.2" fill="#A5D8EA">uio_out[7:0]</text>
+          <rect x="458" y="132" width="96" height="44" rx="4" fill="#1B2A38"/>
+          <text x="506" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">pad_uo FF</text>
+          <text x="506" y="166" text-anchor="middle" font-size="8.2" fill="#A5D8EA">uo_fw[7:0]</text>
+          <rect x="582" y="132" width="92" height="44" rx="4" fill="var(--purple-bg)" stroke="var(--purple)"/>
+          <text x="628" y="152" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">dbg_mode</text>
+          <text x="628" y="165" text-anchor="middle" font-size="7.8" fill="var(--purple)">Comb ui_in[7:1]</text>
+          <rect x="698" y="28" width="68" height="68" rx="4" fill="#C00000"/>
+          <text x="732" y="59" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">uio[7:0]</text>
+          <text x="732" y="73" text-anchor="middle" font-size="8.2" fill="#FCA5A5">Pads</text>
+          <rect x="698" y="132" width="68" height="44" rx="4" fill="#C00000"/>
+          <text x="732" y="152" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">uo[7:0]</text>
+          <text x="732" y="166" text-anchor="middle" font-size="8.2" fill="#FCA5A5">Pads</text>
+          <!-- Wires -->
+          <line x1="294" y1="35" x2="458" y2="35" stroke="#C00000" stroke-width="1.5" marker-end="url(#ahr)"/>
+          <line x1="124" y1="90" x2="458" y2="90" stroke="#1B2A38" stroke-width="1.3" marker-end="url(#ah)"/>
+          <line x1="124" y1="154" x2="458" y2="154" stroke="#1B2A38" stroke-width="1.3" marker-end="url(#ah)"/>
+          <line x1="276" y1="118" x2="306" y2="118" stroke="#0B5F7A" stroke-width="1.5" marker-end="url(#aht)"/>
+          <path d="M424,110 L442,110 L442,99 L458,99" fill="none" stroke="#0B5F7A" stroke-width="1.5" marker-end="url(#aht)"/>
+          <path d="M424,126 L442,126 L442,146 L458,146" fill="none" stroke="#0B5F7A" stroke-width="1.5" marker-end="url(#aht)"/>
+          <path d="M554,35 L665,35 L665,50 L698,50" fill="none" stroke="#1B2A38" stroke-width="1.4" marker-end="url(#ah)"/>
+          <path d="M554,94 L665,94 L665,74 L698,74" fill="none" stroke="#1B2A38" stroke-width="1.4" marker-end="url(#ah)"/>
+          <line x1="554" y1="154" x2="582" y2="154" stroke="#1B2A38" stroke-width="1.3" marker-end="url(#ah)"/>
+          <line x1="674" y1="154" x2="698" y2="154" stroke="#1B2A38" stroke-width="1.3" marker-end="url(#ah)"/>
+        </svg>
+        <figcaption><strong>Figure 2-2.</strong> Registered glitchless output path (<strong>F18</strong> proved at BMC-16). Priority: <code>Late Guard</code> &rarr; <code>dbg_mode</code> (<code>uo_out</code> only) &rarr; <code>TX Set 1</code> &rarr; <code>TX Set 0</code> &rarr; <code>OUT/UO</code> (with <code>AT</code> event slots).</figcaption>
+      </figure>
+
+      <h3>Board Wiring Reference (AUP-ZU3 XDC &amp; TI LP-MSPM0G3519)</h3>
+      <div>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="wire-fpga">AMD AUP-ZU3 PMOD JA (XDC)</button>
+          <button class="tab-btn" data-tab="wire-mcu">TI LP-MSPM0G3519 Bench Wiring</button>
+        </div>
+        <div class="tab-pane active" id="wire-fpga">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tiny Tapeout</th><th>AUP-ZU3 Signal</th><th>I/O Bank / Standard</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">ui_in[7:0]</td><td class="mono">PL_USER_SW[7:0]</td><td>HP Bank (1.2&nbsp;V)</td><td>DIP switches (SW0=direct boot, SW2=dbg mode)</td></tr>
+                <tr><td class="mono">uo_out[7:0]</td><td class="mono">PL_USER_LED[7:0]</td><td>HP Bank (1.2&nbsp;V)</td><td>LED0 blinks 1&nbsp;Hz on <code>blink.s</code>; status in boot</td></tr>
+                <tr><td class="mono">rst_n / mode</td><td class="mono">PL_USER_PB[3:0]</td><td>HP Bank (1.2&nbsp;V)</td><td>PB0=reset (manual), combined with EMIO <code>RUN</code></td></tr>
+                <tr><td class="mono">uio[7:0]</td><td class="mono">JA_tri_io[7:0]</td><td>HD Bank (3.3&nbsp;V LVCMOS33)</td><td>2-FF synced on input; drives real 3.3&nbsp;V peripherals</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tab-pane" id="wire-mcu">
+          <div class="callout imp" style="margin-top:4px">
+            <div class="ctitle">3.3 V Hardware Safety Warning &mdash; LP-MSPM0G3519</div>
+            Verify LaunchPad jumpers <strong>J16 and J17 are on pins 1&ndash;2 (3.3&nbsp;V)</strong> and connect a common GND before powering! Never press PB0 with SW0=0 while the external MCU actively drives <code>uio[0]</code> (Boot ROM drives <code>uio[0]</code> as UART TX during reset).
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>AUP-ZU3 PMOD JA</th><th><code>uio</code></th><th>LP-MSPM0G3519 Pin</th><th>Protocol Role (<code>mcu_protocol_target.s</code>)</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">JA[0]</td><td class="mono">uio[0]</td><td class="mono">PA8</td><td>UART RX (core side — <strong>swapped</strong> vs Boot ROM!)</td></tr>
+                <tr><td class="mono">JA[1]</td><td class="mono">uio[1]</td><td class="mono">PA9</td><td>UART TX (core side — <strong>swapped</strong> vs Boot ROM!)</td></tr>
+                <tr><td class="mono">JA[2]</td><td class="mono">uio[2]</td><td class="mono">PA1</td><td>I&sup2;C SCL (open-drain) / v3 ETH TD+ / USB</td></tr>
+                <tr><td class="mono">JA[3]</td><td class="mono">uio[3]</td><td class="mono">PA0</td><td>I&sup2;C SDA (open-drain) / v3 ETH TD&minus; / USB</td></tr>
+                <tr><td class="mono">JA[4]</td><td class="mono">uio[4]</td><td class="mono">PB18</td><td>SPI SCLK</td></tr>
+                <tr><td class="mono">JA[5]</td><td class="mono">uio[5]</td><td class="mono">PC7</td><td>SPI CS#</td></tr>
+                <tr><td class="mono">JA[6]</td><td class="mono">uio[6]</td><td class="mono">PB17</td><td>SPI MOSI</td></tr>
+                <tr><td class="mono">JA[7]</td><td class="mono">uio[7]</td><td class="mono">PB19</td><td>SPI MISO (and Late Guard test pin in <code>mcu_v3</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 3: SPECIFICATIONS & ENVELOPE                                 -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="sec-specs">
+      <h2 class="sec-head"><span class="sec-badge">3</span>Specifications &amp; Protocol Speed Envelope</h2>
+
+      <h3>PVT Sign-Off Corners &amp; Target Operating Points</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Corner / Target</th><th>Core V<sub>DD</sub> / V<sub>DDARRAY</sub></th><th>Temp (T<sub>J</sub>)</th><th>Sign-Off Period / f<sub>max</sub></th><th>Source / Notes</th></tr></thead>
+          <tbody>
+            <tr><td>CMOS5L Slow (<code>nom_slow</code>)</td><td class="mono">1.08 V</td><td class="mono">+125 &deg;C</td><td class="mono">20.0 ns / 50.0 MHz</td><td>Std cell + SRAM <code>slow_1p08V_125C.lib</code> (worst setup)</td></tr>
+            <tr><td>CMOS5L Typical (<code>nom_typ</code>)</td><td class="mono">1.20 V</td><td class="mono">+25 &deg;C</td><td class="mono">20.0 ns / 50.0 MHz</td><td>Std cell + SRAM <code>typ_1p20V_25C.lib</code></td></tr>
+            <tr><td>CMOS5L Fast (<code>nom_fast</code>)</td><td class="mono">1.32 V</td><td class="mono">&minus;40 / &minus;55 &deg;C</td><td class="mono">20.0 ns / 50.0 MHz</td><td>Worst hold; SRAM <code>fast_1p32V_m55C.lib</code></td></tr>
+            <tr><td>Tiny Tapeout Board I/O</td><td class="mono">3.3 V</td><td>Ambient</td><td class="mono">&le;60 MHz RP2350 (FAQ)</td><td>Est. ~10&nbsp;ns pad+mux round trip; ~66&nbsp;MHz out (unmeasured)</td></tr>
+            <tr><td>AUP-ZU3 FPGA (<code>xczu3eg-2</code>)</td><td class="mono">0.85 V / 3.3 V JA</td><td>Extended (&minus;E)</td><td class="mono">83.333 ns / 12.0 MHz</td><td>WNS +74.354&nbsp;ns (Nov 6) / +40.606&nbsp;ns (Dec 19 rebuild)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="sub-sram-lib">IHP SRAM Macro Liberty Characteristics (<code>RM_IHPSG13_2P_512x16_c2_bm_bist</code>)</h3>
+      <p>Four instances on die; LEF boundary <code>402.61 &times; 219.77 &micro;m</code> = <code>88,481.6 &micro;m&sup2;</code> each (<code>353,926.4 &micro;m&sup2;</code> total). <code>A_DLY</code>/<code>B_DLY</code> tied to <code>1'b1</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Parameter (Per Bank)</th><th class="num">Fast (1.32V, &minus;55&deg;C)</th><th class="num">Typ (1.20V, 25&deg;C)</th><th class="num">Slow (1.08V, 125&deg;C)</th><th>Unit / Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Clock-to-Q (<code>A_DOUT/B_DOUT</code> rise)</td><td class="num">2.323 &ndash; 2.449</td><td class="num">3.791 &ndash; 3.990</td><td class="num">6.358 &ndash; 6.667</td><td>ns (load 0.0008&ndash;0.064 pF)</td></tr>
+            <tr><td>Min Clock Pulse Width (<code>A_CLK</code>)</td><td class="num">0.120</td><td class="num">0.210</td><td class="num">0.400</td><td>ns (scalar constraint)</td></tr>
+            <tr><td><code>A_ADDR</code> Setup/Hold Rise Range</td><td class="num">&minus;0.538 .. +0.068</td><td class="num">&minus;0.819 .. &minus;0.003</td><td class="num">&minus;1.268 .. &minus;0.198</td><td>ns</td></tr>
+            <tr><td>Max Input Slew (table bound)</td><td class="num">0.3800</td><td class="num">0.4760</td><td class="num">0.5952</td><td>ns (drives repeater cap)</td></tr>
+            <tr><td>Pin Cap: <code>A_CLK</code> / <code>A_MEN</code> / <code>A_DLY</code></td><td class="num">3.89 / 3.26 / 4.22</td><td class="num">3.80 / 3.10 / 4.01</td><td class="num">3.79 / 3.00 / 3.88</td><td>fF</td></tr>
+            <tr><td>Pin Cap: <code>A_ADDR[0]</code> / <code>B_DIN[0]</code></td><td class="num">5.63 / 4.69</td><td class="num">5.69 / 4.62</td><td class="num">5.87 / 4.60</td><td>fF</td></tr>
+            <tr><td>Leakage Power (per bank)</td><td class="num">451.7</td><td class="num">159.5</td><td class="num">953.2</td><td>nW (Liberty table)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Power Dissipation Estimates (No Clock Gating)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Workload / Layout Variant</th><th class="num">Clock</th><th class="num">Total Power</th><th>Breakdown / Notes</th></tr></thead>
+          <tbody>
+            <tr><td>v2.2 <code>uart_tx.s</code> (sending)</td><td class="num">12.5 MHz</td><td class="num">1.77 mW</td><td>Flops 1.07, Clk 0.42, SRAM 0.24, Logic 0.03, Leak 31&nbsp;&micro;W (54,758 pins VCD)</td></tr>
+            <tr><td>v2.2 <code>thread_demo.s</code> (2 threads)</td><td class="num">12.5 MHz</td><td class="num">2.14 mW</td><td>Flops 1.08, Clk 0.42, SRAM 0.24, Logic 0.39, Leak 31&nbsp;&micro;W</td></tr>
+            <tr><td>v2.2 Tight <code>JMP</code> self-loop</td><td class="num">12.5 MHz</td><td class="num">1.89 mW</td><td>Flops 1.07, Clk 0.42, SRAM 0.24, Logic 0.16, Leak 31&nbsp;&micro;W</td></tr>
+            <tr><td>v4 20 Nov (CI 44804435137)</td><td class="num">50.0 MHz</td><td class="num"><strong>22.7 mW</strong></td><td>Std-cell area 420,983&nbsp;&micro;m&sup2;; 5,434 hold cells (typ 1.20V 25&deg;C)</td></tr>
+            <tr><td><strong>v4 A3 (current <code>config.json</code>)</strong></td><td class="num"><strong>50.0 MHz</strong></td><td class="num"><strong>22.5 mW</strong></td><td>Std-cell area 415,046&nbsp;&micro;m&sup2;; 5,116 hold cells; 0 slew warnings</td></tr>
+            <tr><td>v4 B3 (0.10&nbsp;ns hold unc., proposed)</td><td class="num">50.0 MHz</td><td class="num">21.8 mW</td><td>Std-cell area 376,062&nbsp;&micro;m&sup2;; 2,857 hold cells (&minus;4% power)</td></tr>
+            <tr><td>v4 F2 (B3 + 600&nbsp;&micro;m placer rep.)</td><td class="num">50.0 MHz</td><td class="num">21.5 mW</td><td>Std-cell area 367,792&nbsp;&micro;m&sup2;; 1,186 repeaters (&minus;5% power)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="sub-clk-calc">Interactive Clock &amp; Protocol Envelope Calculator</h3>
+      <div class="tool-panel">
+        <div class="controls-row">
+          <label for="clk-slider"><strong>Core Clock f<sub>clk</sub>:</strong></label>
+          <input type="range" id="clk-slider" min="1" max="66" step="0.5" value="50">
+          <span class="hex-out" id="clk-mhz-val" style="font-size:16px;padding:3px 10px">50 MHz</span>
+          <button class="chip" data-clk="12">12 MHz (FPGA)</button>
+          <button class="chip" data-clk="20">20 MHz (10BASE-T TX)</button>
+          <button class="chip" data-clk="30.72">30.72 MHz (S/PDIF)</button>
+          <button class="chip" data-clk="48">48 MHz (USB FS)</button>
+          <button class="chip active" data-clk="50">50 MHz (Sign-Off)</button>
+        </div>
+        <div class="kpi-grid" style="margin-bottom:0">
+          <div class="kpi"><div class="val" id="calc-period" style="font-size:16px">20.00 ns</div><div class="lbl">Clock Period (T<sub>clk</sub>)</div></div>
+          <div class="kpi"><div class="val" id="calc-sync" style="font-size:16px">40.0 ns</div><div class="lbl">2-FF Input Sync Latency</div></div>
+          <div class="kpi"><div class="val" id="calc-mips" style="font-size:15px">50.0 / 12.50 MIPS</div><div class="lbl">1-Thread / Per-Thread (4-Thr)</div></div>
+          <div class="kpi"><div class="val" id="calc-horizon" style="font-size:16px">1.31 ms</div><div class="lbl">WAIT_CMP / AT Horizon (65,280 cyc)</div></div>
+          <div class="kpi"><div class="val" id="calc-cnt32" style="font-size:16px">85.9 s</div><div class="lbl">32-bit CNT Wrap Period</div></div>
+          <div class="kpi"><div class="val" id="calc-bootbaud" style="font-size:15px">480,769 baud</div><div class="lbl">Fixed Boot ROM (div=104)</div></div>
+          <div class="kpi"><div class="val" id="calc-slowbaud" style="font-size:15px">763 baud</div><div class="lbl">Slowest Engine (div=65535)</div></div>
+          <div class="kpi"><div class="val" id="calc-uart4" style="font-size:15px">12.50 Mbps</div><div class="lbl">UART RX Engine (div=4)</div></div>
+          <div class="kpi"><div class="val" id="calc-spifw" style="font-size:15px">3.13 Mbps</div><div class="lbl">FW SPI Target (16 cyc/b)</div></div>
+          <div class="kpi green"><div class="val" id="calc-extrx" style="font-size:15px">25.00 Mbps</div><div class="lbl">RX_EXT Max (2 cyc/b, v4)</div></div>
+          <div class="kpi green"><div class="val" id="calc-exttx" style="font-size:14px">8.33 Mbps</div><div class="lbl">TX_EXT Max (6 / 8 cyc/b)</div></div>
+          <div class="kpi"><div class="val" id="calc-ethdiv" style="font-size:14px">13107 (5.00 cyc/b)</div><div class="lbl">10BASE-T Mode 3 RX_DIV</div></div>
+          <div class="kpi"><div class="val" id="calc-usbdiv" style="font-size:15px">4.17 cyc/b</div><div class="lbl">USB FS Ratio @ 12M</div></div>
+          <div class="kpi red"><div class="val" id="calc-pwr" style="font-size:14px">22.50 mW</div><div class="lbl">Linear A3 Typ Power Est.</div></div>
+        </div>
+      </div>
+
+      <h3>Measured Logical Protocol Speed Envelope (Zero-Delay RTL @ 50 MHz)</h3>
+      <figure class="diag">
+        <svg viewBox="0 0 760 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of logical protocol speeds at 50 MHz">
+          <text x="200" y="16" font-size="11" font-weight="800" fill="var(--slate)">Logical Throughput @ 50 MHz (USB FS @ 48 MHz) &mdash; Mbit/s</text>
+          <!-- Grid lines -->
+          <g stroke="var(--border)" stroke-dasharray="3,3" stroke-width="0.8">
+            <line x1="200" y1="24" x2="200" y2="226"/>
+            <line x1="296" y1="24" x2="296" y2="226"/>
+            <line x1="392" y1="24" x2="392" y2="226"/>
+            <line x1="488" y1="24" x2="488" y2="226"/>
+            <line x1="584" y1="24" x2="584" y2="226"/>
+            <line x1="680" y1="24" x2="680" y2="226"/>
+          </g>
+          <g font-size="9.5" fill="var(--muted)" font-family="var(--mono)">
+            <text x="200" y="241" text-anchor="middle">0</text><text x="296" y="241" text-anchor="middle">5</text>
+            <text x="392" y="241" text-anchor="middle">10</text><text x="488" y="241" text-anchor="middle">15</text>
+            <text x="584" y="241" text-anchor="middle">20</text><text x="680" y="241" text-anchor="middle">25</text>
+          </g>
+          <!-- Bars: scale 19.2 px/Mbps -->
+          <g font-size="10.2" fill="var(--ink)">
+            <text x="193" y="40" text-anchor="end">Ext-Clk SPI RX (2 cyc, v4)</text><rect x="200" y="29" width="480" height="14" rx="2" fill="#C00000"/><text x="686" y="40" font-weight="700" font-family="var(--mono)">25.0</text>
+            <text x="193" y="62" text-anchor="end">UART RX Engine (div 4)</text><rect x="200" y="51" width="240" height="14" rx="2" fill="#0B5F7A"/><text x="446" y="62" font-weight="700" font-family="var(--mono)">12.5</text>
+            <text x="193" y="84" text-anchor="end">USB FS TX/RX (48 MHz, 4 cyc)</text><rect x="200" y="73" width="230.4" height="14" rx="2" fill="#0B5F7A"/><text x="436" y="84" font-weight="700" font-family="var(--mono)">12.0</text>
+            <text x="193" y="106" text-anchor="end">10BASE-T RX (Mode 3 Fine, 5)</text><rect x="200" y="95" width="192" height="14" rx="2" fill="#0B5F7A"/><text x="398" y="106" font-weight="700" font-family="var(--mono)">10.0</text>
+            <text x="193" y="128" text-anchor="end">Ext-Clk SPI TX (min 6 cyc, v4)</text><rect x="200" y="117" width="159.9" height="14" rx="2" fill="#166534"/><text x="366" y="128" font-weight="700" font-family="var(--mono)">8.33</text>
+            <text x="193" y="150" text-anchor="end">Ext-Clk SPI TX (margin 8 cyc)</text><rect x="200" y="139" width="120" height="14" rx="2" fill="#166534"/><text x="326" y="150" font-weight="700" font-family="var(--mono)">6.25</text>
+            <text x="193" y="172" text-anchor="end">SPI Master (FW, 12 cyc)</text><rect x="200" y="161" width="80.1" height="14" rx="2" fill="#334E68"/><text x="286" y="172" font-weight="700" font-family="var(--mono)">4.17</text>
+            <text x="193" y="194" text-anchor="end">SPI Target (FW, 16 cyc)</text><rect x="200" y="183" width="60.1" height="14" rx="2" fill="#334E68"/><text x="266" y="194" font-weight="700" font-family="var(--mono)">3.13</text>
+            <text x="193" y="216" text-anchor="end">SPI Flash (FW, 28 cyc)</text><rect x="200" y="205" width="34.4" height="14" rx="2" fill="#334E68"/><text x="240" y="216" font-weight="700" font-family="var(--mono)">1.79</text>
+          </g>
+        </svg>
+        <figcaption><strong>Figure 3-1.</strong> Logical protocol ceiling from zero-delay RTL tests converted to 50&nbsp;MHz (CMOS5L pad bandwidth uncharacterised). External-clock mode delivers an 8&times; receive speedup and 2.7&times; transmit speedup vs. firmware bit-banging.</figcaption>
+      </figure>
+
+      <h3>Explicit Non-Capabilities</h3>
+      <ul>
+        <li>No internal PLL or sub-cycle serialisation (logical ceiling = 1 bit/clock = 50&nbsp;Mbps @ 50&nbsp;MHz; real ceiling bounded by CMOS5L pads).</li>
+        <li>No analog line drivers (USB 3.3&nbsp;V differential pull-ups, 10BASE-T magnetics, and CAN transceivers require external parts).</li>
+        <li>Whole-port CPU ops (<code>PIN_W/R/OE_*</code>) remain on <code>uio[7:0]</code>; only TX/RX/<code>WAIT_EDGE</code>/Capture reach <code>ui_in</code>/<code>uo_out</code>.</li>
+        <li>Hard ceilings: 2,048 16-bit words total ROM+SRAM, 4 hardware threads, 2 independent engine sets, no hardware mul/div.</li>
+      </ul>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 4: ARCHITECTURE & MICROARCHITECTURE                          -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="sec-arch">
+      <h2 class="sec-head"><span class="sec-badge">4</span>Architecture &amp; Microarchitecture</h2>
+
+      <h3 id="sub-pipeline">Two-Stage D/E Pipeline with Forwarding &amp; No Branch Predictor</h3>
+      <p>The core executes from a two-stage pipeline (<strong>Decode/Fetch D</strong> &rarr; <strong>Execute E</strong>) overlapped with synchronous memory reads (1 cycle SRAM/ROM latency). Back-to-back ALU/register hazards are resolved with full combinational forwarding from E-stage write-back to D-stage operand read; there is <strong>no cache, no interrupt controller, and no speculative execution</strong>.</p>
+      <figure class="diag">
+        <svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2-stage D/E pipeline and forwarding">
+          <defs><marker id="ap" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0,0 L6,2.5 L0,5 Z" fill="#1B2A38"/></marker><marker id="apr" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0,0 L6,2.5 L0,5 Z" fill="#C00000"/></marker></defs>
+          <rect x="20" y="34" width="115" height="62" rx="4" fill="var(--surface-alt)" stroke="var(--slate)"/>
+          <text x="77" y="57" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--slate)">PC / Arbiter</text>
+          <text x="77" y="72" text-anchor="middle" font-size="8.5" fill="var(--muted)">11-bit PC &times; 4</text>
+          <text x="77" y="85" text-anchor="middle" font-size="8" fill="var(--muted)">Next running thr</text>
+          <rect x="165" y="34" width="122" height="62" rx="4" fill="var(--pass-bg)" stroke="var(--pass)"/>
+          <text x="226" y="57" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--slate)">IMEM (Port A)</text>
+          <text x="226" y="72" text-anchor="middle" font-size="8.5" fill="var(--muted)">ROM reg-addr / SRAM</text>
+          <text x="226" y="85" text-anchor="middle" font-size="8" fill="var(--pass)">1 cyc read latency</text>
+          <rect x="317" y="34" width="122" height="62" rx="4" fill="var(--teal-soft)" stroke="var(--teal)"/>
+          <text x="378" y="57" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--slate)">Stage D (Decode)</text>
+          <text x="378" y="72" text-anchor="middle" font-size="8.5" fill="var(--muted)">IR &middot; Regfile read</text>
+          <text x="378" y="85" text-anchor="middle" font-size="8" fill="var(--muted)">Fwd mux (same thr)</text>
+          <rect x="469" y="34" width="132" height="62" rx="4" fill="#1B2A38"/>
+          <text x="535" y="57" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">Stage E (Execute)</text>
+          <text x="535" y="72" text-anchor="middle" font-size="8.5" fill="#A5D8EA">ALU / Branch / Ports</text>
+          <text x="535" y="85" text-anchor="middle" font-size="8" fill="#E2ECF2">WAIT / AT / Port B</text>
+          <rect x="631" y="34" width="108" height="62" rx="4" fill="var(--ti-red-soft)" stroke="var(--ti-red)"/>
+          <text x="685" y="57" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ti-red-dark)">Writeback / Pad</text>
+          <text x="685" y="72" text-anchor="middle" font-size="8.5" fill="var(--muted)">Regfile, Flags</text>
+          <text x="685" y="85" text-anchor="middle" font-size="8" fill="var(--muted)">pad_out/oe/uo FF</text>
+          <line x1="135" y1="65" x2="165" y2="65" stroke="#1B2A38" stroke-width="1.5" marker-end="url(#ap)"/>
+          <line x1="287" y1="65" x2="317" y2="65" stroke="#1B2A38" stroke-width="1.5" marker-end="url(#ap)"/>
+          <line x1="439" y1="65" x2="469" y2="65" stroke="#1B2A38" stroke-width="1.5" marker-end="url(#ap)"/>
+          <line x1="601" y1="65" x2="631" y2="65" stroke="#1B2A38" stroke-width="1.5" marker-end="url(#ap)"/>
+          <!-- Forwarding path -->
+          <path d="M535,96 L535,126 L378,126 L378,96" fill="none" stroke="#C00000" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#apr)"/>
+          <text x="456" y="140" text-anchor="middle" font-size="9" font-weight="700" fill="#C00000">E &rarr; D Forwarding Bypass (Matches 4-File Shadow Model: F14 PDR)</text>
+          <path d="M535,34 L535,14 L77,14 L77,34" fill="none" stroke="#0B5F7A" stroke-width="1.2" marker-end="url(#ap)"/>
+          <text x="306" y="11" text-anchor="middle" font-size="8.5" fill="#0B5F7A">Taken branch / CALL / RET / JR / LD flush (1 bubble in single-thread; 0 extra in &ge;2-thread MT)</text>
+        </svg>
+        <figcaption><strong>Figure 4-1.</strong> <code>msfcore</code> v4 two-stage D/E pipeline with synchronous ROM/SRAM fetch, E&rarr;D forwarding (<strong>F14</strong>), and registered output pad writeback (<strong>F18</strong>).</figcaption>
+      </figure>
+
+      <h3 id="sub-threads">Four-Thread Deterministic Barrel Scheduler</h3>
+      <p>The hardware rotates strictly among the <strong>running</strong> thread set <code>run[3:0]</code> with zero bubbles (<strong>F12, F13</strong>). If <code>n</code> threads are running, every thread receives exactly 1 slot every <code>n</code> cycles. When a thread stalls on <code>WAIT_EDGE</code>, <code>WAIT_CMP</code>, <code>TX_PUSH</code>, <code>RX_POP</code>, <code>CRC_*</code>, or <code>FIFO_GET</code>, it keeps its slot (re-testing every <code>n</code> cycles) so <strong>other threads&rsquo; timing never shifts!</strong></p>
+      <figure class="diag">
+        <svg viewBox="0 0 740 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Barrel thread scheduling Gantt chart">
+          <text x="12" y="22" font-size="10" font-weight="700" fill="var(--slate)">1 Thread (n=1)</text>
+          <g font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="var(--mono)">
+            <rect x="130" y="9" width="70" height="20" fill="#1B2A38"/><text x="165" y="23">T0</text>
+            <rect x="202" y="9" width="70" height="20" fill="#1B2A38"/><text x="237" y="23">T0</text>
+            <rect x="274" y="9" width="70" height="20" fill="#1B2A38"/><text x="309" y="23">T0</text>
+            <rect x="346" y="9" width="70" height="20" fill="#1B2A38"/><text x="381" y="23">T0</text>
+            <rect x="418" y="9" width="70" height="20" fill="#1B2A38"/><text x="453" y="23">T0</text>
+            <rect x="490" y="9" width="70" height="20" fill="#1B2A38"/><text x="525" y="23">T0</text>
+            <rect x="562" y="9" width="70" height="20" fill="#1B2A38"/><text x="597" y="23">T0</text>
+            <rect x="634" y="9" width="70" height="20" fill="#1B2A38"/><text x="669" y="23">T0</text>
+          </g>
+          <text x="12" y="54" font-size="10" font-weight="700" fill="var(--slate)">2 Threads (n=2)</text>
+          <g font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="var(--mono)">
+            <rect x="130" y="41" width="70" height="20" fill="#1B2A38"/><text x="165" y="55">T0</text>
+            <rect x="202" y="41" width="70" height="20" fill="#0B5F7A"/><text x="237" y="55">T1</text>
+            <rect x="274" y="41" width="70" height="20" fill="#1B2A38"/><text x="309" y="55">T0</text>
+            <rect x="346" y="41" width="70" height="20" fill="#0B5F7A"/><text x="381" y="55">T1</text>
+            <rect x="418" y="41" width="70" height="20" fill="#1B2A38"/><text x="453" y="55">T0</text>
+            <rect x="490" y="41" width="70" height="20" fill="#0B5F7A"/><text x="525" y="55">T1</text>
+            <rect x="562" y="41" width="70" height="20" fill="#1B2A38"/><text x="597" y="55">T0</text>
+            <rect x="634" y="41" width="70" height="20" fill="#0B5F7A"/><text x="669" y="55">T1</text>
+          </g>
+          <text x="12" y="86" font-size="10" font-weight="700" fill="var(--slate)">4 Threads (n=4)</text>
+          <g font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="var(--mono)">
+            <rect x="130" y="73" width="70" height="20" fill="#1B2A38"/><text x="165" y="87">T0</text>
+            <rect x="202" y="73" width="70" height="20" fill="#0B5F7A"/><text x="237" y="87">T1</text>
+            <rect x="274" y="73" width="70" height="20" fill="#C00000"/><text x="309" y="87">T2</text>
+            <rect x="346" y="73" width="70" height="20" fill="#166534"/><text x="381" y="87">T3</text>
+            <rect x="418" y="73" width="70" height="20" fill="#1B2A38"/><text x="453" y="87">T0</text>
+            <rect x="490" y="73" width="70" height="20" fill="#0B5F7A"/><text x="525" y="87">T1</text>
+            <rect x="562" y="73" width="70" height="20" fill="#C00000"/><text x="597" y="87">T2</text>
+            <rect x="634" y="73" width="70" height="20" fill="#166534"/><text x="669" y="87">T3</text>
+          </g>
+          <text x="417" y="112" text-anchor="middle" font-size="9" fill="var(--muted)">Cycle c, c+1, c+2, c+3, c+4, c+5, c+6, c+7 &mdash; Note: JMP/CALL/RET/JR take 2 cyc when n=1, 1 slot (0 extra) when n&ge;2!</text>
+        </svg>
+        <figcaption><strong>Figure 4-2.</strong> Exact barrel thread rotation. <code>TSTART #t, rb</code> resets thread <code>t</code>&rsquo;s regs, flags, <code>ESEL</code>, <code>AT</code> slot, and <code>TS</code> (<code>t=0</code> aliases <code>T1</code> for legacy compat); <code>TSTOP #t</code> halts it and cancels any held <code>AT</code> event.</figcaption>
+      </figure>
+
+      <h3 id="sub-memmap">Dual-View 2,048&times;16 Unified Memory Map &amp; Store-Into-Code Rule</h3>
+      <figure class="diag">
+        <svg viewBox="0 0 760 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2048x16 unified memory map across Boot ROM and 4 SRAM banks">
+          <rect x="18" y="24" width="60" height="50" fill="#1B2A38" stroke="#0F172A"/>
+          <text x="48" y="47" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">Boot ROM</text>
+          <text x="48" y="61" text-anchor="middle" font-size="7.5" fill="#A5D8EA">0..127 (115w)</text>
+          <rect x="78" y="24" width="142" height="50" fill="var(--teal-soft)" stroke="var(--teal)"/>
+          <text x="149" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">SRAM Bank 0 (128..511)</text>
+          <text x="149" y="59" text-anchor="middle" font-size="7.8" fill="var(--muted)">384w &middot; Def FIFO 64..127*</text>
+          <rect x="220" y="24" width="174" height="50" fill="var(--purple-bg)" stroke="var(--purple)"/>
+          <text x="307" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">SRAM Bank 1 (512..1023)</text>
+          <text x="307" y="59" text-anchor="middle" font-size="7.8" fill="var(--muted)">512w &middot; Def Cap 512..767</text>
+          <rect x="394" y="24" width="174" height="50" fill="var(--pass-bg)" stroke="var(--pass)"/>
+          <text x="481" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">SRAM Bank 2 (1024..1535)</text>
+          <text x="481" y="59" text-anchor="middle" font-size="7.8" fill="var(--muted)">512w &middot; v4 Upper Space</text>
+          <rect x="568" y="24" width="174" height="50" fill="var(--warn-bg)" stroke="var(--warn)"/>
+          <text x="655" y="45" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">SRAM Bank 3 (1536..2047)</text>
+          <text x="655" y="59" text-anchor="middle" font-size="7.8" fill="var(--muted)">512w &middot; spi_flash 512B store</text>
+          <g font-size="8.2" font-family="var(--mono)" fill="var(--muted)">
+            <text x="18" y="18">0x000</text><text x="78" y="18">0x080</text><text x="220" y="18">0x200</text>
+            <text x="394" y="18">0x400</text><text x="568" y="18">0x600</text><text x="742" y="18" text-anchor="end">0x7FF</text>
+          </g>
+          <text x="380" y="96" text-anchor="middle" font-size="8.8" fill="var(--muted)">*Port A (fetch) maps 0..127 &rarr; Boot ROM; Port B (LD/ST/FIFO/Cap) maps ALL 0..2047 &rarr; SRAM (words 0..127 hold RAM/FIFO/data buffers!)</text>
+        </svg>
+        <figcaption><strong>Figure 4-3.</strong> Dual-view 11-bit word address space (4&times; <code>RM_IHPSG13_2P_512x16_c2_bm_bist</code>). <strong>Store-into-code hazard rule:</strong> stores commit at edge <em>w</em>; fetches read 2 cycles ahead; target must be <strong>k&middot;n &ge; 3</strong> cycles ahead (<em>n=1</em>: W+3, <em>n=2</em>: W+2, <em>n&ge;3</em>: W+1).</figcaption>
+      </figure>
+
+      <h3>Zero-Jitter Timed Pins (<code>AT</code>/<code>TS</code>) vs Software Polling</h3>
+      <figure class="diag">
+        <svg viewBox="0 0 740 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Waveform comparing polled jitter vs AT/TS zero-jitter timed pins">
+          <g stroke="var(--border-light)" stroke-dasharray="2,2">
+            <line x1="150" y1="12" x2="150" y2="104"/><line x1="210" y1="12" x2="210" y2="104"/>
+            <line x1="270" y1="12" x2="270" y2="104"/><line x1="330" y1="12" x2="330" y2="104"/>
+            <line x1="390" y1="12" x2="390" y2="104"/><line x1="450" y1="12" x2="450" y2="104"/>
+            <line x1="510" y1="12" x2="510" y2="104"/><line x1="570" y1="12" x2="570" y2="104"/>
+            <line x1="630" y1="12" x2="630" y2="104"/><line x1="690" y1="12" x2="690" y2="104"/>
+          </g>
+          <text x="14" y="31" font-size="9.5" font-weight="700" fill="var(--slate)">Input Edge (E)</text>
+          <polyline points="150,36 210,36 210,20 710,20" fill="none" stroke="var(--teal)" stroke-width="2"/>
+          <text x="14" y="61" font-size="9.5" font-weight="700" fill="var(--warn)">Polled SW (4-thr)</text>
+          <polyline points="150,66 490,66 490,50 710,50" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4,2"/>
+          <rect x="490" y="48" width="90" height="20" fill="rgba(180,83,9,0.18)"/>
+          <text x="535" y="61" text-anchor="middle" font-size="8.2" font-weight="700" fill="#B45309">&plusmn;3 cyc jitter</text>
+          <text x="14" y="92" font-size="9.5" font-weight="700" fill="var(--ti-red)">v4 AT / TS Slot</text>
+          <polyline points="150,97 510,97 510,81 710,81" fill="none" stroke="#C00000" stroke-width="2.2"/>
+          <circle cx="510" cy="89" r="3.5" fill="#C00000"/>
+          <text x="518" y="93" font-size="8.3" font-weight="700" fill="#C00000">Exact edge: TS + &Delta; (0 jitter!)</text>
+          <text x="430" y="118" text-anchor="middle" font-size="8.8" fill="var(--muted)">TS captures exact synced edge cycle (E+2), independent of thread slot release. AT fires pin op at CNT == target regardless of thread state.</text>
+        </svg>
+        <figcaption><strong>Figure 4-4.</strong> Hardware <code>AT</code>/<code>TS</code> eliminates multi-thread slot quantization jitter (0&nbsp;cycles vs. up to &plusmn;(<em>n</em>&minus;1) cycles in software-polled loops). Formally proved for all inputs and time by <strong>F17</strong> (k-induction depth 4).</figcaption>
+      </figure>
+
+      <h3 id="sub-debug">Dual-Page Combinational Debug View (<code>ui_in[2]=1</code> at Reset)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th><code>ui_in[7:2]</code> (sel)</th><th>Page 0 (<code>ui_in[1]=0</code>): Core, T0, T1</th><th>Page 1 (<code>ui_in[1]=1</code>): T2, T3, Flags</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">0x00 .. 0x0F</td><td>T0 R0..R7 (low byte, high byte)</td><td>T2 R0..R7 (low byte, high byte)</td></tr>
+            <tr><td class="mono">0x10 .. 0x1F</td><td>T1 R0..R7 (low byte, high byte)</td><td>T3 R0..R7 (low byte, high byte)</td></tr>
+            <tr><td class="mono">0x20 / 0x21</td><td>T0 PC[7:0] / {flags, PC[10:8]}</td><td>T2 PC[7:0] / {flags, PC[10:8]}</td></tr>
+            <tr><td class="mono">0x22 / 0x23</td><td>T1 PC[7:0] / {flags, PC[10:8]}</td><td>T3 PC[7:0] / {flags, PC[10:8]}</td></tr>
+            <tr><td class="mono">0x24..0x27</td><td>Last retired PC (11b) &amp; IR[15:0]</td><td><code>run[3:0]</code>, <code>LATE[3:0]</code>, <code>TS</code>/<code>AT</code> summary</td></tr>
+            <tr><td class="mono">0x28..0x2F</td><td><code>CNT[15:0]</code>, <code>OUT</code>, <code>OE</code>, <code>UO</code>, <code>SR</code>, <code>STAT</code></td><td><code>CNT_H[15:0]</code>, engine status mirror</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 5: INSTRUCTION SET ARCHITECTURE (ISA v4)                     -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="sec-isa">
+      <h2 class="sec-head"><span class="sec-badge">5</span>Instruction Set Architecture (ISA v4)</h2>
+      <p>Every instruction is a fixed <strong>16-bit word</strong>. Each of the 4 threads owns private <code>R0..R7</code> (<code>R7</code> = <code>CALL</code>/<code>RET</code> link register), <code>PC[10:0]</code>, <code>Z</code>, <code>N</code>, <code>LATE</code>, <code>TMO</code> (reset <code>0xFFFF</code>), <code>ESEL[3:0]</code>, <code>TS[15:0]</code>, and a 1-entry <code>AT</code> event slot. <strong>Critical pitfall:</strong> <code>AND</code>, <code>OR</code>, <code>XOR</code>, <code>SHL</code>, and <code>SHR</code> do <em>not</em> update Z/N flags!</p>
+
+      <h3>Five 16-Bit Instruction Encoding Formats</h3>
+      <figure class="diag">
+        <svg viewBox="0 0 760 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five 16-bit instruction formats">
+          <!-- Bit numbers -->
+          <g font-size="9" font-family="var(--mono)" fill="var(--muted)" text-anchor="middle">
+            <text x="142" y="13">15</text><text x="182" y="13">14</text><text x="222" y="13">13</text><text x="262" y="13">12</text><text x="302" y="13">11</text>
+            <text x="342" y="13">10</text><text x="382" y="13">9</text><text x="422" y="13">8</text><text x="462" y="13">7</text><text x="502" y="13">6</text>
+            <text x="542" y="13">5</text><text x="582" y="13">4</text><text x="622" y="13">3</text><text x="662" y="13">2</text><text x="702" y="13">1</text><text x="742" y="13">0</text>
+          </g>
+          <!-- Helper: 40px per bit starting at x=122 -->
+          <text x="112" y="38" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--slate)">R-Format</text>
+          <rect x="122" y="20" width="200" height="28" fill="#1B2A38" stroke="#0F172A"/><text x="222" y="38" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">opcode [15:11]</text>
+          <rect x="322" y="20" width="120" height="28" fill="var(--teal-soft)" stroke="#1B2A38"/><text x="382" y="38" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">rd [10:8]</text>
+          <rect x="442" y="20" width="120" height="28" fill="var(--surface-alt)" stroke="#1B2A38"/><text x="502" y="38" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">rs [7:5]</text>
+          <rect x="562" y="20" width="120" height="28" fill="var(--pass-bg)" stroke="#1B2A38"/><text x="622" y="38" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">rt / imm3 [4:2]</text>
+          <rect x="682" y="20" width="80" height="28" fill="var(--border-light)" stroke="#1B2A38"/><text x="722" y="38" text-anchor="middle" font-size="9" fill="var(--muted)">00</text>
+
+          <text x="112" y="72" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--slate)">I-Format</text>
+          <rect x="122" y="54" width="200" height="28" fill="#1B2A38" stroke="#0F172A"/><text x="222" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">opcode [15:11]</text>
+          <rect x="322" y="54" width="120" height="28" fill="var(--teal-soft)" stroke="#1B2A38"/><text x="382" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">rd / sel [10:8]</text>
+          <rect x="442" y="54" width="320" height="28" fill="var(--warn-bg)" stroke="#1B2A38"/><text x="602" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">imm8 [7:0]</text>
+
+          <text x="112" y="106" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--slate)">B-Format</text>
+          <rect x="122" y="88" width="200" height="28" fill="#1B2A38" stroke="#0F172A"/><text x="222" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">opcode [15:11]</text>
+          <rect x="322" y="88" width="360" height="28" fill="var(--warn-bg)" stroke="#1B2A38"/><text x="502" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">rel9 [10:2] signed (&minus;256 .. +255)</text>
+          <rect x="682" y="88" width="80" height="28" fill="var(--ti-red-soft)" stroke="#1B2A38"/><text x="722" y="106" text-anchor="middle" font-size="9" fill="var(--ti-red-dark)">00</text>
+
+          <text x="112" y="140" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--slate)">A-Format</text>
+          <rect x="122" y="122" width="200" height="28" fill="#1B2A38" stroke="#0F172A"/><text x="222" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">opcode [15:11]</text>
+          <rect x="322" y="122" width="440" height="28" fill="var(--pass-bg)" stroke="#1B2A38"/><text x="542" y="140" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">imm11 [10:0] (word address 0 .. 2047)</text>
+
+          <text x="112" y="174" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--slate)">X-Format (EXT)</text>
+          <rect x="122" y="156" width="200" height="28" fill="#C00000" stroke="#0F172A"/><text x="222" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">01111 [15:11]</text>
+          <rect x="322" y="156" width="120" height="28" fill="var(--teal-soft)" stroke="#1B2A38"/><text x="382" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">ra / #p / #t</text>
+          <rect x="442" y="156" width="120" height="28" fill="var(--surface-alt)" stroke="#1B2A38"/><text x="502" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">rb / #p [7:5]</text>
+          <rect x="562" y="156" width="200" height="28" fill="var(--purple-bg)" stroke="#1B2A38"/><text x="662" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--slate)">sub [4:0] (0..31)</text>
+        </svg>
+        <figcaption><strong>Figure 5-1.</strong> All five 16-bit instruction formats of ISA v4. All 32 primary opcodes and all 32 EXT sub-opcodes are assigned.</figcaption>
+      </figure>
+
+      <h3 id="sub-isa-explorer">Interactive Filterable ISA v4 Explorer (63 Base + EXT Instructions)</h3>
+      <div class="tool-panel">
+        <div class="controls-row">
+          <input type="search" id="isa-search" placeholder="Search mnemonic, opcode, semantics (e.g. WAIT, CRC, AT)..." style="flex:1;min-width:220px">
+          <select id="isa-fmt">
+            <option value="ALL">All Formats / Categories</option>
+            <option value="R">R-Format (ALU / Reg)</option>
+            <option value="I">I-Format (Imm / GPIO)</option>
+            <option value="B">B-Format (Branch)</option>
+            <option value="A">A-Format (Abs Jump/Call)</option>
+            <option value="X">X-Format (EXT 0..31)</option>
+            <option value="BLK">Blocking Instructions</option>
+            <option value="AT">Timed-Pin (AT) Eligible</option>
+            <option value="FLG">Updates Z/N/LATE Flags</option>
+          </select>
+          <span class="tag tag-teal" id="isa-count">63 / 63 instructions</span>
+        </div>
+        <div class="table-wrap" style="max-height:460px;overflow-y:auto;margin-bottom:0">
+          <table>
+            <thead><tr><th>Opcode</th><th>Mnemonic</th><th>Fmt</th><th>1-Thr Cyc</th><th>Flags</th><th>Semantics &amp; Hardware Notes</th></tr></thead>
+            <tbody id="isa-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3><code>ESEL</code> &amp; Four-Page Extended Port Map (<code>PW #p, rb</code> / <code>PR ra, #p</code>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th><code>ESEL[3:1]</code></th><th><code>ESEL #m</code></th><th>Ports <code>#0 .. #7</code></th></tr></thead>
+          <tbody>
+            <tr><td class="mono">000 (Page 0)</td><td class="mono">#0 / #1</td><td><code>#0</code> FIFO_PUT/GET &middot; <code>#1</code> FIFO_CFG/STAT &middot; <code>#2</code> CAP_BUF/STAT &middot; <code>#3</code> CAP_DIV/TPOS &middot; <code>#4</code> CAP_TRIG &middot; <code>#5</code> CAP_CTL &middot; <code>#6</code> FILTER &middot; <code>#7</code> LATE_CLR/RD</td></tr>
+            <tr><td class="mono">001 (Page 1)</td><td class="mono">#2 / #3</td><td><code>#0</code> <strong>AT</strong> (W) / <strong>TS</strong> (R) &middot; <code>#1</code> <strong>AT_STAT</strong> (R: <code>{BAD, PEND, ARM}</code>) &mdash; per-thread timed-pin slot</td></tr>
+            <tr><td class="mono">010 (Page 2)</td><td class="mono">#4 / #5</td><td>Engine set <code>ESEL[0]</code>: <code>#0</code> TX_OPT &middot; <code>#1</code> RX_OPT &middot; <code>#2</code> ERR_CLR / ERR_STAT &middot; <code>#3</code> TX_EXT &middot; <code>#4</code> RX_EXT</td></tr>
+            <tr><td class="mono">011 (Page 3)</td><td class="mono">#6 / #7</td><td>Read-only: <code>#0</code> <strong>CHIPID</strong> (<code>0x4D53</code>) &middot; <code>#1</code> <strong>CHIPVER</strong> (<code>0x0400</code>) &middot; <code>#2</code> <strong>CHIPCAPS</strong> (<code>0x0BBF</code>) &middot; <code>#3</code> <strong>CNT_H</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 6: PERIPHERALS & REGISTER REFERENCE                          -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="sec-periph">
+      <h2 class="sec-head"><span class="sec-badge">6</span>Peripheral &amp; Register Reference</h2>
+
+      <h3 id="sub-reg-builder">Interactive Register / Config Word Builder</h3>
+      <div class="tool-panel">
+        <div class="controls-row">
+          <label for="cfg-reg-select"><strong>Register:</strong></label>
+          <select id="cfg-reg-select">
+            <option value="TX_CFG">TX_CFG (SERDES Transmit)</option>
+            <option value="RX_CFG">RX_CFG (SERDES Receive)</option>
+            <option value="TX_EXT">TX_EXT (External Clock / Gate)</option>
+            <option value="CAP_CTL">CAP_CTL (Capture Control)</option>
+            <option value="FIFO_CFG">FIFO_CFG (v4 11-bit Base)</option>
+            <option value="ESEL">ESEL (Port Page &amp; Engine Set)</option>
+          </select>
+          <span class="hex-out" id="cfg-hex">0x3900</span>
+          <span class="bin-out" id="cfg-bin">0011 1001 0000 0000</span>
+          <button class="btn btn-red" id="cfg-copy-asm" style="padding:5px 10px">Copy Assembly</button>
+        </div>
+        <div id="cfg-fields" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+      </div>
+
+      <!-- STAT -->
+      <div class="reg-block" id="reg-stat">
+        <div class="reg-head"><span>STAT ra &mdash; System &amp; Engine Status</span><span class="reg-meta">EXT sub 11 &middot; RO &middot; Reset: 0x0000</span></div>
+        <div class="reg-bits">
+          <div class="bf c-teal" style="grid-column:span 1"><span class="range">15</span><span class="name">ERR*</span><span class="rst">0</span></div>
+          <div class="bf c-red" style="grid-column:span 1"><span class="range">14</span><span class="name">LATE</span><span class="rst">0</span></div>
+          <div class="bf c-muted" style="grid-column:span 4"><span class="range">13:10</span><span class="name">Res (0)</span><span class="rst">0</span></div>
+          <div class="bf c-purp" style="grid-column:span 2"><span class="range">9:8</span><span class="name">CAP B/D</span><span class="rst">0</span></div>
+          <div class="bf c-warn" style="grid-column:span 1"><span class="range">7</span><span class="name">FF</span><span class="rst">0</span></div>
+          <div class="bf c-warn" style="grid-column:span 1"><span class="range">6</span><span class="name">FE</span><span class="rst">1</span></div>
+          <div class="bf c-muted" style="grid-column:span 1"><span class="range">5</span><span class="name">0</span><span class="rst">0</span></div>
+          <div class="bf c-teal" style="grid-column:span 1"><span class="range">4</span><span class="name">CB*</span><span class="rst">0</span></div>
+          <div class="bf c-pass" style="grid-column:span 1"><span class="range">3</span><span class="name">RA*</span><span class="rst">0</span></div>
+          <div class="bf c-teal" style="grid-column:span 1"><span class="range">2</span><span class="name">RO*</span><span class="rst">0</span></div>
+          <div class="bf c-teal" style="grid-column:span 1"><span class="range">1</span><span class="name">TF*</span><span class="rst">0</span></div>
+          <div class="bf c-teal" style="grid-column:span 1"><span class="range">0</span><span class="name">TB*</span><span class="rst">0</span></div>
+        </div>
+        <div class="reg-desc">Bits marked <code>*</code> follow <code>ESEL[0]</code> (engine set 0/1): <code>TB</code> tx_busy, <code>TF</code> tx_full, <code>RO</code> rx_ovf, <code>RA</code> rx_avail, <code>CB</code> crc_busy, <code>ERR</code> any sticky error in <code>ERR_STAT</code>. <code>FE/FF</code>: FIFO empty/full. <code>LATE</code> (<code>0x4000</code>): this thread&rsquo;s sticky late flag.</div>
+      </div>
+
+      <!-- TX_CFG -->
+      <div class="reg-block" id="reg-tx-cfg">
+        <div class="reg-head"><span>TX_CFG rb &mdash; SERDES Transmit Config (Set = ESEL[0])</span><span class="reg-meta">EXT sub 12 &middot; WO &middot; Reset: 0x0000</span></div>
+        <div class="reg-bits">
+          <div class="bf c-teal" style="grid-column:span 1"><span class="range">15</span><span class="name">UO</span><span class="rst">0</span></div>
+          <div class="bf c-warn" style="grid-column:span 1"><span class="range">14</span><span class="name">REL</span><span class="rst">0</span></div>
+          <div class="bf c-pass" style="grid-column:span 1"><span class="range">13</span><span class="name">EN</span><span class="rst">0</span></div>
+          <div class="bf c-teal" style="grid-column:span 1"><span class="range">12</span><span class="name">IDL1</span><span class="rst">0</span></div>
+          <div class="bf c-muted" style="grid-column:span 4"><span class="range">11:8</span><span class="name">width&minus;1</span><span class="rst">0</span></div>
+          <div class="bf c-teal" style="grid-column:span 1"><span class="range">7</span><span class="name">LSB</span><span class="rst">0</span></div>
+          <div class="bf c-warn" style="grid-column:span 1"><span class="range">6</span><span class="name">STF</span><span class="rst">0</span></div>
+          <div class="bf c-purp" style="grid-column:span 2"><span class="range">5:4</span><span class="name">MODE</span><span class="rst">0</span></div>
+          <div class="bf c-red" style="grid-column:span 1"><span class="range">3</span><span class="name">DIF</span><span class="rst">0</span></div>
+          <div class="bf c-teal" style="grid-column:span 3"><span class="range">2:0</span><span class="name">PIN (0..7)</span><span class="rst">0</span></div>
+        </div>
+        <div class="reg-desc"><code>MODE</code>: 0/3=NRZ, 1=NRZI, 2=Manchester (IEEE 802.3: 1=L&rarr;H, 0=H&rarr;L, <code>TX_DIV</code>=half-bit). <code>DIF=1</code> drives <code>(pin+1)%8</code> inverted. <code>REL=1</code> drives pin only while shifting. Writing <code>TX_CFG</code> resets the TX FSM. <code>TX_OPT</code> (P2#0): <code>[3:0]</code> stuff-N, <code>[4]</code> KIND (0=USB 1s, 1=HDLC/CAN run), <code>[5]</code> STREAM, <code>[6]</code> INV. <code>TX_EXT</code> (P2#3): gate/CS pin + ext clock edge + <code>PRE</code> bit-0.</div>
+      </div>
+
+      <!-- RX_CFG -->
+      <div class="reg-block" id="reg-rx-cfg">
+        <div class="reg-head"><span>RX_CFG rb &mdash; SERDES Receive Config (Set = ESEL[0])</span><span class="reg-meta">EXT sub 16 &middot; WO &middot; Reset: 0x0000</span></div>
+        <div class="reg-bits">
+          <div class="bf c-muted" style="grid-column:span 1"><span class="range">15</span><span class="name">0</span><span class="rst">0</span></div>
+          <div class="bf c-teal" style="grid-column:span 1"><span class="range">14</span><span class="name">RSY</span><span class="rst">0</span></div>
+          <div class="bf c-pass" style="grid-column:span 1"><span class="range">13</span><span class="name">EN</span><span class="rst">0</span></div>
+          <div class="bf c-warn" style="grid-column:span 1"><span class="range">12</span><span class="name">CHR</span><span class="rst">0</span></div>
+          <div class="bf c-muted" style="grid-column:span 4"><span class="range">11:8</span><span class="name">width&minus;1</span><span class="rst">0</span></div>
+          <div class="bf c-teal" style="grid-column:span 1"><span class="range">7</span><span class="name">LSB</span><span class="rst">0</span></div>
+          <div class="bf c-warn" style="grid-column:span 1"><span class="range">6</span><span class="name">DST</span><span class="rst">0</span></div>
+          <div class="bf c-purp" style="grid-column:span 2"><span class="range">5:4</span><span class="name">MODE</span><span class="rst">0</span></div>
+          <div class="bf c-red" style="grid-column:span 1"><span class="range">3</span><span class="name">UI</span><span class="rst">0</span></div>
+          <div class="bf c-teal" style="grid-column:span 3"><span class="range">2:0</span><span class="name">PIN (0..7)</span><span class="rst">0</span></div>
+        </div>
+        <div class="reg-desc"><code>MODE=3</code> activates the 10BASE-T Manchester PLL (<code>RX_DIV = round(65536&times;f_bit/f_clk)</code>; &ge;4&nbsp;cyc/bit, keep <code>RX_DIV &lt; 16384</code>). Enable <code>RX_OPT[6]=1</code> (<code>OPT_FINE</code>) for dual-edge half-cycle sampling (<strong>13.5&nbsp;ns 802.3 jitter @ 50&nbsp;MHz</strong>; keep <code>FILTER</code> off on that pin!). Writing <code>RX_CFG</code> resets RX FSM (required after changing <code>RX_EXT</code>, see <strong>E3</strong>).</div>
+      </div>
+
+      <!-- ERR_STAT / CRC / SER_CFG -->
+      <div class="reg-block" id="reg-err">
+        <div class="reg-head"><span>ERR_CLR rb / ERR_STAT ra &mdash; Engine Sticky Errors</span><span class="reg-meta">Page 2, Port 2 &middot; RW &middot; Reset: 0x0000</span></div>
+        <div class="reg-bits">
+          <div class="bf c-muted" style="grid-column:span 11"><span class="range">15:5</span><span class="name">Reserved (0)</span><span class="rst">0</span></div>
+          <div class="bf c-red" style="grid-column:span 1"><span class="range">4</span><span class="name">E_STF</span><span class="rst">0</span></div>
+          <div class="bf c-warn" style="grid-column:span 1"><span class="range">3</span><span class="name">E_FRM</span><span class="rst">0</span></div>
+          <div class="bf c-red" style="grid-column:span 1"><span class="range">2</span><span class="name">E_OVF</span><span class="rst">0</span></div>
+          <div class="bf c-warn" style="grid-column:span 1"><span class="range">1</span><span class="name">E_UND</span><span class="rst">0</span></div>
+          <div class="bf c-purp" style="grid-column:span 1"><span class="range">0</span><span class="name">E_MAN</span><span class="rst">0</span></div>
+        </div>
+        <div class="reg-desc">Write-1-to-clear. <code>E_MAN</code>: Manchester transition violation. <code>E_UND</code>: TX stream underrun (see <strong>E4</strong>). <code>E_OVF</code>: RX overrun. <code>E_FRM</code>: async stop-bit low. <code>E_STF</code>: bit-stuffing run violation.</div>
+      </div>
+
+      <div class="reg-block" id="reg-fifo-cap">
+        <div class="reg-head"><span>FIFO_CFG (P0#1 W) &middot; CAP_BUF (P0#2 W) &middot; CAP_CTL (P0#5 W) &middot; LATE_CLR (P0#7 W)</span><span class="reg-meta">v4 11-bit SRAM Addressing</span></div>
+        <div class="reg-desc" style="padding:10px 12px">
+          <ul style="margin:0;padding-left:18px;font-size:12.5px">
+            <li><strong><code>FIFO_CFG</code> (reset 64, 64&nbsp;w):</strong> <code>rb[13]</code> = base[10] (v4!), <code>rb[12:10]</code> = <em>n</em> (size = 2<sup>n+1</sup>, 2..256&nbsp;w), <code>rb[9:0]</code> = base[9:0]. <strong><code>FIFO_STAT</code> (R):</strong> <code>[15:9]</code> drops mod 128 (non-clearing), <code>[8:0]</code> count (0..256).</li>
+            <li><strong><code>CAP_BUF</code> (reset 512, 256&nbsp;w):</strong> <code>rb[14]</code> = base[10] (v4!), <code>rb[13:10]</code> = <em>n</em> (2<sup>n+1</sup>, &ge;10 &rarr; 2048), <code>rb[9:0]</code> = base[9:0]. <strong><code>CAP_STAT</code> (R):</strong> <code>[15]</code> RUN, <code>[14]</code> TRIG, <code>[13]</code> DONE, <code>[12]</code> OVF, <code>[10:0]</code> next_waddr (11-bit!).</li>
+            <li><strong><code>CAP_CTL</code>:</strong> <code>[15]</code> ARM, <code>[14]</code> CHG (1=change <code>{pins, dt}</code>, 0=2 samp/w), <code>[13]</code> UI src, <code>[12]</code> EDGE trig, <code>[9:0]</code> post-trigger words. <strong><code>CAP_TRIG</code> (P0#4):</strong> <code>{val[7:0], mask[7:0]}</code>.</li>
+            <li><strong><code>FILTER</code> (P0#6, reset 0):</strong> <code>[11:8]</code> len (1..15 cyc, 0=1), <code>[7:0]</code> <code>uio</code> pin enable. Total latency = 2 + len (does not affect <code>ui_in</code>, Capture, or fine-mode tap).</li>
+            <li><strong><code>LATE_CLR / LATE_RD</code> (P0#7):</strong> <code>MODE=0</code> (<code>rb[15]=0</code>) clears LATE for threads in <code>rb[3:0]</code>. <code>MODE=1</code> sets Late Guard: <code>lguard=rb[11:8]</code>, <code>gpins=rb[7:0]</code> (e.g. <code>0x8180</code> guards <code>uio[7]</code> on T0).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 id="sub-timed-pins">Timed Pins (Page 1, <code>ESEL #2/#3</code>) &amp; Chip Identity (Page 3, <code>ESEL #6</code>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Page / Port</th><th>Mnemonic</th><th>Value / Access</th><th>Function</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">P1 #0</td><td class="mono">AT rb / TS ra</td><td>W / R (per-thread)</td><td><strong>AT</strong> arms 1-entry event slot (0&ndash;65,280 cyc ahead; 1&ndash;255 behind or <code>BAD=1</code> &rarr; refused, <code>Z=1, LATE=1</code>). <strong>TS</strong> returns exact synced edge cycle (or release cycle on timeout/late).</td></tr>
+            <tr><td class="mono">P1 #1</td><td class="mono">AT_STAT ra</td><td>R (per-thread)</td><td><code>[2] BAD</code> (double-arm), <code>[1] PEND</code> (event held), <code>[0] ARM</code> (awaiting pin write). Same-cycle tie order: <strong>T3 &rarr; T2 &rarr; T1 &rarr; T0</strong>, then untimed instr.</td></tr>
+            <tr><td class="mono">P3 #0</td><td class="mono">CHIPID</td><td class="mono">0x4D53 (RO)</td><td>ASCII <code>"MS"</code>. Reliably detects v4+ (v2.2/v3 return 0 from empty FIFO_GET).</td></tr>
+            <tr><td class="mono">P3 #1</td><td class="mono">CHIPVER</td><td class="mono">0x0400 (RO)</td><td>ISA version: major <code>[15:12]</code>=4, minor <code>[11:8]</code>=0, patch <code>[7:0]</code>=0.</td></tr>
+            <tr><td class="mono">P3 #2</td><td class="mono">CHIPCAPS</td><td class="mono">0x0BBF (RO)</td><td><code>[15:8]=0x0B</code> (2<sup>11</sup>=2,048w). <code>[7:0]=0xBF</code>: b0 AT, b1 2nd eng, b2 ExtClk, b3 Stuff/Err, b4 Opts, b5 32b CNT, <strong>b6 ROM memtest=0 (not built)</strong>, b7 Autobaud=1.</td></tr>
+            <tr><td class="mono">P3 #3</td><td class="mono">CNT_H</td><td class="mono">Live [31:16] (RO)</td><td>Read <code>CNT_H, CNT_R, CNT_H</code> (repeat if highs differ) for atomic 32-bit timestamps (85.9&nbsp;s @ 50&nbsp;MHz).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 7: BOOT ROM, LOADING & HOST INTERFACES                       -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="sec-boot">
+      <h2 class="sec-head"><span class="sec-badge">7</span>Boot ROM, Memory Loading &amp; Host Interfaces</h2>
+      <p>IMEM words <code>0..127</code> hold the synthesizable Boot ROM (<code>tt_um_msf_bootrom.v</code>, <strong>115/128 active words</strong>, registered address <code>a_r</code> for 50&nbsp;MHz closure; 13 trailing <code>NOP</code>s). On reset release, T0 starts at PC=0 with <code>TMO=0</code> (no timeout). Direct boot (<code>ui_in[0]=1</code>) jumps to SRAM <code>128</code> at <strong>cycle 8</strong>.</p>
+
+      <figure class="diag">
+        <svg viewBox="0 0 760 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Framed Boot Protocol v2 packet format">
+          <rect x="14" y="24" width="68" height="44" fill="#1B2A38" stroke="#0F172A"/>
+          <text x="48" y="43" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" font-family="var(--mono)">0xA5</text>
+          <text x="48" y="57" text-anchor="middle" font-size="8.5" fill="#A5D8EA">Sync</text>
+          <rect x="82" y="24" width="76" height="44" fill="var(--teal-soft)" stroke="#1B2A38"/>
+          <text x="120" y="43" text-anchor="middle" font-size="10" font-weight="700" fill="var(--slate)" font-family="var(--mono)">cmd</text>
+          <text x="120" y="57" text-anchor="middle" font-size="8.5" fill="var(--muted)">'W' / 'G'</text>
+          <rect x="158" y="24" width="74" height="44" fill="var(--surface-alt)" stroke="#1B2A38"/>
+          <text x="195" y="43" text-anchor="middle" font-size="10" font-weight="700" fill="var(--slate)" font-family="var(--mono)">addrL</text>
+          <text x="195" y="57" text-anchor="middle" font-size="8" fill="var(--muted)">bits 7:0</text>
+          <rect x="232" y="24" width="74" height="44" fill="var(--surface-alt)" stroke="#1B2A38"/>
+          <text x="269" y="43" text-anchor="middle" font-size="10" font-weight="700" fill="var(--slate)" font-family="var(--mono)">addrH</text>
+          <text x="269" y="57" text-anchor="middle" font-size="8" fill="var(--muted)">bits 15:8</text>
+          <rect x="306" y="24" width="66" height="44" fill="var(--surface-alt)" stroke="#1B2A38"/>
+          <text x="339" y="43" text-anchor="middle" font-size="10" font-weight="700" fill="var(--slate)" font-family="var(--mono)">lenL</text>
+          <text x="339" y="57" text-anchor="middle" font-size="8" fill="var(--muted)">words L</text>
+          <rect x="372" y="24" width="66" height="44" fill="var(--surface-alt)" stroke="#1B2A38"/>
+          <text x="405" y="43" text-anchor="middle" font-size="10" font-weight="700" fill="var(--slate)" font-family="var(--mono)">lenH</text>
+          <text x="405" y="57" text-anchor="middle" font-size="8" fill="var(--muted)">words H</text>
+          <rect x="438" y="24" width="212" height="44" fill="var(--pass-bg)" stroke="#1B2A38"/>
+          <text x="544" y="43" text-anchor="middle" font-size="10" font-weight="700" fill="var(--slate)" font-family="var(--mono)">(wordL, wordH) &times; len</text>
+          <text x="544" y="57" text-anchor="middle" font-size="8.2" fill="var(--muted)">Little-endian 16-bit words (0..2047)</text>
+          <rect x="650" y="24" width="96" height="44" fill="var(--ti-red-soft)" stroke="#1B2A38"/>
+          <text x="698" y="43" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ti-red-dark)" font-family="var(--mono)">crc8</text>
+          <text x="698" y="57" text-anchor="middle" font-size="8.2" fill="var(--muted)">poly 0x07</text>
+          <!-- CRC bracket -->
+          <path d="M84,74 L84,82 L648,82 L648,74" fill="none" stroke="var(--teal)" stroke-width="1.4"/>
+          <text x="366" y="96" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--teal)">CRC-8/0x07 Coverage (init 0, MSB-first; residue after feeding crc8 must = 0x00)</text>
+          <text x="380" y="111" text-anchor="middle" font-size="8.4" fill="var(--muted)">'W' (0x57) writes words &middot; 'G' (0x47, len=0) jumps after ACK &middot; Reply on uio[0]: ACK 0x06 / NAK 0x15 &middot; uo_out: b0 WAIT, b1 OK, b2 CRC, b3 GO, b7 PAR_ACK</text>
+        </svg>
+        <figcaption><strong>Figure 7-1.</strong> Framed Boot Protocol v2 (shared by UART, autobaud <code>0xFF</code>, and 2-phase parallel modes). Clean handover on <code>'G'</code> prevents a 1-cycle low start-bit glitch on <code>uio[0]</code> (fixed v2.2 commit <code>6ea46bd</code>).</figcaption>
+      </figure>
+
+      <div class="two-col">
+        <div>
+          <h3>Host &amp; MicroPython Drivers</h3>
+          <ul>
+            <li><strong><code>tools/msf_boot.py</code></strong> (PC USB-UART): assembles <code>.s</code> or loads <code>.hex</code>; supports <code>--addr</code>, <code>--baud</code>, <code>--autobaud</code>, <code>--no-run</code>, <code>--dump</code>, <code>--data-str</code>, <code>--data-hex</code>.</li>
+            <li><strong><code>host/msf_host.py</code> &amp; <code>tt_board.py</code></strong> (RP2350 MicroPython; generator-based, 5/5 RTL tests in <code>test_host_driver.py</code>, not yet run on physical TT board): <code>stepped()</code>, <code>free(hz)</code>, <code>load_parallel()</code>, <code>load_uart(bit=40)</code>, <code>start(debug=True)</code>, <code>step(n)</code>, <code>run_to(pc)</code>, <code>regs(t)</code>, <code>view(sel, page)</code>.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Zynq PS EMIO Bank 3 (No AXI Bus)</h3>
+          <div class="table-wrap" style="margin-top:4px">
+            <table>
+              <thead><tr><th>EMIO</th><th>Dir</th><th>Function (<code>msf_emio.h</code>)</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">[7:0]</td><td>PS&rarr;PL</td><td><code>ui_in[7:0]</code> / parallel byte data</td></tr>
+                <tr><td class="mono">[8]</td><td>PS&rarr;PL</td><td><code>RUN</code> (1=release reset, 0=hold rst)</td></tr>
+                <tr><td class="mono">[9..10]</td><td>PS&rarr;PL</td><td><code>uio[1]</code> TX / strobe &amp; OE overrides</td></tr>
+                <tr><td class="mono">[11..12]</td><td>PS&rarr;PL</td><td><code>STEP_MODE</code> (1=single-step) &amp; <code>STEP_REQ</code></td></tr>
+                <tr><td class="mono">[15:0] i</td><td>PL&rarr;PS</td><td><code>uo_out[7:0]</code>, <code>uio_out/in</code>, <code>STEP_ACK</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 8: TOOLCHAIN, msfc & 83-PROGRAM FIRMWARE CATALOG             -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="sec-toolchain">
+      <h2 class="sec-head"><span class="sec-badge">8</span>Toolchain, <code>msfc</code> Compiler &amp; Firmware Catalog</h2>
+
+      <div class="two-col">
+        <div>
+          <h3>Timing-First Language (<code>tools/msfc.py</code>)</h3>
+          <p>Compiles high-level <code>at t { ... }</code> programs into certified <code>msfcore</code> assembly with automatic refuse-if-late handling. Single-thread only (emits <code>ESEL #2</code>); max 6 user vars (<code>R0..R5</code>); verified against an independent interpreter on 120 random programs (<code>test_msfc.py</code>).</p>
+<pre><code>// Example: spi_mode0.msf excerpt (48w total)
+time t = now + 20;
+t += HALF; at t clear(0x20); // CS low
+t += HALF; at t set(0x20);   // CS high
+halt;</code></pre>
+        </div>
+        <div>
+          <h3>Static Deadline Checker (<code>tools/msf_timing.py</code>)</h3>
+          <p>Abstract-interprets all reachable paths using intervals <code>now + [lo..hi]</code>. Passes iff <code>target &minus; CNT &ge; 1</code> (<code>WAIT_CMP</code>) or <code>&ge; 0</code> (<code>AT</code>) on every path. Supports <code>; @range Rx lo hi</code> and <code>; @late</code> annotations.</p>
+          <ul>
+            <li><strong>Certified slacks:</strong> <code>uart_tx.s</code> (84), <code>usb_ls_tx.s</code> (9), <code>ws2812.s</code> (635), <code>thread_demo.s</code> (491), <code>ps2_device.s</code> (207), <code>onewire.s</code> (63), <code>can.s</code> (27), <code>ow_presence.s</code> (AT 349/1435 exact!).</li>
+            <li><strong>CI cross-check:</strong> <code>--check-model 20000</code> and <code>--rtl-log test/deadlines_seen.json</code> confirm zero missed assertions and reject intentionally broken builds.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Key Scripts in <code>tools/</code> &amp; <code>test/</code></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Script</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">test/assembler.py</td><td>Assembler, disassembler &amp; Boot ROM Verilog generator (<code>tt_um_msf_bootrom_data.v</code>)</td></tr>
+            <tr><td class="mono">tools/msfc.py &middot; msf_timing.py</td><td>Timing-first compiler (<code>--run N</code>) &amp; static deadline prover (<code>--all</code>, <code>-D</code>)</td></tr>
+            <tr><td class="mono">tools/msf_capture.py &middot; msf_learn.py &middot; msf_gen.py</td><td>Capture&rarr;VCD/sigrok export; single-wire line-code inference (42 right, 25 plausible, 15 wrong, 138 refused on 390 sigrok dumps); firmware generator</td></tr>
+            <tr><td class="mono">tools/sigrok_check.py &middot; mutation.py &middot; fw_mutants.py</td><td>External <code>sigrok-cli</code> decoder verification w/ mutation teeth; Yosys 40-mutant fault injection; planted timing bugs</td></tr>
+            <tr><td class="mono">tools/check_signoff.py &middot; check_fpga_sync.py</td><td>CI gates for LibreLane <code>metrics.csv</code> and byte-identical <code>fpga/rtl/</code> vs <code>src/</code> sync</td></tr>
+            <tr><td class="mono">tools/sram_pdn_check.py &middot; power.py &middot; render_gds.py</td><td>OpenROAD SRAM PDN checker, OpenSTA VCD power estimator, GDS PNG renderer</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="sec-fw-catalog">Interactive Firmware Catalog (80 <code>.s</code> + 3 <code>.msf</code> = 83 Programs)</h3>
+      <p>Exact word counts assembled via <code>test/assembler.py</code>; feature tags extracted across expanded <code>.include</code> files (total <code>.s</code> footprint: <strong>11,044 words</strong>; max <code>pinfind.s</code> 830&nbsp;w &mdash; every program fits inside v4&rsquo;s 1,920-word SRAM!). Click column headers to sort.</p>
+      <div class="tool-panel">
+        <div class="controls-row">
+          <input type="search" id="fw-search" placeholder="Search filename, role, or summary (e.g. can, eth, swd, 1-wire)..." style="flex:1;min-width:220px">
+          <select id="fw-role"><option value="ALL">All Roles</option></select>
+          <span class="tag tag-teal" id="fw-count">83 programs</span>
+        </div>
+        <div class="controls-row" style="gap:6px;margin-bottom:8px">
+          <button class="chip active" data-fwfeat="ALL">All</button>
+          <button class="chip" data-fwfeat="MT">MT</button>
+          <button class="chip" data-fwfeat="AT">AT</button>
+          <button class="chip" data-fwfeat="TS">TS</button>
+          <button class="chip" data-fwfeat="ESEL">ESEL</button>
+          <button class="chip" data-fwfeat="TX">TX</button>
+          <button class="chip" data-fwfeat="RX">RX</button>
+          <button class="chip" data-fwfeat="CRC">CRC</button>
+          <button class="chip" data-fwfeat="CAP">CAP</button>
+          <button class="chip" data-fwfeat="FIFO">FIFO</button>
+          <button class="chip" data-fwfeat="FILT">FILT</button>
+          <button class="chip" data-fwfeat="GUARD">GUARD</button>
+          <button class="chip" data-fwfeat="SR">SR</button>
+        </div>
+        <div class="table-wrap" style="max-height:520px;overflow-y:auto;margin-bottom:0">
+          <table>
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="name">File &#8693;</th>
+                <th class="sortable" data-sort="role">Role &#8693;</th>
+                <th class="sortable num" data-sort="words">Words &#8693;</th>
+                <th class="sortable num" data-sort="wc">WC &#8693;</th>
+                <th>Blocks / Features</th>
+                <th class="sortable" data-sort="clk">Ref Clk &#8693;</th>
+                <th>Summary</th>
+              </tr>
+            </thead>
+            <tbody id="fw-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 9: ASIC & FPGA IMPLEMENTATION                                -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="sec-impl">
+      <h2 class="sec-head"><span class="sec-badge">9</span>Physical Implementation (ASIC &amp; FPGA)</h2>
+
+      <h3>9.1 IHP SG13CMOS5L 8&times;4 ASIC Hardening (LibreLane)</h3>
+      <div class="two-col">
+        <figure class="diag" style="margin:0">
+          <svg viewBox="0 0 430 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8x4 die floorplan showing 4 SRAM macros flush along bottom edge">
+            <rect x="12" y="10" width="406" height="170" fill="#1B2A38" stroke="#0F172A" stroke-width="2"/>
+            <!-- Standard-cell core sea above the 4 bottom macros -->
+            <rect x="20" y="18" width="390" height="94" rx="2" fill="rgba(255,255,255,0.09)" stroke="#FCA5A5" stroke-dasharray="4,2"/>
+            <text x="215" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">Std-Cell Core Sea &mdash; 415,046 &micro;m&sup2; (A3)</text>
+            <text x="215" y="70" text-anchor="middle" font-size="8.5" fill="#E2ECF2">tt_um_msf_ctrl + 2&times; SERDES/CRC + Capture + Filter + Boot ROM</text>
+            <text x="215" y="84" text-anchor="middle" font-size="8" fill="#A5D8EA">Vertical M4 VDD/GND stripes &middot; odb_sram_stripes.py</text>
+            <!-- 4 SRAM macros flush along bottom edge -->
+            <rect x="24" y="122" width="93" height="50" fill="#0B5F7A" stroke="#A5D8EA" stroke-width="1.2"/>
+            <text x="70.5" y="145" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">SRAM Bank 0</text>
+            <text x="70.5" y="158" text-anchor="middle" font-size="7.2" fill="#A5D8EA">402.6&times;219.8 &micro;m</text>
+            <rect x="121" y="122" width="93" height="50" fill="#0B5F7A" stroke="#A5D8EA" stroke-width="1.2"/>
+            <text x="167.5" y="145" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">SRAM Bank 1</text>
+            <text x="167.5" y="158" text-anchor="middle" font-size="7.2" fill="#A5D8EA">402.6&times;219.8 &micro;m</text>
+            <rect x="218" y="122" width="93" height="50" fill="#0B5F7A" stroke="#A5D8EA" stroke-width="1.2"/>
+            <text x="264.5" y="145" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">SRAM Bank 2</text>
+            <text x="264.5" y="158" text-anchor="middle" font-size="7.2" fill="#A5D8EA">402.6&times;219.8 &micro;m</text>
+            <rect x="315" y="122" width="93" height="50" fill="#0B5F7A" stroke="#A5D8EA" stroke-width="1.2"/>
+            <text x="361.5" y="145" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">SRAM Bank 3</text>
+            <text x="361.5" y="158" text-anchor="middle" font-size="7.2" fill="#A5D8EA">402.6&times;219.8 &micro;m</text>
+            <text x="215" y="193" text-anchor="middle" font-size="8.6" fill="var(--muted)">Die: 1724.16 &times; 710.64 &micro;m (1.225 mm&sup2;; 4&times; macros = 1,610 &micro;m wide flush along bottom)</text>
+          </svg>
+          <figcaption><strong>Figure 9-1.</strong> Conceptual 8&times;4 floorplan matching the routed GDS in Figure 9-2: all four 512&times;16 SRAM macros sit flush along the bottom edge beneath the standard-cell core.</figcaption>
+        </figure>
+        <figure class="diag" style="margin:0">
+          <img src="assets/chip_A3.png" alt="Rendered GDS layout of MSFCORE-V4 Run A3">
+          <figcaption><strong>Figure 9-2.</strong> Actual routed GDS layout of Run <strong>A3</strong> (current <code>src/config.json</code>, 20&nbsp;ns all-corner sign-off). Click image to zoom.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Timing Closure &amp; Physical Optimisation (A3 vs B3 vs F2)</h3>
+      <p>Two changes closed <strong>20.0&nbsp;ns (50.0&nbsp;MHz)</strong> across every corner: (1) <strong>Boot ROM registered address</strong> (<code>784a270</code>, saving 8.2&nbsp;ns critical path), and (2) <strong>pre-extraction RCX cap calibration</strong> (<code>LAYERS_RC</code> &times;1.95 to match 0.179&nbsp;fF/&micro;m extracted wire cap, <code>dfa4c86</code>). One intentional SDC exception exists: <code>set_false_path -from [get_ports ui_in*] -to [get_ports uo_out*]</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Run / Variant</th><th>Sign-Off</th><th>Cell Area</th><th>Wire</th><th>Setup S/T/F (ns)</th><th>Hold F/T/S (ns)</th><th>Slew</th><th>Power</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>v2.2 CI 42393871451 (6&times;4)</td><td class="mono">30 ns</td><td>17,245 cells</td><td>&mdash;</td><td class="mono">+3.62 / +11.93 / +14.0</td><td class="mono">+0.08 (worst)</td><td class="num">3</td><td>&mdash;</td><td>Signed off</td></tr>
+            <tr><td>v4 19 Nov CI 44499734618</td><td class="mono">20 ns</td><td>62.7% util</td><td>&mdash;</td><td class="mono">+3.36 / +9.69 / +12.84</td><td class="mono">+0.26 (fast)</td><td class="num">0</td><td>&mdash;</td><td>Signed off</td></tr>
+            <tr><td>v4 20 Nov CI 44698976647*</td><td class="mono">20 ns</td><td class="mono">420,983 &micro;m&sup2;</td><td class="mono">1.72 m</td><td class="mono">+2.27 / +3.89 / +4.58</td><td class="mono">+0.29 / +0.58 / +1.09</td><td class="num">1</td><td class="mono">22.7 mW</td><td>Signed off</td></tr>
+            <tr><td><strong>v4 A3 (current <code>config.json</code>)</strong></td><td class="mono"><strong>20 ns</strong></td><td class="mono"><strong>415,046 &micro;m&sup2;</strong></td><td class="mono"><strong>1.69 m</strong></td><td class="mono"><strong>+2.80 / +4.51 / +5.01</strong></td><td class="mono"><strong>+0.26 / +0.52 / +0.98</strong></td><td class="num"><strong>0</strong></td><td class="mono"><strong>22.5 mW</strong></td><td><span class="tag tag-pass">Ready</span></td></tr>
+            <tr><td>v4 B3 (0.10&nbsp;ns hold unc.)</td><td class="mono">20 ns</td><td class="mono">376,062 &micro;m&sup2;</td><td class="mono">1.66 m</td><td class="mono">+1.68 / +3.91 / +4.57</td><td class="mono">+0.23 / +0.43 / +0.75</td><td class="num">1</td><td class="mono">21.8 mW</td><td><span class="tag tag-warn">Policy open</span></td></tr>
+            <tr><td>v4 F2 (B3 + 600&nbsp;&micro;m placer)</td><td class="mono">20 ns</td><td class="mono">367,792 &micro;m&sup2;</td><td class="mono">1.63 m</td><td class="mono">+2.52 / +4.37 / +4.91</td><td class="mono">+0.24 / +0.42 / +0.73</td><td class="num">4</td><td class="mono">21.5 mW</td><td><span class="tag tag-warn">Policy open</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="diag">
+        <img src="assets/hold_cells_old_A3_B3.png" alt="Hold delay cell and repeater density comparison across 20 Nov baseline, A3, and B3" style="max-width:780px">
+        <figcaption><strong>Figure 9-3.</strong> Hold delay cell (<code>dlygate4sd3_1</code>, orange) and repeater (blue) density across 20&nbsp;Nov baseline (5,434 hold cells, 21% area), Run <strong>A3</strong> (5,116), and Run B3 (2,857). Click to zoom. KLayout SG13CMOS5L precheck: <strong>0 items</strong>; LVS/antenna/routing DRC: <strong>0 errors</strong>.</figcaption>
+      </figure>
+
+      <h3 id="sub-fpga">9.2 AMD/Xilinx AUP-ZU3 FPGA Port (<code>xczu3eg-sfvc784-2-e</code>, 12.000 MHz)</h3>
+      <p>Use <code>fpga/rtl/sources.f</code> <strong>ONLY</strong> (never mix in <code>src/tt_um_msf_sram.v</code>!). Replaces the 4 IHP SRAM macros with inferred dual-port Block RAM (<strong>2&times; RAMB18E2</strong>, 1 tile) and inlines the 128 boot ROM words. Controlled purely via PS EMIO Bank 3 through <code>aup_zu3_io.v</code> (no AXI bus).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vivado 2024.1 Metric</th><th class="num">Used / Value</th><th class="num">Available / Limit</th><th>Util% / Notes</th></tr></thead>
+          <tbody>
+            <tr><td>CLB LUTs (Logic / SRL)</td><td class="num">2,620 (2,619 / 1)</td><td class="num">70,560</td><td>3.71% (502 CLBs, 12 CARRY8)</td></tr>
+            <tr><td>CLB Registers (FF / Latch)</td><td class="num">1,648 / <strong>0</strong></td><td class="num">141,120</td><td>1.17% (1,503 async-rst, 87 set, 58 sync)</td></tr>
+            <tr><td>Block RAM (<code>RAMB18E2</code>) / DSPs</td><td class="num">2 / 0</td><td class="num">432 / 360</td><td>0.46% BRAM (1 tile); 0% DSP</td></tr>
+            <tr><td>Setup WNS (6 Nov / 19 Dec)</td><td class="num">+74.354 / +40.606 ns</td><td class="num">&ge;0 ns (83.33 ns)</td><td>0 / 4,750 failing (ROM &rarr; regfile ~9&nbsp;ns)</td></tr>
+            <tr><td>Hold WHS (6 Nov / 19 Dec)</td><td class="num">+0.012 / +0.004 ns</td><td class="num">&ge;0 ns</td><td>0 / 4,750 failing; CDC empty (1 clk)</td></tr>
+            <tr><td>On-Chip Power (Total / Dyn)</td><td class="num">2.649 / 2.307 W</td><td class="num">T<sub>J</sub> = 31.2 &deg;C</td><td>PS8 2.302&nbsp;W; PL logic/BRAM &lt;1&nbsp;mW each</td></tr>
+          </tbody>
+        </table>
+      </div>
+<pre><code>python tools/check_fpga_sync.py                                   # verify fpga/rtl matches src/
+vivado -mode batch -source fpga/vivado/build.tcl                  # 12.000 MHz IOPLL (verified)
+vivado -mode batch -source fpga/vivado/build.tcl -tclargs --mhz 48 # DPLL target (see HW1: got 44.4444 MHz -> rejected!)
+vitis -s fpga/ps/build_platform.py                                # regenerate Vitis platform from new XSA</code></pre>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 10: VERIFICATION & LIVE BOARD RUNS                           -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="sec-verif">
+      <h2 class="sec-head"><span class="sec-badge">10</span>Verification &amp; Live Hardware Evidence</h2>
+      <div class="kpi-grid">
+        <div class="kpi green"><div class="val">336 / 81</div><div class="lbl">Cocotb Tests / Modules</div></div>
+        <div class="kpi green"><div class="val">F17 PROVED</div><div class="lbl">AT/TS k-ind Depth 4 (41 asserts)</div></div>
+        <div class="kpi green"><div class="val">20 ns SDF</div><div class="lbl">GL-SDF Slow / Fast / Rand SRAM</div></div>
+        <div class="kpi green"><div class="val">dprove EQ</div><div class="lbl">Routed Netlist == RTL (all time)</div></div>
+        <div class="kpi green"><div class="val">6 / 6 Drawn</div><div class="lbl">drand 33759424 (0 RTL changes)</div></div>
+        <div class="kpi green"><div class="val">304 / 304</div><div class="lbl">Live AUP-ZU3 + MSPM0 (Dec 20 20/20 USB)</div></div>
+      </div>
+
+      <h3 id="sub-formal">Interactive Formal Verification Matrix (F1&ndash;F21, SymbiYosys)</h3>
+      <div class="tool-panel">
+        <div class="controls-row" style="gap:6px;margin-bottom:8px">
+          <button class="chip active" data-frm="ALL">All (21)</button>
+          <button class="chip" data-frm="PDR">PDR</button>
+          <button class="chip" data-frm="PROVED">PROVED (k-ind)</button>
+          <button class="chip" data-frm="BMC-16">BMC-16</button>
+          <button class="chip" data-frm="OPEN">OPEN (F16)</button>
+        </div>
+        <div class="table-wrap" style="max-height:420px;overflow-y:auto;margin-bottom:0">
+          <table>
+            <thead><tr><th>ID</th><th>Target</th><th>Property Statement</th><th>Status</th><th>Mutant / Evidence</th></tr></thead>
+            <tbody id="formal-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>Public Blind Protocol Draw (<code>drand</code> Round 33759424)</h3>
+      <p>Six protocols drawn from public randomness (<code>c345712d...3de7c</code>) implemented with <strong>zero RTL changes</strong>. Disclosure: one session wrote both firmware and peer model, so external <code>sigrok-cli</code> served as the independent judge.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Firmware</th><th>Protocol Role</th><th class="num">Words</th><th>Ref Clk</th><th>Build</th><th>Min Slack</th><th>External <code>sigrok-cli</code> Verdict</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">draw_sda2506.s</td><td>Siemens SDA 2506-5 EEPROM</td><td class="num">153</td><td class="mono">12 MHz</td><td>~9 min</td><td class="mono">16 cyc</td><td>Cmd/addr/wr match; read offset 1 pulse</td></tr>
+            <tr><td class="mono">draw_spdif.s</td><td>S/PDIF TX (48 kHz, 16b stereo)</td><td class="num">141</td><td class="mono">30.72 MHz</td><td>7 min</td><td>TX eng.</td><td><span class="tag tag-pass">PASS</span> 2,443 lines, 31,216 edges exact</td></tr>
+            <tr><td class="mono">draw_em4100.s</td><td>EM4100 RFID Tag (RF/64 Manch.)</td><td class="num">104</td><td class="mono">12 MHz</td><td>22 min</td><td>TX eng.</td><td><span class="tag tag-pass">PASS</span> 5 tags <code>1A2B3C4D5E</code></td></tr>
+            <tr><td class="mono">draw_microwire.s</td><td>Microwire 93C46 EEPROM (16b)</td><td class="num">150</td><td class="mono">12 MHz</td><td>8 min</td><td class="mono">3 cyc</td><td><span class="tag tag-pass">PASS</span> EWEN, WRITE, READ, EWDS</td></tr>
+            <tr><td class="mono">draw_cec.s</td><td>HDMI-CEC Device (Addr 4)</td><td class="num">315</td><td class="mono">12 MHz</td><td>31 min</td><td class="mono">10 cyc</td><td><span class="tag tag-pass">PASS</span> ACK/NACK, Give/Report Phys Addr</td></tr>
+            <tr><td class="mono">draw_iec.s</td><td>Commodore IEC Serial (Drive 8)</td><td class="num">273</td><td class="mono">12 MHz</td><td>10 min</td><td class="mono">8 cyc</td><td><span class="tag tag-pass">PASS</span> LISTEN/EOI/TALK/OK/UNTALK</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Live FPGA Hardware Runs (AUP-ZU3 + TI LP-MSPM0G3519)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Build / Core</th><th>Clock / Mode</th><th>Result</th><th>Key Log Evidence</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">2026-10-23</td><td>v2.1 AUP-ZU3</td><td>Stepped (HIL)</td><td>14/14 PASS</td><td>First board bring-up + 1 Hz <code>blink.s</code></td></tr>
+            <tr><td class="mono">2026-10-29+</td><td>v2.2 AUP-ZU3</td><td>Stepped (HIL)</td><td><strong>67/67 PASS</strong></td><td>11/11 sampled CRC-32 digests match RTL sim</td></tr>
+            <tr><td class="mono">2026-11-06</td><td>v2.2 + MSPM0G3519</td><td>Free-run 12 MHz</td><td><strong>148/148 PASS</strong></td><td>UART, SPI, I&sup2;C both ways, 0 bad/stray bytes</td></tr>
+            <tr><td class="mono">2026-11-17</td><td>v4 (pre-fine) + MSPM0</td><td>Free-run 12 MHz</td><td><strong>304/304 PASS</strong></td><td>Eth (5 cyc/b), USB (4 cyc/b), Late Guard A&ndash;D; HIL 60/67 fixed <code>8ffa5a2</code></td></tr>
+            <tr><td class="mono">2026-12-19</td><td><code>main</code> (<code>c0a18e5</code>) + MSPM0</td><td>Free-run 12 MHz</td><td>HIL 67/67; v3 265</td><td>Cal/Eth/Guard PASS; USB flagged NOT VALID (old gapless); 48M rejected (44.4444M)</td></tr>
+            <tr><td class="mono"><strong>2026-12-20</strong></td><td><strong><code>main</code> + <code>mcu-gapless-slack</code></strong></td><td><strong>Free-run 12 MHz</strong></td><td><span class="tag tag-pass">HIL 67/67; USB 20/20</span></td><td>5 passes, <code>3647/3456 cyc &rarr; PASS</code>, <code>fail=0 timeout=0 invalid=0</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- SECTION 11: RECIPES, CHECKLISTS & ERRATA                             -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="sec-apps">
+      <h2 class="sec-head"><span class="sec-badge">11</span>Applications, Integration Checklists &amp; Errata</h2>
+
+      <h3>Interactive Integration Checklists (Click to Check Off)</h3>
+      <div class="two-col">
+        <div>
+          <h4>FPGA Engineer Checklist</h4>
+          <ul class="checklist">
+            <li>Use <code>fpga/rtl/sources.f</code> ONLY (never <code>src/</code>).</li>
+            <li>Run <code>python tools/check_fpga_sync.py</code> before build.</li>
+            <li>Confirm <code>RAMB*</code> inferred, 0 <code>RM_IHPSG13*</code>, 0 black boxes.</li>
+            <li>Verify <code>clk_pl_0</code> matches target MHz (12.000 MHz verified).</li>
+            <li>Regenerate Vitis platform from new XSA (never reuse stale!).</li>
+            <li>Keep LP-MSPM0G3519 J16/J17 on <strong>1&ndash;2 (3.3&nbsp;V)</strong> + common GND.</li>
+            <li>Hold <code>ui_in[2]=0</code> at reset unless using Debug View.</li>
+            <li>Add series resistors when probing unknown boards (<code>pinfind.s</code>).</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Embedded / Firmware Checklist</h4>
+          <ul class="checklist">
+            <li>Follow <code>AND/OR/XOR/SHL/SHR</code> with <code>ADDS/SUBS/INCR/DECR</code> before branching on Z/N.</li>
+            <li>Remember <code>ESEL</code> resets to 0 on reset and <code>TSTART</code>.</li>
+            <li>Keep store-into-code targets <strong>k&middot;n &ge; 3</strong> cycles ahead.</li>
+            <li>Write <code>RX_CFG</code> after changing <code>RX_EXT</code> (<strong>E3</strong>).</li>
+            <li>Clear <code>OPT_STREAM</code> on final <code>TX_PUSH</code> to avoid spurious <code>E_UNDER</code>.</li>
+            <li>Keep <code>FILTER</code> off on pins using Mode 3 fine sampling.</li>
+            <li>Run <code>tools/msf_timing.py</code> (or <code>msfc</code>) before loading.</li>
+            <li>Mask <code>CAP_STAT/TPOS</code> with <code>0x7FF</code> above SRAM 1023 (<strong>SW2</strong>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 id="sub-errata">Complete Errata, Spec Discrepancies &amp; Known Limitations (Commit <code>8fa0b4a</code>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Area</th><th>Observed Behaviour / Issue</th><th>Workaround / Status</th></tr></thead>
+          <tbody>
+            <tr><td class="mono"><b>E1</b></td><td><code>serdes.v</code> Stuffing</td><td>When <code>TX_OPT[3:0]=0</code>, <code>KIND=1</code>, <code>CFG[6]=1</code>, RTL uses kind 1, n=6.</td><td>Consistent TX/RX; avoid mixing n=0 with KIND=1.</td></tr>
+            <tr><td class="mono"><b>E2</b></td><td><code>serdes.v</code> ExtClk/Manch</td><td>TX applies stuffing in Manchester &amp; ext-clock modes; RX skips de-stuffing in both.</td><td>Enable stuffing only in NRZ/NRZI divider modes.</td></tr>
+            <tr><td class="mono"><b>E3</b></td><td><code>serdes.v</code> <code>RX_EXT</code></td><td>Writing <code>RX_EXT</code> mid-frame clears only <code>rx_cnt</code>; FSM persists.</td><td>Always write <code>RX_CFG</code> after modifying <code>RX_EXT</code>.</td></tr>
+            <tr><td class="mono"><b>E4</b></td><td><code>serdes.v</code> <code>E_UNDER</code></td><td><code>TX_EXT</code>+<code>STRM</code> sets <code>E_UNDER</code> on every active edge without a word.</td><td>Clear <code>OPT_STREAM</code> on last word or clear via <code>ERR_CLR</code>.</td></tr>
+            <tr><td class="mono"><b>B10</b></td><td>RX Mode 3 PLL</td><td>Phase sum overflows if <code>RX_DIV</code> &gt; ~16,384 (&lt;4 cyc/bit).</td><td>Keep Mode 3 bit period &ge;4 cyc (&ge;5 characterised; 13107 @ 50M).</td></tr>
+            <tr><td class="mono"><b>SW1</b></td><td><code>firmware/msf.inc</code></td><td>Comments say 10-bit <code>FIFO_CFG/CAP_BUF/CAP_STAT</code>; <code>ST_LATE</code> omitted.</td><td>v4 RTL uses <code>FIFO_CFG[13]</code>, <code>CAP_BUF[14]</code>, <code>CAP_STAT[10:0]</code>, <code>0x4000</code>.</td></tr>
+            <tr><td class="mono"><b>SW2</b></td><td>Legacy <code>0x3FF</code> mask</td><td><code>la_stream</code>, <code>logic_analyzer</code>, <code>pinfind</code>, <code>flight.inc</code> mask 10 bits.</td><td>Safe &lt;1,024; change to <code>0x7FF</code> for SRAM 1024&ndash;2047.</td></tr>
+            <tr><td class="mono"><b>SW3</b></td><td><code>bootloader.s</code> / loader</td><td>Comment says 128&ndash;1023; <code>fpga/ps/loader</code> checks 1,024w.</td><td>HW/ROM write all 2,048w; update host loader if &gt;1,024w.</td></tr>
+            <tr><td class="mono"><b>SW4</b></td><td><code>site/results.json</code></td><td>Pyodide playground JSON still holds v2.2 6&times;4 30&nbsp;ns metrics.</td><td>This datasheet reflects v4.0 8&times;4 50&nbsp;MHz (CI 44698976647 + A3).</td></tr>
+            <tr><td class="mono"><b>HW1</b></td><td>FPGA 48 MHz DPLL</td><td>19 Dec <code>build.tcl --mhz 48</code> got 44.4444&nbsp;MHz; guard rejected.</td><td>No board run &gt;12&nbsp;MHz yet. Adjust DPLL divider before 48M run.</td></tr>
+            <tr><td class="mono"><b>HW2</b></td><td><code>fpga/rtl</code> ROM</td><td>Unused <code>tt_um_msf_bootrom_data.v</code> in tree; wrapper registers output.</td><td>128 words match (23 Nov); re-verify manually after ROM edits.</td></tr>
+            <tr><td class="mono"><b>HW3</b></td><td>ASIC Open Items</td><td>No silicon; pads unmeasured; false path vs STA unchecked; B3 open.</td><td>KLayout precheck = 0 items; tracked in <code>v4-open-problems.md</code>.</td></tr>
+            <tr><td class="mono"><b>FV1</b></td><td>Formal / Tools</td><td>F3 (5) &amp; F8 (1) bounded d16; unmutated F16 unrun; v4 mutation unrun.</td><td>336 sims, GL-SDF, <code>dprove</code>, and F17 k-induction all pass.</td></tr>
+            <tr><td class="mono"><b>NB1</b></td><td>Planned, Not Built</td><td>Fractional div, ROM memtest (<code>CHIPCAPS[6]=0</code>), TT RP2350 run.</td><td>Excluded by cut order; <code>CHIPCAPS</code> honestly reports 0.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- APPENDIX A: QUICK-REFERENCE CARD                                     -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="app-a">
+      <h2 class="sec-head"><span class="sec-badge">A</span>Quick-Reference Card</h2>
+      <div class="two-col">
+        <div>
+          <h4>Reset Defaults</h4>
+          <ul style="font-size:12.5px">
+            <li><code>run = 4'b0001</code> (T0 @ PC=0; T1&ndash;T3 stopped)</li>
+            <li><code>R0..R7=0</code>, <code>Z=N=LATE=ESEL=TS=0</code>, <code>TMO=0xFFFF</code></li>
+            <li><code>OUT=OE=UO=0</code>, <code>SR=0</code>, <code>SER_CFG=0x3F</code>, <code>MEM_W=128</code></li>
+            <li>FIFO: base <code>64</code>, size <code>64w</code> &middot; Capture: base <code>512</code>, size <code>256w</code></li>
+            <li><code>FILTER=0</code> (off) &middot; Late Guard=<code>0</code> (off) &middot; Engines off, <code>DIV=1</code></li>
+          </ul>
+          <h4>Latency Cheat Sheet</h4>
+          <ul style="font-size:12.5px">
+            <li>Reset &rarr; Cycle 0: <strong>3rd clk edge</strong> after <code>rst_n</code> rises</li>
+            <li>Direct boot (<code>ui[0]=1</code>): PC=128 @ <strong>cycle 8</strong></li>
+            <li>Input sync: <strong>2 cyc</strong> (+<em>L</em> if <code>FILTER</code> on <code>uio</code>)</li>
+            <li>Output flop: <strong>1 cyc</strong> (<code>TX_EXT</code>: 3 cyc from edge)</li>
+            <li><code>WAIT_CMP / AT</code> max ahead: <strong>65,280 cyc</strong> (1..255 behind = late)</li>
+            <li><code>AT</code> tie order: <strong>T3 &rarr; T2 &rarr; T1 &rarr; T0</strong>, then untimed instr</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Boot Protocol &amp; Straps</h4>
+          <ul style="font-size:12.5px">
+            <li>Frame: <code>A5 cmd addrL addrH lenL lenH [wL wH]*len crc8</code></li>
+            <li><code>cmd</code>: <code>'W'=0x57</code> write, <code>'G'=0x47</code> jump (<code>len=0</code>)</li>
+            <li><code>crc8</code>: poly <code>0x07</code>, init <code>0x00</code> &rarr; residue <code>0x00</code></li>
+            <li>Reply on <code>uio[0]</code>: ACK <code>0x06</code> / NAK <code>0x15</code></li>
+            <li>Straps: <code>ui[0]</code>=direct, <code>ui[1]</code>=par, <code>ui[2]</code>=dbg, <code>ui[3]</code>=autobaud</li>
+          </ul>
+          <h4>Key Specs (MSFS004A)</h4>
+          <ul style="font-size:12.5px">
+            <li>ASIC: 8&times;4 SG13CMOS5L, <strong>50 MHz</strong> sign-off, <strong>22.5 mW</strong> (A3)</li>
+            <li>FPGA: AUP-ZU3 <code>xczu3eg-2</code>, 12 MHz, 2,620 LUT, 2 RAMB18E2</li>
+            <li>IDs: <code>CHIPID=0x4D53</code>, <code>CHIPVER=0x0400</code>, <code>CHIPCAPS=0x0BBF</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================== -->
+    <!-- APPENDIX B: GLOSSARY & LICENSE                                       -->
+    <!-- ==================================================================== -->
+    <section class="ds-sec" id="app-b">
+      <h2 class="sec-head"><span class="sec-badge">B</span>Glossary &amp; Open-Source License</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+          <tbody>
+            <tr><td class="mono"><b>AT / TS</b></td><td>v4 timed-pin event slot (<code>AT</code> schedules op at exact cycle; <code>TS</code> latches exact synced edge cycle).</td></tr>
+            <tr><td class="mono"><b>BMC / PDR / k-ind</b></td><td>Bounded Model Checking, Property-Directed Reachability, k-induction (SymbiYosys formal engines).</td></tr>
+            <tr><td class="mono"><b>dprove</b></td><td>ABC sequential equivalence checker comparing routed gate-level netlist against RTL for all inputs/time.</td></tr>
+            <tr><td class="mono"><b>ESEL</b></td><td>Per-thread 4-bit selector: <code>[3:1]</code> picks port page 0&ndash;3; <code>[0]</code> picks engine set 0 or 1.</td></tr>
+            <tr><td class="mono"><b>GL-SDF</b></td><td>Gate-level simulation with Standard Delay Format back-annotated cell &amp; wire delays.</td></tr>
+            <tr><td class="mono"><b>Late Guard</b></td><td>Hardware safety mask forcing guarded <code>uio_oe</code> bits to 0 (Hi-Z) when a guarded thread sets <code>LATE</code>.</td></tr>
+            <tr><td class="mono"><b>MSFC / WC</b></td><td>Timing-first compiler (<code>tools/msfc.py</code>) / static <code>WAIT_CMP</code> instruction count.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted)"><strong>License:</strong> Apache License, Version 2.0 (see repository <code>LICENSE</code>). Silicon targets IHP SG13CMOS5L via Tiny Tapeout; FPGA target uses AMD/Xilinx Vivado 2024.1 &amp; Vitis on RealDigital AUP-ZU3 V3I1. Document ID <strong>MSFS004A</strong>, generated December 2026 from commit <code>8fa0b4a</code>.</p>
+    </section>
+
+  </main>
+
+  <!-- Quick Search Modal (Ctrl+K or /) -->
+  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-label="Search datasheet">
+    <div class="modal">
+      <input type="text" id="search-input" placeholder="Search sections, registers, pins, or 83 firmware programs... (Esc to close)" autocomplete="off">
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed diagram">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script src="data_fw.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

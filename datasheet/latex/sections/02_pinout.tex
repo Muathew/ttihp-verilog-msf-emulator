@@ -1,0 +1,200 @@
+% ============================================================================
+% Section 2: Pin Configuration and Functions
+% ============================================================================
+\clearpage
+\section{Pin Configuration and Functions}
+\label{sec:pinout}
+
+\subsection{Tiny Tapeout Top-Level Pinout (\texttt{tt\_um\_msf})}
+\texttt{tt\_um\_msf} implements the standard Tiny Tapeout digital wrapper: 24 user I/O signals (\texttt{ui\_in[7:0]}, \texttt{uo\_out[7:0]}, \texttt{uio[7:0]}) plus \texttt{clk}, \texttt{rst\_n}, and \texttt{ena} (unused, tied into \texttt{\_unused}). No analog pins are used.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.62cm,>=Stealth]
+  % Package body
+  \fill[neoSlate,rounded corners=3pt] (4.3,0) rectangle (10.7,9.6);
+  \fill[tiRed] (4.3,9.3) rectangle (10.7,9.6);
+  % Pin 1 dot
+  \fill[white] (4.75,8.9) circle (0.14);
+  \node[text=white,font=\large\bfseries] at (7.5,5.7) {\texttt{tt\_um\_msf}};
+  \node[text=cyan!25,font=\footnotesize] at (7.5,4.9) {MSFCORE-V4};
+  \node[text=white!80,font=\scriptsize] at (7.5,4.15) {IHP SG13CMOS5L};
+  \node[text=white!80,font=\scriptsize] at (7.5,3.55) {8$\times$4 Tiles (24 I/O)};
+  \node[text=white!65,font=\tiny] at (7.5,2.75) {1724.16 $\times$ 710.64\,$\mu$m};
+  \node[text=white!65,font=\tiny] at (7.5,2.2) {Top View (Logical)};
+
+  % Left pins: ctrl + ui_in[0..7]
+  \foreach \y/\pin/\desc in {
+    8.7/clk/{Clock ($\le$50\,MHz)},
+    8.0/rst\_n/{Active-low reset ($\ge$3 cyc)},
+    7.3/ena/{Unused (tie high)},
+    6.4/ui\_in[0]/{BOOT\_DIRECT},
+    5.7/ui\_in[1]/{BOOT\_PAR / Dbg page},
+    5.0/ui\_in[2]/{DBG\_EN (rst) / Par[2]},
+    4.3/ui\_in[3]/{AUTOBAUD (rst) / Par[3]},
+    3.6/ui\_in[4]/{IN4 / Par[4] / Dbg[4]},
+    2.9/ui\_in[5]/{IN5 / Par[5] / Dbg[5]},
+    2.2/ui\_in[6]/{IN6 / Par[6] / Dbg[6]},
+    1.5/ui\_in[7]/{IN7 / Par[7] / Dbg[7]}
+  }{
+    \draw[neoSlate,line width=0.8pt] (3.6,\y) -- (4.3,\y);
+    \fill[neoTeal] (3.45,\y-0.12) rectangle (3.65,\y+0.12);
+    \node[anchor=east,font=\scriptsize\ttfamily\bfseries,color=neoSlate] at (3.35,\y) {\pin};
+    \node[anchor=east,font=\tiny,color=textMuted] at (1.55,\y) {\desc};
+  }
+  % Right pins: uo_out[0..7] + uio[0..7] (arranged cleanly)
+  \foreach \y/\pin/\desc in {
+    8.8/uo\_out[0]/{STAT0 (Wait) / OUT0},
+    8.25/uo\_out[1]/{STAT1 (OK) / OUT1},
+    7.7/uo\_out[2]/{STAT2 (CRC Err) / OUT2},
+    7.15/uo\_out[3]/{STAT3 (Go) / OUT3},
+    6.6/uo\_out[4]/{OUT4 / Dbg[4]},
+    6.05/uo\_out[5]/{OUT5 / Dbg[5]},
+    5.5/uo\_out[6]/{OUT6 / Dbg[6]},
+    4.95/uo\_out[7]/{PAR\_ACK / OUT7},
+    4.1/uio[0]/{UART TX / USB D-},
+    3.55/uio[1]/{UART RX / Strobe / D+},
+    3.0/uio[2]/{SPI SCK / ETH TD+},
+    2.45/uio[3]/{SPI MOSI / ETH TD-},
+    1.9/uio[4]/{SPI MISO},
+    1.35/uio[5]/{SPI CS / I$^2$C SDA},
+    0.8/uio[6]/{I$^2$C SCL},
+    0.25/uio[7]/{SR def / Mon MISO}
+  }{
+    \draw[neoSlate,line width=0.8pt] (10.7,\y) -- (11.4,\y);
+    \fill[tiRed] (11.35,\y-0.12) rectangle (11.55,\y+0.12);
+    \node[anchor=west,font=\scriptsize\ttfamily\bfseries,color=neoSlate] at (11.65,\y) {\pin};
+    \node[anchor=west,font=\tiny,color=textMuted] at (13.4,\y) {\desc};
+  }
+\end{tikzpicture}
+\caption{Logical Pin Diagram of \texttt{tt\_um\_msf} (MSFCORE-V4). Every \texttt{uio} and \texttt{uo} pin function is firmware-defined after boot; shown are Boot ROM and \texttt{firmware/*.s} default assignments. Note: \texttt{mcu\_protocol\_target.s} reverses UART pins on \texttt{uio[0]}/\texttt{uio[1]}; see Section~\ref{sec:fpga-mcu}.}
+\label{fig:pinout}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Tiny Tapeout Pin Descriptions, Reset Straps, and Alternate Functions (\texttt{info.yaml}, \texttt{src/project.v})}
+\label{tab:pin-table}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{1.55cm}C{0.9cm}C{1.4cm}L{3.5cm}L{3.6cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Pin} & \color{white}\textbf{Dir} & \color{white}\textbf{Input Path} & \color{white}\textbf{Reset / Boot Function} & \color{white}\textbf{Debug Mode (\texttt{ui\_in[2]=1})} & \color{white}\textbf{Firmware / Default Protocol Role} \\
+\midrule
+\texttt{clk} & I & Clock & Rising-edge core clock; falling-edge tap in RX fine mode & Single-stepped or free-running clock & Core clock (signed off 50\,MHz; board 12\,MHz) \\
+\rowcolor{softBg}\texttt{rst\_n} & I & Async assert, 2-FF rel. & Hold LOW $\ge$3 \texttt{clk} edges; cycle 0 = 3rd edge after rise & Latches \texttt{ui\_sync[2]} while \texttt{rst\_s=0} & Does \textbf{not} clear SRAM contents \\
+\texttt{ena} & I & Unused & Ignored (tied to \texttt{\_unused}) & Ignored & Ignored (TT mux enable externally) \\
+\rowcolor{softBg}\texttt{ui\_in[0]} & I & 2-FF sync & \texttt{BOOT\_DIRECT}: 1=jump SRAM 128; 0=Boot ROM & Firmware input only (\texttt{IN\_RD}) & General input / Parallel data bit 0 / \texttt{WAIT\_EDGE} / RX (\texttt{RX\_UI}) \\
+\texttt{ui\_in[1]} & I & 2-FF sync & \texttt{BOOT\_PARALLEL}: 0=UART, 1=parallel loader & Debug \textbf{page select} (raw pad!) & General input / Parallel data bit 1 / \texttt{RX\_UI} \\
+\rowcolor{softBg}\texttt{ui\_in[2]} & I & 2-FF sync & \texttt{DBG\_MODE} strap: \textbf{keep LOW for boot!} & Debug \texttt{sel[0]} (raw pad!) & General input / Parallel data bit 2 / \texttt{RX\_UI} \\
+\texttt{ui\_in[3]} & I & 2-FF sync & \texttt{AUTOBAUD} (UART mode): 1=time \texttt{0xFF} start bit & Debug \texttt{sel[1]} (raw pad!) & General input / Parallel data bit 3 / \texttt{RX\_UI} \\
+\rowcolor{softBg}\texttt{ui\_in[4:7]} & I & 2-FF sync & Ignored in UART boot; Par data bits [7:4] & Debug \texttt{sel[5:2]} (raw pad!) & General input / \texttt{WAIT\_EDGE} / \texttt{CAP\_UI} / \texttt{RX\_UI} \\
+\midrule
+\texttt{uo\_out[0]} & O & Reg.\ flop & Boot: waiting for frame (\texttt{ST\_WAIT}) & Debug byte bit 0 (comb.\ mux) & \texttt{UO[0]} / TX engine (\texttt{TX\_UO}) / \texttt{pinfind} UART TX \\
+\rowcolor{softBg}\texttt{uo\_out[1]} & O & Reg.\ flop & Boot: last frame OK (\texttt{ST\_OK}) & Debug byte bit 1 & \texttt{UO[1]} / \texttt{TX\_UO} \\
+\texttt{uo\_out[2]} & O & Reg.\ flop & Boot: CRC-8 error / NAK (\texttt{ST\_CRC}) & Debug byte bit 2 & \texttt{UO[2]} / \texttt{TX\_UO} \\
+\rowcolor{softBg}\texttt{uo\_out[3]} & O & Reg.\ flop & Boot: starting firmware (\texttt{ST\_GO}) & Debug byte bit 3 & \texttt{UO[3]} / \texttt{TX\_UO} \\
+\texttt{uo\_out[4:6]} & O & Reg.\ flop & 0 during boot & Debug byte bits [6:4] & \texttt{UO[6:4]} / \texttt{TX\_UO} \\
+\rowcolor{softBg}\texttt{uo\_out[7]} & O & Reg.\ flop & Boot: parallel byte ack (\texttt{PAR\_ACK}) & Debug byte bit 7 & \texttt{UO[7]} / \texttt{TX\_UO} \\
+\midrule
+\texttt{uio[0]} & I/O & 2-FF+Filt / Flop & Boot UART TX (ACK \texttt{0x06}/NAK \texttt{0x15}) & Live bidir pin (unchanged) & GPIO0 / UART TX / USB D$-$ / WS2812 / Monitor report \\
+\rowcolor{softBg}\texttt{uio[1]} & I/O & 2-FF+Filt / Flop & Boot UART RX \textbf{or} parallel 2-phase strobe & Live bidir pin & GPIO1 / UART RX / USB D+ / \texttt{bridge} RX \\
+\texttt{uio[2]} & I/O & 2-FF+Filt / Flop & Hi-Z (\texttt{OE=0}) & Live bidir pin & GPIO2 / SPI SCK / ETH TD+ / JTAG TCK / SWCLK / PS/2 CLK \\
+\rowcolor{softBg}\texttt{uio[3]} & I/O & 2-FF+Filt / Flop & Hi-Z (\texttt{OE=0}) & Live bidir pin & GPIO3 / SPI MOSI / ETH TD$-$ / JTAG TDI / SWDIO / 1-Wire DQ \\
+\texttt{uio[4]} & I/O & 2-FF+Filt / Flop & Hi-Z (\texttt{OE=0}) & Live bidir pin & GPIO4 / SPI MISO / JTAG TDO \\
+\rowcolor{softBg}\texttt{uio[5]} & I/O & 2-FF+Filt / Flop & Hi-Z (\texttt{OE=0}) & Live bidir pin & GPIO5 / SPI CS / I$^2$C SDA (open-drain) / JTAG TMS \\
+\rowcolor{softBg}\texttt{uio[6]} & I/O & 2-FF+Filt / Flop & Hi-Z (\texttt{OE=0}) & Live bidir pin & GPIO6 / I$^2$C SCL (open-drain) \\
+\texttt{uio[7]} & I/O & 2-FF+Filt / Flop & Hi-Z (\texttt{OE=0}) & Live bidir pin & GPIO7 / Default \texttt{SR} pin / \texttt{mon\_spi} MISO / \texttt{can} RXD \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{tiwarn}[PARALLEL BOOT TRAP: \texttt{ui\_in[2]} DURING RESET]
+Keep \texttt{ui\_in[2]} LOW while \texttt{rst\_n} is low (and during the two clock edges after \texttt{rst\_n} rises) unless Debug View is intentionally requested. If the parallel data bus leaves bit~2 high during reset, \texttt{dbg\_mode} latches \texttt{1} and replaces \texttt{uo\_out} with internal state, hiding \texttt{ST\_WAIT}, \texttt{ST\_OK}, \texttt{ST\_CRC}, \texttt{ST\_GO}, and \texttt{PAR\_ACK}! Note also: \texttt{ui\_in[7:1]} drive the debug mux \emph{combinationally} (bypassing the 2-FF synchroniser) so a single-step host can sweep all views without clocking the core.
+\end{tiwarn}
+
+\subsection{Reset \& Boot Mode Strap Matrix}
+\begin{table}[htbp]
+\centering
+\caption{Boot Strap Selection Truth Table (Sampled by \texttt{ui\_sync[3:0]} While \texttt{rst\_s = 0}, Then Boot ROM Word 0)}
+\label{tab:boot-straps}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}C{1.1cm}C{1.1cm}C{1.1cm}C{1.1cm}L{3.5cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\texttt{ui\_in[3]} & \color{white}\texttt{ui\_in[2]} & \color{white}\texttt{ui\_in[1]} & \color{white}\texttt{ui\_in[0]} & \color{white}\textbf{Mode} & \color{white}\textbf{Behaviour After \texttt{rst\_n} Rises ($\ge$3 clocks low)} \\
+\midrule
+X & 0 & X & 1 & Direct Boot (SRAM) & Jumps to SRAM address \texttt{128} (\texttt{0x080}) at cycle 8. SRAM must already hold firmware. \\
+\rowcolor{softBg}0 & 0 & 0 & 0 & UART Boot (Fixed Rate) & Boot ROM configures TX/RX divider = \texttt{104} (115200\,8N1 @ 12\,MHz; scales with \texttt{clk}). \\
+1 & 0 & 0 & 0 & UART Boot (Autobaud, v4) & ROM asserts \texttt{uo\_out[0]=1}, measures low pulse of host \texttt{0xFF} start bit on \texttt{uio[1]}, sets \texttt{TX\_DIV}=\texttt{RX\_DIV}=measured cycles. \\
+\rowcolor{softBg}X & 0 & 1 & 0 & Parallel Boot (2-Phase) & Byte on \texttt{ui\_in[7:0]}, strobe on \texttt{uio[1]} (byte $k$ valid when strobe $= (k+1)\bmod 2$); ack on \texttt{uo\_out[7]}. \\
+X & 1 & X & 1 & Direct Boot + Debug View & Runs SRAM at 128; \texttt{uo\_out} displays Debug View page \texttt{ui\_in[1]}, sel \texttt{ui\_in[7:2]}. \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Output Override Priority \& Glitchless Pad Architecture}
+Figure~\ref{fig:pad-mux} shows the exact hardware priority order driving every output pad. In v4 (\texttt{src/tt\_um\_msf\_pio.v}), the final resolved values are computed one cycle ahead from \texttt{\_n} signals and registered into dedicated pad flip-flops (\texttt{pad\_out}, \texttt{pad\_oe}, \texttt{pad\_uo}) so taking or releasing a pin with an engine never glitches (formally verified by \textbf{F18}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.80cm,>=Stealth]
+  \node[blk,minimum width=2.2cm,minimum height=0.75cm] (out) at (1.0,2.7) {\texttt{OUT\_n}\\{\tiny (FW + AT slot)}};
+  \node[blk,minimum width=2.2cm,minimum height=0.75cm] (uo)  at (1.0,0.8) {\texttt{UO\_n}\\{\tiny (FW + AT slot)}};
+  \node[blkteal,minimum width=2.45cm,minimum height=0.75cm] (tx0) at (3.95,1.75) {TX Set 0 (\texttt{tx0\_n})\\{\tiny Lowest TX prio}};
+  \node[blkteal,minimum width=2.45cm,minimum height=0.75cm] (tx1) at (6.95,1.75) {TX Set 1 (\texttt{tx1\_n})\\{\tiny \textbf{Wins over Set 0}}};
+  \node[blkred,minimum width=2.35cm,minimum height=0.75cm] (oe) at (6.95,3.9) {\texttt{OE\_n} \& $\sim$\texttt{oe\_off\_n}\\{\tiny Late Guard forces 0}};
+  \node[blkdark,minimum width=2.1cm,minimum height=0.75cm] (f_out) at (10.15,2.7) {\texttt{pad\_out} FF\\{\tiny \texttt{uio\_out}}};
+  \node[blkdark,minimum width=2.1cm,minimum height=0.75cm] (f_oe)  at (10.15,3.9) {\texttt{pad\_oe} FF\\{\tiny \texttt{uio\_oe}}};
+  \node[blkdark,minimum width=2.1cm,minimum height=0.75cm] (f_uo)  at (10.15,0.8) {\texttt{pad\_uo} FF\\{\tiny \texttt{uo\_fw}}};
+  \node[blk,fill=purpleBg,draw=purpleAccent,minimum width=2.35cm,minimum height=0.80cm] (dbg) at (13.1,0.8) {\texttt{dbg\_mode} Mux\\{\tiny Comb.\ \texttt{ui\_in[7:1]}}};
+  \node[blkdark,fill=tiRed,draw=tiRedDark,minimum width=1.95cm,minimum height=0.65cm] (p_uio) at (15.85,3.3) {\texttt{uio[7:0]} Pad};
+  \node[blkdark,fill=tiRed,draw=tiRedDark,minimum width=1.95cm,minimum height=0.65cm] (p_uo)  at (15.85,0.8) {\texttt{uo\_out[7:0]} Pad};
+
+  \draw[arr] (out.east) -- (f_out.west);
+  \draw[arrt] (tx0.east) -- (tx1.west);
+  \draw[arrt] (tx1.north east) -- (f_out.south west);
+  \draw[arrt] (tx1.south east) -- (f_uo.north west);
+  \draw[arr] (uo.east) -- (f_uo.west);
+  \draw[arrr] (oe.east) -- (f_oe.west);
+  \draw[arr] (f_out.east) -| (14.45,3.1) -- (p_uio.west |- 0,3.1);
+  \draw[arr] (f_oe.east) -| (14.45,3.5) -- (p_uio.west |- 0,3.5);
+  \draw[arr] (f_uo.east) -- (dbg.west);
+  \draw[arr,color=purpleAccent] (dbg.east) -- (p_uo.west);
+  \node[font=\tiny\color{textMuted},align=center] at (13.1,1.65) {\texttt{dbg\_q} bypasses\\output FF};
+  \node[font=\tiny\color{textMuted},align=center] at (5.45,2.78) {If \texttt{TX\_CFG[15]=0}: \texttt{uio}\\If \texttt{TX\_CFG[15]=1}: \texttt{uo}};
+  \node[font=\tiny\color{tiRedDark},align=center] at (10.15,4.65) {Guard overrides both \texttt{OE} \& TX};
+  \draw[arr,color=textMuted,dashed] (13.1,0.08) -- (13.1,0.40) node[pos=0,below,font=\tiny\color{textMuted}]{\texttt{ui\_in[7:1]} (false path in SDC)};
+\end{tikzpicture}
+\caption{Output Multiplexing, Arbitration Priority, and Glitchless Pad Register Stage (\texttt{tt\_um\_msf\_pio.v} + \texttt{project.v}).}
+\label{fig:pad-mux}
+\end{figure}
+
+\textbf{Priority summary:} (1) \textbf{Late Guard} has absolute priority over \texttt{uio\_oe} (does \emph{not} reach \texttt{uo\_out}). (2) \textbf{TX Engine Set 1} overrides TX Set 0 on shared pins. (3) Enabled \textbf{TX Engines} (or active symbols in \texttt{release} mode) override \texttt{OUT} or \texttt{UO}. (4) Timed-pin events due on the same cycle apply \textbf{T3 $\rightarrow$ T2 $\rightarrow$ T1 $\rightarrow$ T0}, then the executing instruction's own untimed pin write. (5) \textbf{Debug View} (\texttt{dbg\_mode=1}) overrides \texttt{uo\_fw} at the pad.
+
+\subsection{AUP-ZU3 FPGA Board Pin Mapping (\texttt{fpga/board/constraints/msf\_aup\_zu3.xdc})}
+\begin{table}[htbp]
+\centering
+\caption{RealDigital AUP-ZU3 V3I1 (\texttt{xczu3eg-sfvc784-2-e}) Physical Pinout and LP-MSPM0G3519 Test Interconnect}
+\label{tab:fpga-pins}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}C{1.5cm}L{3.9cm}L{2.1cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Board Net} & \color{white}\textbf{I/O Std} & \color{white}\textbf{FPGA Package Pins [0..7 / 0..3]} & \color{white}\textbf{Core Signal} & \color{white}\textbf{LP-MSPM0G3519 Test Wiring (\texttt{mcu\_test} / \texttt{mcu\_v3})} \\
+\midrule
+\texttt{PL\_USER\_SW[7:0]} & LVCMOS12 & \texttt{AB1, AF1, AE3, AC2, AC1, AD6, AD1, AD2} & \texttt{ui\_in[7:0]} & Used when PS \texttt{OWN=0}; SW0=1 boots SRAM, SW2=0 disables debug \\
+\rowcolor{softBg}\texttt{PL\_USER\_PB[3:0]} & LVCMOS12 & \texttt{AB6, AB7, AB2, AC6} (PB0 active-high reset) & \texttt{rst\_n} (PB0) & Active-high pushbutton resets core only (not SRAM) \\
+\texttt{PL\_USER\_LED[7:0]} & LVCMOS12 & \texttt{AF5, AE7, AH2, AE5, AH1, AE4, AG1, AF2} & \texttt{uo\_out[7:0]} & Core status / event byte monitored by PS EMIO[10:3] \\
+\rowcolor{softBg}\texttt{JA\_tri\_io[0]} & LVCMOS33 & \texttt{J12} (PMOD JA pin 1) & \texttt{uio[0]} & UART RX $\leftarrow$ MSPM0 \texttt{PA8} (UART1 TX) \\
+\texttt{JA\_tri\_io[1]} & LVCMOS33 & \texttt{H12} (PMOD JA pin 2) & \texttt{uio[1]} & UART TX $\rightarrow$ MSPM0 \texttt{PA9} (UART1 RX) \\
+\rowcolor{softBg}\texttt{JA\_tri\_io[2]} & LVCMOS33 & \texttt{H11} (PMOD JA pin 3) & \texttt{uio[2]} & I$^2$C SCL $\leftrightarrow$ MSPM0 \texttt{PA1} (I2C0 SCL, 3.3\,V PU via J16) \\
+\texttt{JA\_tri\_io[3]} & LVCMOS33 & \texttt{G10} (PMOD JA pin 4) & \texttt{uio[3]} & I$^2$C SDA $\leftrightarrow$ MSPM0 \texttt{PA0} (I2C0 SDA, 3.3\,V PU via J17) \\
+\rowcolor{softBg}\texttt{JA\_tri\_io[4]} & LVCMOS33 & \texttt{K13} (PMOD JA pin 7) & \texttt{uio[4]} & SPI SCLK $\leftarrow$ MSPM0 \texttt{PB18} (SPI0 SCLK, 250\,kHz) \\
+\texttt{JA\_tri\_io[5]} & LVCMOS33 & \texttt{K12} (PMOD JA pin 8) & \texttt{uio[5]} & SPI CS $\leftarrow$ MSPM0 \texttt{PC7} (SPI0 CS) \\
+\rowcolor{softBg}\texttt{JA\_tri\_io[6]} & LVCMOS33 & \texttt{J11} (PMOD JA pin 9) & \texttt{uio[6]} & SPI MOSI $\leftarrow$ MSPM0 \texttt{PB17} (also v3 ETH/USB SPI stream) \\
+\texttt{JA\_tri\_io[7]} & LVCMOS33 & \texttt{J10} (PMOD JA pin 10) & \texttt{uio[7]} & SPI MISO $\rightarrow$ MSPM0 \texttt{PB19} (also v3 Late Guard test pin) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{tiimp}[ELECTRICAL SAFETY: LP-MSPM0G3519 JUMPERS J16 / J17]
+PMOD JA on the AUP-ZU3 is \textbf{3.3\,V LVCMOS33}. On the TI LP-MSPM0G3519 LaunchPad, jumpers \textbf{J16} and \textbf{J17} (I$^2$C pull-ups on \texttt{PA0}/\texttt{PA1}) \textbf{must stay in position 1--2 (3.3\,V)}. Position 2--3 connects 5\,V, which can permanently damage the FPGA bank (TI SLAU947 Table~2-1). Boards must share a common GND. Also note: \textbf{never press PB0 with SW0=0} while the MSPM0 is running, because the Boot ROM drives \texttt{uio[0]} high (UART TX idle) against the MSPM0's \texttt{PA8} TX output for up to 78\,$\mu$s per pass.
+\end{tiimp}

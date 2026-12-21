@@ -1,0 +1,99 @@
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}p{2.9cm}p{2.0cm}rrp{2.7cm}p{1.2cm}p{5.5cm}@{}}
+\caption{Complete Catalog of 80 Assembled Firmware Programs in \texttt{firmware/*.s} (Word Counts Exact via \texttt{test/assembler.py}, Features Across Expanded \texttt{.include}s)} \label{tab:fw-catalog} \\
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{File} & \color{white}\textbf{Role} & \color{white}\textbf{Words} & \color{white}\textbf{WC} & \color{white}\textbf{Blocks / Features} & \color{white}\textbf{Ref Clk} & \color{white}\textbf{Summary} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{@{}l}{\small\textit{Table \ref{tab:fw-catalog} continued: Complete Firmware Catalog}} \\
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{File} & \color{white}\textbf{Role} & \color{white}\textbf{Words} & \color{white}\textbf{WC} & \color{white}\textbf{Blocks / Features} & \color{white}\textbf{Ref Clk} & \color{white}\textbf{Summary} \\
+\midrule
+\endhead
+\midrule\multicolumn{7}{r@{}}{\small\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\multicolumn{7}{@{}p{17.2cm}@{}}{\scriptsize WC = static \texttt{WAIT\_CMP} instruction count (expanded includes). Ref Clk marked \texttt{12 MHz*} denotes default nominal clock when not explicitly stated in the file's opening 4 comment lines. \texttt{MT}=multi-thread (\texttt{TSTART}), \texttt{AT}/\texttt{TS}=timed pins (page 1), \texttt{ESEL}=port page/engine set, \texttt{TX}/\texttt{RX}/\texttt{CRC}=SERDES/CRC, \texttt{CAP}=capture engine, \texttt{FIFO}=hardware FIFO, \texttt{FILT}=glitch filter, \texttt{GUARD}=late guard, \texttt{SR}=shift register. \texttt{mcu\_v3\_peer.s} has 2 \texttt{@late} lines.} \\
+\endlastfoot
+\texttt{adf4351.s} & Peripheral Driver & 42 & 0 & SR & 25 MHz & ADF4351 wideband synthesizer: program the six registers for 2.400 GHz from a 25 MHz \\
+\rowcolor{softBg}\texttt{am2302.s} & Peripheral Driver & 70 & 1 & Core/GPIO & 12 MHz* & AM2302 (DHT22) humidity and temperature sensor, read by the chip as the host: the \\
+\texttt{bridge.s} & Instrument & 81 & 0 & MT, TX, RX, FIFO, SR & 12 MHz* & UART -> SPI bridge across the two threads (a serial-to-SPI adapter). \\
+\rowcolor{softBg}\texttt{can.s} & Bus / Protocol & 508 & 6 & MT, TX, RX, CRC, FIFO & 12 MHz* & CAN 2.0A node (classic CAN, 11-bit identifiers) driven over the UART: it \\
+\texttt{dali.s} & Bus / Protocol & 47 & 4 & Core/GPIO & 12 MHz* & DALI control device (IEC 62386): forward frames to lighting control gear, every \\
+\rowcolor{softBg}\texttt{dcf77.s} & RF / IR / Timing & 129 & 2 & Core/GPIO & 12 MHz* & DCF77 time code: the output of a DCF77 receiver module (high while the carrier is \\
+\texttt{dmx512.s} & Bus / Protocol & 53 & 4 & Core/GPIO & 12 MHz* & DMX512 controller (a lighting console's output): packets of the NULL start code \\
+\rowcolor{softBg}\texttt{draw\_cec.s} & Random Draw & 315 & 10 & Core/GPIO & 12 MHz* & HDMI-CEC device at logical address 4 (playback 1) \\
+\texttt{draw\_em4100.s} & Random Draw & 104 & 0 & TX & 12 MHz* & EM4100 read-only RFID tag: the chip sends a tag's 64-bit frame for ever, as a \\
+\rowcolor{softBg}\texttt{draw\_iec.s} & Random Draw & 273 & 8 & Core/GPIO & 12 MHz* & Commodore serial bus (IEC) controller: the chip is the computer, and device 8 \\
+\texttt{draw\_microwire.s} & Random Draw & 150 & 6 & SR & 12 MHz* & Microwire controller for a 93C46 EEPROM in 16-bit mode (64 words, 6-bit \\
+\rowcolor{softBg}\texttt{draw\_sda2506.s} & Random Draw & 153 & 16 & Core/GPIO & 12 MHz* & Siemens SDA 2506-5 serial EEPROM (128 x 8), the chip as controller \\
+\texttt{draw\_spdif.s} & Random Draw & 141 & 0 & TX & 30.72 MHz & S/PDIF (IEC 60958, consumer) transmitter: 48 kHz, 16-bit stereo, for ever. \\
+\rowcolor{softBg}\texttt{ds1307.s} & Peripheral Driver & 149 & 0 & SR & 12 MHz* & DS1307 real-time clock over I2C: set the date and time (oscillator running), turn on \\
+\texttt{ds18b20.s} & Peripheral Driver & 138 & 8 & Core/GPIO & 12 MHz* & DS18B20 1-Wire thermometer (alone on the bus): convert, wait for the conversion by \\
+\rowcolor{softBg}\texttt{dshot.s} & Bus / Protocol & 50 & 2 & Core/GPIO & 12 MHz* & DShot ESC throttle output (DShot150 by default): 16-bit frames, every edge on the \\
+\texttt{eeprom24.s} & Peripheral Driver & 172 & 0 & SR & 12 MHz* & 24C02 serial EEPROM over I2C: write a page of 8 bytes, poll for the end of the \\
+\rowcolor{softBg}\texttt{eth10\_rx.s} & Bus / Protocol & 64 & 0 & ESEL, RX, CRC & 50 MHz & 10BASE-T receiver, for a 50 MHz clock: 10 Mbit/s is 5 cycles a bit, a half-bit \\
+\texttt{eth\_10baset\_tx.s} & Bus / Protocol & 67 & 1 & TX, CRC & 20 MHz & 10BASE-T transmitter at a 20 MHz clock (one cycle per Manchester half-bit \\
+\rowcolor{softBg}\texttt{flight\_i2c.s} & Flight Recorder & 403 & 0 & MT, TX, CAP, FIFO, SR & 12 MHz* & Bus monitor, I2C, with a flight recorder (flight.inc): as mon\_i2c.s, and the \\
+\texttt{flight\_spi.s} & Flight Recorder & 195 & 0 & MT, TX, CAP, FIFO, SR & 12 MHz* & Bus monitor, SPI, with a flight recorder (flight.inc): as mon\_spi.s, and the \\
+\rowcolor{softBg}\texttt{flight\_uart.s} & Flight Recorder & 229 & 0 & MT, TX, RX, CAP, FIFO & 12 MHz* & Bus monitor, UART, with a flight recorder (flight.inc): as mon\_uart.s, and the \\
+\texttt{hd44780.s} & Peripheral Driver & 131 & 2 & Core/GPIO & 12 MHz* & HD44780 character LCD, 4-bit bus: initialise by instruction and write two lines. \\
+\rowcolor{softBg}\texttt{i2c\_master.s} & Bus / Protocol & 144 & 0 & SR & 12 MHz* & I2C master (open drain, clock stretching aware): one write and/or read \\
+\texttt{i2c\_target.s} & Device Target & 127 & 0 & SR & 12 MHz* & I2C target: the chip plays a 128-byte register device (24C01-style EEPROM) \\
+\rowcolor{softBg}\texttt{i2s\_tx.s} & Bus / Protocol & 89 & 5 & Core/GPIO & 12 MHz* & I2S audio transmitter (the chip as the clock master): 16-bit stereo, a sine on the \\
+\texttt{interpose\_spi.s} & Interposer & 39 & 0 & MT & 12 MHz* & In-line interposer, SPI: sits between a controller and a device, passes the bus \\
+\rowcolor{softBg}\texttt{interpose\_uart.s} & Interposer & 126 & 2 & MT, TX, RX & 12 MHz* & In-line interposer, UART: sits in the wire between two devices and passes both \\
+\texttt{ir\_nec.s} & RF / IR / Timing & 95 & 3 & Core/GPIO & 12 MHz* & NEC infrared remote: the chip drives the IR LED, 38 kHz carrier included \\
+\rowcolor{softBg}\texttt{ir\_rc5.s} & RF / IR / Timing & 103 & 3 & Core/GPIO & 12 MHz* & Philips RC-5 infrared remote: the chip drives the IR LED, 36 kHz carrier \\
+\texttt{ir\_rc6.s} & RF / IR / Timing & 150 & 3 & Core/GPIO & 12 MHz* & Philips RC-6 (mode 0) infrared remote: the chip drives the IR LED, 36 kHz carrier \\
+\rowcolor{softBg}\texttt{jtag.s} & Debug Probe & 126 & 0 & TX, RX, SR & 12 MHz* & JTAG probe (IEEE 1149.1 master) driven over the UART: the host resets the \\
+\texttt{la\_stream.s} & Instrument & 74 & 0 & TX, CAP & 12 MHz* & Logic analyser, streaming: records 8 pins in change mode and sends each word \\
+\rowcolor{softBg}\texttt{lin\_master.s} & Bus / Protocol & 154 & 3 & RX & 12 MHz* & LIN master node: one frame the master publishes (header and response), then one \\
+\texttt{lm75.s} & Peripheral Driver & 176 & 1 & SR & 12 MHz* & LM75B digital thermometer over I2C: set the over-temperature and hysteresis limits, \\
+\rowcolor{softBg}\texttt{logic\_analyzer.s} & Instrument & 88 & 0 & TX, CAP & 12 MHz* & Logic analyser: records 8 pins with the capture engine (isa.md \S6.6), then \\
+\texttt{margin\_i2c.s} & Margin Finder & 195 & 8 & TX & 12 MHz* & Margin finder, I2C: how short an SCL low or high does a device still follow? \\
+\rowcolor{softBg}\texttt{margin\_spi.s} & Margin Finder & 176 & 5 & TX, SR & 12 MHz* & Margin finder, SPI: how fast a clock does a device still follow? Runs two \\
+\texttt{margin\_uart.s} & Margin Finder & 169 & 1 & TX, RX & 12 MHz* & Margin finder, UART: how far off its baud rate does a device still read us? \\
+\rowcolor{softBg}\texttt{max7219.s} & Peripheral Driver & 37 & 0 & SR & 12 MHz* & MAX7219 8-digit LED display driver: set it up and show a date, 08.11.2026. \\
+\texttt{mcu\_protocol\_target.s} & FPGA/MCU Test & 352 & 0 & MT, TX, RX, CAP, FIFO, FILT, SR & 12 MHz* & Protocol-test peer for PMOD JA: the core is the target and an LP-MSPM0G3519 \\
+\rowcolor{softBg}\texttt{mcu\_v3\_peer.s} & FPGA/MCU Test & 278 & 2$^\dagger$ & TX, RX, CRC, GUARD & 12 MHz & v3 board peer for PMOD JA: an LP-MSPM0G3519 (mcu\_ext/protocol\_tests, v3\_test.c) \\
+\texttt{mdio.s} & Bus / Protocol & 102 & 0 & SR & 12 MHz* & MDIO station management (IEEE 802.3 clause 22): read a PHY's identifier registers \\
+\rowcolor{softBg}\texttt{midi\_out.s} & Bus / Protocol & 66 & 4 & Core/GPIO & 12 MHz* & MIDI OUT: plays a short phrase from a table in the program, running status and a \\
+\texttt{mon\_i2c.s} & Bus Monitor & 319 & 0 & MT, TX, FIFO, SR & 12 MHz & Bus monitor, I2C: listens to SDA and SCL without driving them \\
+\rowcolor{softBg}\texttt{mon\_spi.s} & Bus Monitor & 104 & 0 & MT, TX, FIFO, SR & 12 MHz* & Bus monitor, SPI: listens to CS, SCK, MOSI and MISO without driving them. \\
+\texttt{mon\_uart.s} & Bus Monitor & 145 & 0 & MT, TX, RX, FIFO & 12 MHz & Bus monitor, UART: listens to an 8N1 line without driving it \\
+\rowcolor{softBg}\texttt{morse.s} & RF / IR / Timing & 59 & 3 & Core/GPIO & 12 MHz* & Morse code keyer: keys a transmitter (or a buzzer driver) with a message held in \\
+\texttt{nec\_rx.s} & RF / IR / Timing & 101 & 0 & Core/GPIO & 12 MHz* & NEC infrared receiver: decode the output of an IR receiver module (low while the \\
+\rowcolor{softBg}\texttt{nes\_pad.s} & Peripheral Driver & 46 & 5 & SR & 12 MHz* & NES controller reader (the console's side): latch the buttons, clock them out of the \\
+\texttt{nrf24.s} & Peripheral Driver & 132 & 2 & SR & 12 MHz* & nRF24L01+ radio as a transmitter: configure it over SPI, load a payload, pulse CE to \\
+\rowcolor{softBg}\texttt{onewire.s} & Bus / Protocol & 247 & 8 & TX, RX & 12 MHz* & 1-Wire master (Maxim/Dallas) driven over the UART: reset and presence, \\
+\texttt{ow\_presence.s} & Device Target & 26 & 2 & AT, TS, ESEL & 12 MHz* & 1-Wire presence responder (the device side of Maxim's reset and presence), on the v4 \\
+\rowcolor{softBg}\texttt{pinfind.s} & Instrument & 830 & 1 & RX, CAP & 12 MHz* & Pin finder: which of eight unknown wires are a UART, an SWD port or a JTAG port? \\
+\texttt{ps2\_device.s} & Device Target & 230 & 10 & MT, TX, RX, FIFO & 12 MHz* & PS/2 keyboard (device side): the chip stands in for a keyboard \\
+\rowcolor{softBg}\texttt{pt2262.s} & RF / IR / Timing & 65 & 5 & Core/GPIO & 433 MHz & PT2262-style remote control encoder (the 433 MHz OOK remotes of sockets, gates \\
+\texttt{quadrature.s} & Peripheral Driver & 49 & 1 & Core/GPIO & 12 MHz* & Incremental encoder emulator: A and B in quadrature and a gated index pulse Z, \\
+\rowcolor{softBg}\texttt{replay.s} & Instrument & 36 & 2 & Core/GPIO & 12 MHz* & Replay: re-drives a recording from a table in SRAM, edge for edge, on the \\
+\texttt{sbus.s} & Bus / Protocol & 92 & 4 & Core/GPIO & 12 MHz* & S.BUS output (an RC receiver's serial bus to a flight controller): 16 channels of \\
+\rowcolor{softBg}\texttt{sdspi.s} & Peripheral Driver & 199 & 0 & SR & 12 MHz* & SD card in SPI mode: power-up clocks, CMD0, CMD8, ACMD41 until ready, CMD58 (OCR), \\
+\texttt{seg7.s} & Peripheral Driver & 35 & 3 & Core/GPIO & 12 MHz & Seven-segment display: count 0 to 9 on a common-cathode digit, one digit every \\
+\rowcolor{softBg}\texttt{sent.s} & Bus / Protocol & 106 & 3 & Core/GPIO & 12 MHz* & SENT (SAE J2716) sensor transmitter: frames of two 12-bit fast-channel signals, as \\
+\texttt{servo.s} & Peripheral Driver & 50 & 6 & Core/GPIO & 12 MHz* & RC servo driver, two channels: a frame every 20 ms, channel 1's pulse at the start \\
+\rowcolor{softBg}\texttt{spi\_flash.s} & Device Target & 323 & 0 & SR & 12 MHz* & SPI flash: the chip answers an SPI controller as a small 25xx-style serial \\
+\texttt{spi\_master.s} & Bus / Protocol & 57 & 0 & SR & 12 MHz* & SPI master, all four modes, full duplex through the shift register (XFER \\
+\rowcolor{softBg}\texttt{spi\_target.s} & Device Target & 240 & 0 & SR & 12 MHz* & SPI target: the chip plays a 64-register device (sensor or EEPROM style) \\
+\texttt{ssi\_enc.s} & Peripheral Driver & 49 & 1 & Core/GPIO & 12 MHz* & SSI absolute encoder reader: clock a 25-bit Gray-code position (12 bits of turns, \\
+\rowcolor{softBg}\texttt{st7735.s} & Peripheral Driver & 84 & 1 & SR & 12 MHz* & ST7735 TFT display controller over 4-wire SPI: reset, wake, set 16-bit colour, turn \\
+\texttt{stepper.s} & Peripheral Driver & 136 & 9 & Core/GPIO & 12 MHz* & Stepper motor moves through a STEP/DIR driver, with a computed acceleration ramp: \\
+\rowcolor{softBg}\texttt{swd.s} & Debug Probe & 224 & 0 & TX, RX, SR & 12 MHz* & SWD probe (ARM ADIv5 Serial Wire Debug host) driven over the UART: line \\
+\texttt{thread\_demo.s} & Demo / MT & 29 & 1 & MT, TX, RX & 12 MHz & Two deterministic hardware threads sharing the chip: \\
+\rowcolor{softBg}\texttt{tlc5620.s} & Peripheral Driver & 51 & 0 & SR & 12 MHz* & TLC5620 quad 8-bit DAC: load all four input registers, update the outputs together \\
+\texttt{uart\_tx.s} & Bus / Protocol & 29 & 1 & Core/GPIO & 12 MHz* & UART transmitter, 8N1, drift-free: every bit edge is scheduled on an \\
+\rowcolor{softBg}\texttt{usb\_fs\_rx.s} & Bus / Protocol & 56 & 0 & RX, CRC & 48 MHz & USB full-speed packet receiver, for a 48 MHz clock: 12 Mbit/s is 4 cycles a \\
+\texttt{usb\_fs\_tx.s} & Bus / Protocol & 62 & 1 & TX, CRC & 48 MHz & USB full-speed packet transmitter, for a 48 MHz clock: 12 Mbit/s is 4 cycles a \\
+\rowcolor{softBg}\texttt{usb\_ls\_rx.s} & Bus / Protocol & 61 & 0 & RX, CRC & 12 MHz & USB 1.x low-speed packet receiver: RX engine in continuous NRZI mode with \\
+\texttt{usb\_ls\_tx.s} & Bus / Protocol & 66 & 1 & TX, CRC & 12 MHz & USB 1.x low-speed packet transmitter (1.5 Mbit/s at a 12 MHz clock = 8 cycles/bit). \\
+\rowcolor{softBg}\texttt{wiegand.s} & Bus / Protocol & 76 & 3 & Core/GPIO & 12 MHz* & Wiegand 26-bit (H10301): the chip is a card reader sending a card to a panel. \\
+\texttt{ws2801.s} & Peripheral Driver & 48 & 1 & SR & 12 MHz* & WS2801 LED pixel chain: eight pixels of a rainbow, then the clock held low so the \\
+\rowcolor{softBg}\texttt{ws2812.s} & Peripheral Driver & 52 & 1 & TX & 12 MHz & WS2812 ("NeoPixel") LED chain, 800 kHz: the TX engine sends 5-cycle NRZ \\
+\end{longtable}}

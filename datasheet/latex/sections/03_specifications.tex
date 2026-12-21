@@ -1,0 +1,198 @@
+% ============================================================================
+% Section 3: Specifications (Operating Conditions, Electrical, Timing, Envelope)
+% ============================================================================
+\clearpage
+\section{Specifications}
+\label{sec:specs}
+
+\subsection{Recommended Operating Conditions and PVT Sign-Off Corners}
+Table~\ref{tab:pvt} lists the foundry Liberty characterisation corners used for standard-cell and SRAM macro sign-off on IHP SG13CMOS5L, alongside the AUP-ZU3 FPGA operating point. \textbf{Note:} Because no fabricated CMOS5L silicon exists yet, DC I/O pad electrical ratings ($V_{IH}$, $V_{IL}$, $I_{OH}$, $I_{OL}$, ESD HBM/CDM, absolute maximum junction temperature) are governed by the Tiny Tapeout CMOS5L I/O ring and are \textbf{not characterised inside this project}.
+
+\begin{table}[htbp]
+\centering
+\caption{PVT Characterisation Corners, Core Supply Voltages, and Clock Ranges}
+\label{tab:pvt}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}C{1.9cm}C{2.1cm}C{2.4cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Corner / Target} & \color{white}\textbf{Core $V_{DD}$/$V_{DDARRAY}$} & \color{white}\textbf{Temp ($T_J$)} & \color{white}\textbf{Sign-Off Period / $f_{\max}$} & \color{white}\textbf{Notes / Source} \\
+\midrule
+CMOS5L Slow (\texttt{nom\_slow}) & 1.08\,V & $+125^\circ$C & 20.0\,ns / 50.0\,MHz & Std cell + SRAM \texttt{slow\_1p08V\_125C.lib} (worst setup) \\
+\rowcolor{softBg}CMOS5L Typical (\texttt{nom\_typ}) & 1.20\,V & $+25^\circ$C & 20.0\,ns / 50.0\,MHz & Std cell + SRAM \texttt{typ\_1p20V\_25C.lib} \\
+CMOS5L Fast (\texttt{nom\_fast}) & 1.32\,V & $-40^\circ$C (std) / $-55^\circ$C (SRAM) & 20.0\,ns / 50.0\,MHz & Worst hold corner; SRAM \texttt{fast\_1p32V\_m55C.lib} \\
+\rowcolor{softBg}Tiny Tapeout Board I/O & 3.3\,V & Ambient (lab) & $\le$60\,MHz RP2350 (FAQ) & Est.\ $\sim$10\,ns pad+mux round trip; $\sim$66\,MHz out (unmeasured) \\
+AUP-ZU3 FPGA (\texttt{xczu3eg-2}) & 0.85\,V ($V_{CCINT}$) / 3.3\,V (JA) & Extended ($-E$) & 83.333\,ns / 12.0\,MHz & Routed WNS +74.354\,ns (Nov 6) / +40.606\,ns (Dec 19 rebuild) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{IHP SRAM Macro Electrical \& Timing Characteristics}
+\noindent{\footnotesize Macro: \texttt{RM\_IHPSG13\_2P\_512x16\_c2\_bm\_bist}. Each of the four banks instantiates one IHP two-port 512$\times$16 SRAM macro (\texttt{area = 88,481.6\,$\mu$m$^2$}, LEF boundary \texttt{402.61\,$\mu$m $\times$ 219.77\,$\mu$m}). Values below are extracted directly from the project's three Liberty files (\texttt{macro/}\allowbreak\texttt{RM\_IHPSG13\_2P\_512x16\_}\allowbreak\texttt{c2\_bm\_bist/*.lib}).}
+
+\begin{table}[htbp]
+\centering
+\caption{SRAM Macro Electrical, Capacitance, and Timing Parameters (Per Instance; 4 Instances on Die)}
+\label{tab:sram-lib}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{4.7cm}C{2.4cm}C{2.4cm}C{2.4cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Parameter} & \color{white}\textbf{Fast (1.32\,V, $-55^\circ$C)} & \color{white}\textbf{Typ (1.20\,V, $25^\circ$C)} & \color{white}\textbf{Slow (1.08\,V, $125^\circ$C)} & \color{white}\textbf{Unit / Notes} \\
+\midrule
+Clock-to-Q (\texttt{A\_DOUT}/\texttt{B\_DOUT} rise) & 2.323 -- 2.449 & 3.791 -- 3.990 & 6.358 -- 6.667 & ns (load 0.0008--0.064\,pF) \\
+\rowcolor{softBg}Min Clock Pulse Width (\texttt{A\_CLK}) & 0.120 & 0.210 & 0.400 & ns (scalar constraint) \\
+Address Setup/Hold (\texttt{A\_ADDR} rise) & $-0.538$ -- $+0.068$ & $-0.819$ -- $-0.003$ & $-1.268$ -- $-0.198$ & ns (table sweep) \\
+\rowcolor{softBg}\texttt{A\_MEN} Constraint Range (rise) & $-0.167$ -- $+0.447$ & $-0.202$ -- $+0.607$ & $-0.210$ -- $+0.853$ & ns \\
+\texttt{B\_DIN} Constraint Range (rise) & $-0.280$ -- $+0.089$ & $-0.499$ -- $+0.018$ & $-0.865$ -- $-0.161$ & ns \\
+\rowcolor{softBg}Max Input Slew (table upper bound) & 0.3800 & 0.4760 & 0.5952 & ns (drives repeater cap) \\
+Output Load Range (\texttt{SRAM\_load}) & 0.0008 -- 0.0640 & 0.0008 -- 0.0640 & 0.0008 -- 0.0640 & pF \\
+\rowcolor{softBg}Pin Cap: \texttt{A\_CLK} / \texttt{A\_MEN} / \texttt{A\_DLY} & 3.89 / 3.26 / 4.22 & 3.80 / 3.10 / 4.01 & 3.79 / 3.00 / 3.88 & fF \\
+Pin Cap: \texttt{A\_ADDR[0]} / \texttt{B\_DIN[0]} & 5.63 / 4.69 & 5.69 / 4.62 & 5.87 / 4.60 & fF \\
+\rowcolor{softBg}Macro Leakage Power (per bank) & 451.7 & 159.5 & 953.2 & nW (Liberty cell table) \\
+Macro Area (single / 4$\times$ total) & \multicolumn{3}{c}{88,481.6\,$\mu$m$^2$ / 353,926.4\,$\mu$m$^2$ (402.61 $\times$ 219.77\,$\mu$m each)} & \texttt{A\_DLY}, \texttt{B\_DLY} tied \texttt{1'b1} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Power Dissipation}
+Table~\ref{tab:power} gives (a) workload-specific gate-level VCD power estimates from the earlier v2.2 6$\times$4 routed netlist (CI \texttt{40079395684}, 2,080 steady-state cycles, all 54,758 pins annotated, OpenSTA, no glitches modelled), and (b) full-chip typical power reported by LibreLane on the v4 8$\times$4 signed-off layouts (50\,MHz, 1.20\,V, 25$^\circ$C). Note that dynamic power scales linearly with clock frequency; there is \textbf{no clock gating} on the core flip-flops.
+
+\begin{table}[htbp]
+\centering
+\caption{Estimated Power Dissipation: (A) v2.2 Per-Workload Breakdown @ 12.5\,MHz; (B) v4 8$\times$4 Sign-Off Layouts @ 50\,MHz}
+\label{tab:power}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{4.1cm}C{1.4cm}C{1.6cm}C{1.5cm}C{1.5cm}C{1.5cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Workload / Layout Variant} & \color{white}\textbf{Clock} & \color{white}\textbf{Total Power} & \color{white}\textbf{Flops} & \color{white}\textbf{Clock Tree} & \color{white}\textbf{SRAM} & \color{white}\textbf{Logic / Notes} \\
+\midrule
+v2.2 \texttt{uart\_tx.s} (sending) & 12.5\,MHz & 1.77\,mW & 1.07\,mW & 0.42\,mW & 0.24\,mW & 0.03\,mW (leakage 31\,$\mu$W) \\
+\rowcolor{softBg}v2.2 \texttt{thread\_demo.s} (2 threads) & 12.5\,MHz & 2.14\,mW & 1.08\,mW & 0.42\,mW & 0.24\,mW & 0.39\,mW (leakage 31\,$\mu$W) \\
+v2.2 Tight \texttt{JMP} self-loop & 12.5\,MHz & 1.89\,mW & 1.07\,mW & 0.42\,mW & 0.24\,mW & 0.16\,mW (leakage 31\,$\mu$W) \\
+\midrule
+\rowcolor{softBg}v4 20\,Nov (CI \texttt{44804435137}) & 50.0\,MHz & \textbf{22.7\,mW} & \multicolumn{4}{l}{Std-cell area 420,983\,$\mu$m$^2$; 5,434 hold cells (OpenSTA typ 1.20\,V 25$^\circ$C)} \\
+v4 \textbf{A3} (current \texttt{config.json}) & 50.0\,MHz & \textbf{22.5\,mW} & \multicolumn{4}{l}{Std-cell area 415,046\,$\mu$m$^2$; 5,116 hold cells; 0 slew warnings} \\
+\rowcolor{softBg}v4 B3 (0.10\,ns hold unc., proposed) & 50.0\,MHz & 21.8\,mW & \multicolumn{4}{l}{Std-cell area 376,062\,$\mu$m$^2$; 2,857 hold cells ($-$4\% power)} \\
+v4 F2 (B3 + 600\,$\mu$m placer rep.) & 50.0\,MHz & 21.5\,mW & \multicolumn{4}{l}{Std-cell area 367,792\,$\mu$m$^2$; 1,186 repeaters ($-$5\% power)} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{AC Switching \& Cycle-Latency Characteristics}
+All internal timing in \texttt{msfcore} is strictly synchronous and defined in exact core clock cycles ($T_{\text{clk}} = 1/f_{\text{clk}}$). Table~\ref{tab:ac-timing} translates exact cycle counts across the four standard reference clocks used by the project's firmware and hardware runs.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Core Latency, Horizon, and Switching Parameters (Cycles and Absolute Time Across Reference Clocks)}
+\label{tab:ac-timing}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{4.9cm}C{2.4cm}C{1.9cm}C{1.9cm}C{1.9cm}C{1.9cm}@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Parameter} & \color{white}\textbf{Formula (Cycles)} & \color{white}\textbf{@ 12\,MHz} & \color{white}\textbf{@ 20\,MHz} & \color{white}\textbf{@ 48\,MHz} & \color{white}\textbf{@ 50\,MHz} \\
+\midrule
+Clock Period ($T_{\text{clk}}$) & 1 & 83.33\,ns & 50.00\,ns & 20.83\,ns & 20.00\,ns \\
+\rowcolor{softBg}Reset Hold Low (\texttt{rst\_n}) min & $\ge$3 & $\ge$250\,ns & $\ge$150\,ns & $\ge$62.5\,ns & $\ge$60\,ns \\
+\texttt{rst\_n} Rise $\rightarrow$ Core Cycle 0 & 3rd rising edge & 250\,ns & 150\,ns & 62.5\,ns & 60\,ns \\
+\rowcolor{softBg}Direct Boot (\texttt{ui\_in[0]=1}) $\rightarrow$ PC=128 & 8 (from cycle 0) & 667\,ns & 400\,ns & 167\,ns & 160\,ns \\
+Input Pad Change $\rightarrow$ Visible to Core & 2 (no filter) & 166.7\,ns & 100.0\,ns & 41.7\,ns & 40.0\,ns \\
+\rowcolor{softBg}Input Pad Change $\rightarrow$ Visible (Filter $L$) & $2 + L$ ($L \in [1..15]$) & 250--1417\,ns & 150--850\,ns & 62.5--354\,ns & 60--340\,ns \\
+Pin Write Issued $\rightarrow$ Pad Change & 1 & 83.3\,ns & 50.0\,ns & 20.8\,ns & 20.0\,ns \\
+\rowcolor{softBg}Wait Release $\rightarrow$ Pad (\texttt{PIN\_W}/\texttt{OE} at $+n$) & $3 + n$ & $(3+n)\times83.3$\,ns & $(3+n)\times50$\,ns & $(3+n)\times20.8$\,ns & $(3+n)\times20$\,ns \\
+Wait Release $\rightarrow$ Pad (\texttt{XFER}/\texttt{SHIFT\_OUT} at $+n$) & $4 + n$ & $(4+n)\times83.3$\,ns & $(4+n)\times50$\,ns & $(4+n)\times20.8$\,ns & $(4+n)\times20$\,ns \\
+\rowcolor{softBg}External-Clk TX Edge $\rightarrow$ Pad (\texttt{TX\_EXT}) & 3 & 250\,ns & 150\,ns & 62.5\,ns & 60\,ns \\
+Max \texttt{WAIT\_CMP} / \texttt{AT} Look-Ahead & 65,280 & 5.44\,ms & 3.26\,ms & 1.36\,ms & 1.31\,ms \\
+\rowcolor{softBg}Late Target Detection Window & 0--255 behind (\texttt{WAIT\_CMP}) & 21.3\,$\mu$s & 12.8\,$\mu$s & 5.3\,$\mu$s & 5.1\,$\mu$s \\
+16-bit \texttt{CNT} / \texttt{TMO=0xFFFF} Wrap & 65,536 & 5.46\,ms & 3.28\,ms & 1.37\,ms & 1.31\,ms \\
+\rowcolor{softBg}32-bit \texttt{CNT\_H:CNT} Full Wrap & $2^{32}$ & 357.9\,s & 214.7\,s & 89.5\,s & 85.9\,s \\
+Single-Thread Peak Throughput & 1 instr/cyc & 12.0\,MIPS & 20.0\,MIPS & 48.0\,MIPS & 50.0\,MIPS \\
+\rowcolor{softBg}4-Thread Per-Thread Throughput & 0.25 instr/cyc & 3.0\,MIPS/thr & 5.0\,MIPS/thr & 12.0\,MIPS/thr & 12.5\,MIPS/thr \\
+Fixed Boot ROM UART Rate (div 104) & $f_{\text{clk}}/104$ & 115.4\,kbaud & 192.3\,kbaud & 461.5\,kbaud & 480.8\,kbaud \\
+\rowcolor{softBg}Slowest Engine NRZ Rate (div 65535) & $f_{\text{clk}}/65535$ & 183\,baud & 305\,baud & 732\,baud & 763\,baud \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Measured Protocol Performance Envelope}
+Every speed limit in Table~\ref{tab:envelope} is expressed in clock cycles and backed by a named cocotb test in the repository (\texttt{docs/envelope.md}). Values at 50\,MHz assume ideal pads; CMOS5L pad speed is not yet measured on silicon.
+
+\begin{table}[htbp]
+\centering
+\caption{Measured Protocol Envelope by Class (Zero-Delay RTL Simulation Unless Noted)}
+\label{tab:envelope}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{3.0cm}L{3.1cm}X C{1.95cm}L{2.6cm}@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Protocol Class} & \color{white}\textbf{Example / Mode} & \color{white}\textbf{Measured Limit (Cycles)} & \color{white}\textbf{Limiting Factor} & \color{white}\textbf{Rate @ 50\,MHz} & \color{white}\textbf{Test Module} \\
+\midrule
+Async Serial (Eng.) & UART RX ($\pm$2\%, $\pm$1.5\,cyc jit) & div 4--40 verified & 16-bit div, 2-FF sync & 12.5\,Mbaud (@4) & \texttt{test\_peripherals} \\
+\rowcolor{softBg}Sync Master (FW) & \texttt{spi\_master.s} / \texttt{msfc} & 12 cyc/bit (FW); 32 (msfc) & Loop instr / checker & 4.2 / 1.56\,Mbps & \texttt{test\_firmware}, \texttt{msfc} \\
+Sync Slave (FW) & \texttt{spi\_target.s} (no dummy) & 16 cyc/SCK (14 fails) & Reg guess + turnaround & 3.1\,Mbps & \texttt{test\_targets} \\
+\rowcolor{softBg}Sync Slave (FW) & \texttt{spi\_flash.s} (25xx NOR) & 28 cyc/SCK (26 fails) & \texttt{READ} dispatch + CS tmo & 1.79\,Mbps & \texttt{test\_targets} \\
+Sync Slave (ExtClk) & \texttt{RX\_EXT} / \texttt{TX\_EXT} (v4) & RX: \textbf{2 cyc}; TX: \textbf{6} (8 margin) & Sync + 3-cyc TX-to-pad & \textbf{25 / 8.3\,Mbps} & \texttt{test\_engine\_options} \\
+\rowcolor{softBg}Self-Clocked (PLL) & 10BASE-T RX (Mode 3 fine) & 5 cyc/bit ($\ge$4 math); 13.5\,ns jit & Half-cyc edge + 31-lock & 10.0\,Mbps & \texttt{test\_eth10\_rx} \\
+NRZI + Stuffing & USB Full Speed (TX \& RX) & 4 cyc/bit (at 48\,MHz) & Divider + de-stuffing & 12.0\,Mbps (@48) & \texttt{test\_usb\_fs} \\
+\rowcolor{softBg}HDLC / CAN Stuff & \texttt{TX\_OPT}/\texttt{RX\_OPT} (v4) & Verified at 7 cyc/bit & Limit unmeasured & $\ge$7.1\,Mbps & \texttt{test\_engine\_options} \\
+Timed Edge / Pulse & \texttt{AT} slot (1--4 threads) & \textbf{1-cyc res, 0 jitter} & 1 slot/thread & 20\,ns grid & \texttt{test\_timed\_pins} \\
+\rowcolor{softBg}Reactive Device & I$^2$C Target (EEPROM) & 100\,kHz; 400\,kHz w/ stretch & 4--13 cyc FW path & --- & \texttt{test\_targets} \\
+Bus Monitor & \texttt{mon\_i2c} / \texttt{mon\_spi} & I$^2$C low$\ge$16, bit$\ge$72; SPI 28/36 & 2-thr slot cost, FIFO & --- & \texttt{test\_monitors} \\
+\rowcolor{softBg}In-Line Interposer & \texttt{interpose\_spi} (half-per) & 35 (MISO), 12 (MOSI), 22 (flip) & Round-trip sync & --- & \texttt{test\_interpose} \\
+Long Gap / Delay & \texttt{WAIT\_CMP} / \texttt{CNT\_H} & 65,280 cyc / $2^{32}$ in FW & 16-bit \texttt{CNT} & 1.31\,ms / 85.9\,s & \texttt{test\_timed\_pins} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  width=12.6cm, height=5.4cm,
+  bar width=7.5pt,
+  xlabel={\footnotesize Logical Throughput at 50\,MHz Sign-Off Clock (Mbit/s; USB FS at 48\,MHz)},
+  symbolic y coords={
+    {SPI Flash (FW, 28 cyc)},
+    {SPI Target (FW, 16 cyc)},
+    {SPI Master (FW, 12 cyc)},
+    {Ext-Clk SPI TX (margin 8 cyc)},
+    {Ext-Clk SPI TX (min 6 cyc)},
+    {10BASE-T RX (Mode 3 Fine, 5 cyc)},
+    {USB FS TX/RX (48 MHz, 4 cyc)},
+    {UART RX Engine (div 4)},
+    {Ext-Clk SPI RX (min 2 cyc)}
+  },
+  ytick=data,
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\scriptsize},
+  xmin=0, xmax=29,
+  nodes near coords,
+  nodes near coords style={font=\tiny\bfseries\color{neoSlate},anchor=west},
+  axis lines*=left,
+  xmajorgrids=true,
+  grid style={dashed,borderGray},
+  enlarge y limits=0.10,
+]
+\addplot[fill=neoTeal,draw=neoSlate,line width=0.4pt] coordinates {
+  (1.79,{SPI Flash (FW, 28 cyc)})
+  (3.13,{SPI Target (FW, 16 cyc)})
+  (4.17,{SPI Master (FW, 12 cyc)})
+  (6.25,{Ext-Clk SPI TX (margin 8 cyc)})
+  (8.33,{Ext-Clk SPI TX (min 6 cyc)})
+  (10.0,{10BASE-T RX (Mode 3 Fine, 5 cyc)})
+  (12.0,{USB FS TX/RX (48 MHz, 4 cyc)})
+  (12.5,{UART RX Engine (div 4)})
+  (25.0,{Ext-Clk SPI RX (min 2 cyc)})
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Measured Logical Protocol Speed Envelope (Zero-Delay RTL Simulation Converted to 50\,MHz; Pad Bandwidth Uncharacterised). Note the $8\times$ receive speedup and $2.7\times$ transmit speedup gained by v4's external-clock mode over pure firmware bit-banging.}
+\label{fig:envelope-chart}
+\end{figure}
+
+\subsection{Explicit Non-Capabilities}
+For system-level feasibility screening, \texttt{msfcore} explicitly \textbf{cannot} provide:
+\begin{itemize}
+  \item Analog signalling levels (USB differential 3.3\,V/D+D$-$ pull-ups, 10BASE-T transformer magnetics, CAN transceivers require external parts).
+  \item Sub-cycle serialisation or internal PLL (logical ceiling = 1 bit/clock = 50\,Mbps @ 50\,MHz; real ceiling bounded by CMOS5L pads).
+  \item More than 8 bidirectional pins (engines reach all 24 pins, but whole-port CPU ops \texttt{PIN\_W}/\texttt{PIN\_R}/\texttt{OE\_*} remain on \texttt{uio[7:0]}).
+  \item Programs plus data exceeding 2,048 16-bit words (4\,KB total), more than 4 threads, or more than 2 independent engine sets.
+  \item Hardware floating-point, integer multiply/divide, interrupts, or cache/virtual memory (by deliberate design for timing determinism).
+\end{itemize}

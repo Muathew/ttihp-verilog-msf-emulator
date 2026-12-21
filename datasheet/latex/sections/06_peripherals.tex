@@ -1,0 +1,370 @@
+% ============================================================================
+% Section 6: Peripheral & Register Reference (TI Bitfield Style)
+% ============================================================================
+\clearpage
+\section{Peripheral and Register Reference}
+\label{sec:periph}
+
+Every configurable peripheral register and port is documented below with exact bitfield layout, access type, reset value, and edge-case semantics verified directly against \texttt{src/tt\_um\_msf\_ctrl.v}, \texttt{serdes.v}, \texttt{crc.v}, \texttt{cap.v}, and \texttt{filt.v}.
+
+\subsection{Core Status Register (\texttt{STAT})}
+\reghead{STAT ra}{EXT sub=11 (Engine bits follow \texttt{ESEL[0]})}{\bRO}{0x0000}
+\regfig{
+  \bitboxcol{15}{1}{ERR}{R}{0}{tiRedSoft}
+  \bitboxcol{14}{1}{LATE}{R}{0}{warnBg}
+  \bitboxcol{13}{1}{TID1}{R}{0}{purpleBg}
+  \bitboxcol{12}{1}{T3R}{R}{0}{softBg}
+  \bitboxcol{11}{1}{T2R}{R}{0}{softBg}
+  \bitboxcol{10}{1}{CAPD}{R}{0}{softBg}
+  \bitboxcol{9}{1}{CAPR}{R}{0}{softBg}
+  \bitboxcol{8}{1}{FFUL}{R}{0}{neoTealSoft}
+  \bitboxcol{7}{1}{FAV}{R}{0}{neoTealSoft}
+  \bitboxcol{6}{1}{TID0}{R}{0}{purpleBg}
+  \bitboxcol{5}{1}{T1R}{R}{0}{softBg}
+  \bitboxcol{4}{1}{CRCB}{R}{0}{passBg}
+  \bitboxcol{3}{1}{RXO}{R}{0}{passBg}
+  \bitboxcol{2}{1}{RXA}{R}{0}{passBg}
+  \bitboxcol{1}{1}{TXB}{R}{0}{passBg}
+  \bitboxcol{0}{1}{TXF}{R}{0}{passBg}
+}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}C{0.9cm}L{2.2cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Bit} & \color{white}\textbf{Name} & \color{white}\textbf{Description} \\
+\midrule
+15 & \texttt{ERR} (\texttt{ST\_ERR}) & v4: OR of \texttt{\{E\_UNDER, E\_STUFF, E\_FRAME\}} for the executing thread's engine set (\texttt{ESEL[0]}). \texttt{RXO} stays separate at bit 3. \\
+\rowcolor{softBg}14 & \texttt{LATE} & Sticky \texttt{LATE} flag of the executing thread (set by late \texttt{WAIT\_CMP} or refused \texttt{AT} write; cleared by \texttt{LATE\_CLR} or \texttt{TSTART}). \\
+13, 6 & \texttt{TID1}, \texttt{TID0} & Executing thread ID (\texttt{\{bit13, bit6\}} = 0--3). \\
+\rowcolor{softBg}12,11,5 & \texttt{T3R,T2R,T1R} & Running flags for threads T3, T2, and T1 (T0 is always 1). \\
+10, 9 & \texttt{CAPD}, \texttt{CAPR} & Capture engine done (\texttt{CAP\_STAT[13]}) and recording (\texttt{CAP\_STAT[15]}). \\
+\rowcolor{softBg}8, 7 & \texttt{FFUL}, \texttt{FAV} & Hardware FIFO full and not-empty flags. \\
+4 & \texttt{CRCB} & CRC unit busy (for thread's engine set \texttt{ESEL[0]}). \\
+\rowcolor{softBg}3, 2 & \texttt{RXO}, \texttt{RXA} & RX overrun (sticky until \texttt{RX\_CFG} write) and RX word available (for thread's set). \\
+1, 0 & \texttt{TXB}, \texttt{TXF} & TX busy (active symbol or buffered word) and TX buffer full (for thread's set). \\
+\bottomrule
+\end{tabularx}}
+\label{tab:stat-reg}
+
+\subsection{TX SERDES Engine (2 Sets: \texttt{u\_serdes}, \texttt{u\_serdes1})}
+Each engine set includes a double-buffered TX serialiser (one word shifting, one in \texttt{tx\_buf}: back-to-back pushes produce gapless streams). Writing \texttt{TX\_CFG} resets the engine buffer/shifter/timer, sets \texttt{tx\_line $\leftarrow$ idle}, and clears \texttt{E\_UNDER}, while \textbf{preserving \texttt{TX\_OPT} and \texttt{TX\_EXT}}.
+
+\reghead{TX\_CFG rb}{EXT sub=12 (per set \texttt{ESEL[0]})}{\bWO}{0x0000}
+\regfig{
+  \bitboxcol{15}{1}{UO}{W}{0}{tiRedSoft}
+  \bitboxcol{14}{1}{REL}{W}{0}{neoTealSoft}
+  \bitboxcol{13}{1}{EN}{W}{0}{passBg}
+  \bitboxcol{12}{1}{IDLE}{W}{0}{softBg}
+  \bitboxcol{11}{4}{\texttt{width-1} (1..16b)}{W}{0}{softBg}
+  \bitboxcol{7}{1}{LSB}{W}{0}{softBg}
+  \bitboxcol{6}{1}{STF}{W}{0}{warnBg}
+  \bitboxcol{5}{2}{MODE}{W}{0}{purpleBg}
+  \bitboxcol{3}{1}{DIF}{W}{0}{neoTealSoft}
+  \bitboxcol{2}{3}{PIN (0..7)}{W}{0}{softBg}
+}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}C{1.0cm}L{2.3cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Bits} & \color{white}\textbf{Field} & \color{white}\textbf{Description} \\
+\midrule
+15 & \texttt{UO} (\texttt{TX\_UO}) & v4: Drive \texttt{uo\_out} pins instead of \texttt{uio\_out}. (\texttt{uo} has no \texttt{OE}; Late Guard does not reach \texttt{uo}.) \\
+\rowcolor{softBg}14 & \texttt{REL} (\texttt{TX\_RELEASE}) & Release mode: override pins only while \texttt{tx\_act=1} (symbol on line). Exact boundary handover to \texttt{OUT}/\texttt{UO} (used for USB EOP/SE0 \& 10BASE-T TP\_IDL). \\
+13 & \texttt{EN} (\texttt{TX\_EN}) & Enable TX engine. When idle without \texttt{REL}, drives \texttt{tx\_line} (holds last level on underrun). \\
+\rowcolor{softBg}12 & \texttt{IDLE} (\texttt{TX\_IDLE1}) & Line level after \texttt{TX\_CFG} write and initial NRZI reference. \\
+11:8 & \texttt{width-1} & Word width per \texttt{TX\_PUSH}: 1 to 16 bits (\texttt{value + 1}). \\
+\rowcolor{softBg}7 & \texttt{LSB} (\texttt{TX\_LSB}) & 1 = LSB-first; 0 = MSB-first. \\
+6 & \texttt{STF} (\texttt{TX\_STUFF}) & Classic bit stuffing (insert 0 after six 1s; overridden in count by \texttt{TX\_OPT[3:0]} if non-zero). \\
+\rowcolor{softBg}5:4 & \texttt{MODE} & \texttt{00}: NRZ $\cdot$ \texttt{01}: NRZI (0 = toggle, USB) $\cdot$ \texttt{10}: Manchester (IEEE~802.3: 1 = low$\rightarrow$high; \texttt{TX\_DIV} = half-bit) $\cdot$ \texttt{11}: NRZ. \\
+3 & \texttt{DIF} (\texttt{TX\_DIFF}) & Differential pair: also drive \texttt{(PIN+1) mod 8} with complement. \\
+\rowcolor{softBg}2:0 & \texttt{PIN} & Base output pin index (0--7 on \texttt{uio}, or \texttt{uo} if bit 15 = 1). \\
+\bottomrule
+\end{tabularx}}
+
+\reghead{TX\_DIV rb}{EXT sub=13 (per set)}{\bWO}{0x0001}
+\noindent{\footnotesize 16-bit symbol period in core clock cycles (\texttt{0} treated as \texttt{1}). In Manchester mode, \texttt{TX\_DIV} is one \emph{half-bit} period (e.g.\ \texttt{TX\_DIV=1} at 20\,MHz yields 10\,Mbit/s 10BASE-T). Ignored when \texttt{TX\_EXT[5]=1}.}
+
+\reghead{TX\_OPT rb / TX\_OPT\_RD ra}{Page 2, Port 0 (\texttt{ESEL \#4/\#5})}{\bRW}{0x0000}
+\regfig{
+  \bitboxcol{15}{10}{Reserved (0)}{RW}{0}{softBg}
+  \bitboxcol{5}{1}{STRM}{RW}{0}{tiRedSoft}
+  \bitboxcol{4}{1}{KIND}{RW}{0}{warnBg}
+  \bitboxcol{3}{4}{\texttt{stf\_n} (1..15; 0=def)}{RW}{0}{neoTealSoft}
+}
+\noindent{\footnotesize \texttt{stf\_n} (3:0): general stuffing run length (1--15; \texttt{0} uses classic rule $n=6$ if \texttt{TX\_CFG[6]=1}). \texttt{KIND} (4): \texttt{0} = insert 0 after $n$ ones (HDLC $n=5$, USB $n=6$); \texttt{1} = insert opposite bit after $n$ equal bits, counting inserted bit as start of next run (CAN $n=5$). Runs span words! \texttt{STRM} (5, \texttt{OPT\_STREAM}): assert sticky \texttt{E\_UNDER} if a word finishes with no next word buffered (clear \texttt{STRM} on the final push of a message). Note Errata~\ref{sec:errata-serdes} E1/E2/E4.}
+
+\reghead{TX\_EXT rb / TX\_EXT\_RD ra}{Page 2, Port 3 (\texttt{ESEL \#4/\#5})}{\bRW}{0x0000}
+\regfig{
+  \bitboxcol{15}{2}{Res}{RW}{0}{softBg}
+  \bitboxcol{13}{1}{GEN}{RW}{0}{passBg}
+  \bitboxcol{12}{1}{GPOL}{RW}{0}{passBg}
+  \bitboxcol{11}{1}{GBK}{RW}{0}{softBg}
+  \bitboxcol{10}{3}{GPIN}{RW}{0}{softBg}
+  \bitboxcol{7}{1}{Res}{RW}{0}{softBg}
+  \bitboxcol{6}{1}{PRE}{RW}{0}{tiRedSoft}
+  \bitboxcol{5}{1}{EN}{RW}{0}{passBg}
+  \bitboxcol{4}{1}{FALL}{RW}{0}{warnBg}
+  \bitboxcol{3}{1}{CBK}{RW}{0}{softBg}
+  \bitboxcol{2}{3}{CPIN}{RW}{0}{softBg}
+}
+\noindent{\footnotesize External-clock NRZ transmit: shifts on edges of clock pin (\texttt{CBK}: 0=\texttt{uio}, 1=\texttt{ui}; \texttt{CPIN}: 0--7; \texttt{FALL}: 0=rising, 1=falling) while gate active (\texttt{GEN=0}: always active; \texttt{GEN=1}: active when gate pin == \texttt{GPOL}). \texttt{PRE} (6, \textbf{TX only}): present first bit immediately when gate asserts (SPI CPHA=0 modes 0/3). Bit hits pad \textbf{3 cycles} after edge (\S\ref{sec:specs}: works from 6 cyc/bit, 8 recommended with margin). Gate deassertion clears shifter, retains buffered word; with \texttt{TX\_CFG[14]} (\texttt{REL}), tri-states/releases MISO while gate inactive.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.72cm,y=0.58cm]
+  \node[font=\tiny\bfseries\color{neoSlateMid},anchor=east] at (-0.2,4.1) {Data (\texttt{1 0 1 1 0})};
+  \foreach \i/\b in {0/1,1/0,2/1,3/1,4/0} {
+    \draw[dashed,borderGray] (\i*2,0) -- (\i*2,4.4);
+    \node[font=\scriptsize\bfseries\color{neoSlate}] at (\i*2+1,4.1) {\b};
+  }
+  \draw[dashed,borderGray] (10,0) -- (10,4.4);
+  % NRZ
+  \node[font=\scriptsize\bfseries\color{neoTeal},anchor=east] at (-0.2,3.1) {Mode 0: NRZ};
+  \draw[neoTeal,line width=1.1pt] (0,3.4) -- (2,3.4) -- (2,2.8) -- (4,2.8) -- (4,3.4) -- (8,3.4) -- (8,2.8) -- (10,2.8);
+  % NRZI (init 1, 0 = toggle)
+  \node[font=\scriptsize\bfseries\color{purpleAccent},anchor=east] at (-0.2,1.9) {Mode 1: NRZI};
+  \draw[purpleAccent,line width=1.1pt] (-0.1,2.2) -- (0,2.2) -- (2,2.2) -- (2,1.6) -- (8,1.6) -- (8,2.2) -- (10,2.2);
+  \node[font=\tiny\color{textMuted}] at (3,1.35) {0=toggle};
+  % Manchester IEEE 802.3 (1 = low->high, 0 = high->low)
+  \node[font=\scriptsize\bfseries\color{tiRed},anchor=east] at (-0.2,0.6) {Mode 2: Manch.};
+  \draw[tiRed,line width=1.1pt] (0,0.3) -- (1,0.3) -- (1,0.9) -- (2,0.9) -- (2,0.9) -- (3,0.9) -- (3,0.3) -- (4,0.3) -- (4,0.3) -- (5,0.3) -- (5,0.9) -- (6,0.9) -- (6,0.3) -- (7,0.3) -- (7,0.9) -- (8,0.9) -- (8,0.9) -- (9,0.9) -- (9,0.3) -- (10,0.3);
+  \node[font=\tiny\color{textMuted}] at (5,-0.25) {IEEE 802.3 convention: \textbf{1} = low$\rightarrow$high at bit centre; \textbf{0} = high$\rightarrow$low (\texttt{TX\_DIV} = half-bit)};
+\end{tikzpicture}
+\caption{SERDES TX/RX Line-Coding Waveforms for Bit Sequence \texttt{10110} (NRZI Shown with Idle/Ref = 1).}
+\label{fig:line-codes}
+\end{figure}
+
+\subsection{RX SERDES Engine (2 Sets: \texttt{u\_serdes}, \texttt{u\_serdes1})}
+Single-word receive buffer (\texttt{rx\_avail}); a new word arriving while full (without simultaneous \texttt{rx\_pop}) sets sticky \texttt{rx\_overrun}. Writing \texttt{RX\_CFG} resets all RX state including \texttt{E\_FRAME}/\texttt{E\_STUFF} and seeds \texttt{rx\_ref}/\texttt{rx\_prev} from the selected pin.
+
+\reghead{RX\_CFG rb}{EXT sub=16 (per set \texttt{ESEL[0]})}{\bWO}{0x0000}
+\regfig{
+  \bitboxcol{15}{1}{Res}{W}{0}{softBg}
+  \bitboxcol{14}{1}{RSY}{W}{0}{neoTealSoft}
+  \bitboxcol{13}{1}{EN}{W}{0}{passBg}
+  \bitboxcol{12}{1}{CHR}{W}{0}{softBg}
+  \bitboxcol{11}{4}{\texttt{width-1} (1..16b)}{W}{0}{softBg}
+  \bitboxcol{7}{1}{LSB}{W}{0}{softBg}
+  \bitboxcol{6}{1}{DST}{W}{0}{warnBg}
+  \bitboxcol{5}{2}{MODE}{W}{0}{purpleBg}
+  \bitboxcol{3}{1}{UI}{W}{0}{tiRedSoft}
+  \bitboxcol{2}{3}{PIN (0..7)}{W}{0}{softBg}
+}
+\noindent{\scriptsize
+\begin{tabularx}{\textwidth}{@{}C{1.0cm}L{2.3cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Bits} & \color{white}\textbf{Field} & \color{white}\textbf{Description} \\
+\midrule
+14 & \texttt{RSY} (\texttt{RX\_RESYNC}) & Re-centre sampling phase to \texttt{RX\_DIV/2} on every input transition (NRZ/NRZI modes 0/1). \\
+\rowcolor{softBg}13 & \texttt{EN} (\texttt{RX\_EN}) & Enable RX engine. \\
+12 & \texttt{CHR} (\texttt{RX\_CHAR}) & 0 = continuous (start on any edge); 1 = async character (falling edge = start bit, sample \texttt{width} bits, re-arm). \\
+\rowcolor{softBg}11:8 & \texttt{width-1} & Word width per \texttt{RX\_POP} (1--16 bits). \\
+7, 6 & \texttt{LSB}, \texttt{DST} & 1 = LSB-first; \texttt{DST} = classic de-stuffing after six 1s (overridden in count by \texttt{RX\_OPT[3:0]}). \\
+\rowcolor{softBg}5:4 & \texttt{MODE} & \texttt{00}: NRZ $\cdot$ \texttt{01}: NRZI (no edge = 1) $\cdot$ \texttt{10}: Manchester blanking (\texttt{RX\_DIV}=half-bit) $\cdot$ \texttt{11}: \textbf{Phase-tracking Manchester PLL} (\texttt{RX\_DIV} = $\lfloor 65536 \cdot f_{\text{bit}}/f_{\text{clk}}\rfloor$). \\
+3 & \texttt{UI} (\texttt{RX\_UI}) & v4: Read \texttt{ui\_in} instead of \texttt{uio\_f} (no glitch filter on \texttt{ui}). \\
+\rowcolor{softBg}2:0 & \texttt{PIN} & Input pin index (0--7). \\
+\bottomrule
+\end{tabularx}}
+
+\reghead{RX\_DIV rb}{EXT sub=17 (per set)}{\bWO}{0x0001}
+\noindent{\footnotesize Modes 0/1: bit period in cycles. Mode 2 (Manchester): half-bit period in cycles (1.5 half-bit blanking, 0.5 half-bit centre window). Mode 3 (PLL): phase increment per cycle $= 65536 \times f_{\text{bit}} / f_{\text{clk}}$ (e.g.\ 10\,Mbps @ 50\,MHz $\Rightarrow$ 5 cyc/bit $\Rightarrow$ \texttt{13107}). \textbf{Hard limit (B10):} \texttt{RX\_DIV} must stay below $\sim$16,384 ($\ge$4 cyc/bit) or phase sum wraps across a bit boundary!}
+
+\reghead{RX\_OPT rb / RX\_OPT\_RD ra}{Page 2, Port 1 (\texttt{ESEL \#4/\#5})}{\bRW}{0x0000}
+\regfig{
+  \bitboxcol{15}{9}{Reserved (0)}{RW}{0}{softBg}
+  \bitboxcol{6}{1}{FINE}{RW}{0}{tiRedSoft}
+  \bitboxcol{5}{1}{STOP}{RW}{0}{purpleBg}
+  \bitboxcol{4}{1}{KIND}{RW}{0}{warnBg}
+  \bitboxcol{3}{4}{\texttt{stf\_n} (1..15; 0=def)}{RW}{0}{neoTealSoft}
+}
+\noindent{\footnotesize \texttt{FINE} (6, \texttt{OPT\_FINE}, Mode 3 only): enables \textbf{dual-edge sampling} (\texttt{rx\_hn1/rx\_hn2} on \texttt{negedge clk} from raw pad $\rightarrow$ \texttt{rx\_hq} on \texttt{posedge clk}), placing edges to \textbf{0.5 cycle} resolution. Lock averages \textbf{31} preamble centres with shrinking gain ($1/2, 1/4, 1/4, 1/8\times4, 1/16\times8, 1/32$); tracking gain = $1/32$ (vs.\ standard Mode 3: 7-centre lock at $1/2$, tracking $1/16$). Requires $\ge$31 alternating preamble bits (10BASE-T sends 56) and \textbf{glitch filter OFF}. At 50\,MHz handles full IEEE~802.3 $\pm$13.5\,ns jitter at $\pm$100\,ppm (worst-case tolerance 15\,ns; 0/4,000 random min-frame errors, 3/4,000 at hard $\pm$13.5\,ns limit in \texttt{mode3\_model.py}). \texttt{STOP} (5, \texttt{OPT\_STOPCHK}, char mode): delays \texttt{rx\_avail} by 1 bit to sample stop bit centre; sets \texttt{E\_FRAME} if 0 (word still delivered). \texttt{KIND}/\texttt{stf\_n}: de-stuffing; bad stuff bit sets \texttt{E\_STUFF} and still drops the bit (so an HDLC flag \texttt{01111110} signals frame start!).}
+
+\reghead{RX\_EXT rb / RX\_EXT\_RD ra}{Page 2, Port 4 (\texttt{ESEL \#4/\#5})}{\bRW}{0x0000}
+\noindent{\footnotesize Same layout as \texttt{TX\_EXT} (bit 6 unused). On each active clock edge while gated in, samples \texttt{RX\_CFG} pin (NRZ, \texttt{width}, \texttt{LSB}). Gate deassertion drops partial words. Verified down to \textbf{2 cycles/bit} in zero-delay simulation. \textbf{Note (E3):} always write \texttt{RX\_CFG} after changing \texttt{RX\_EXT} to clear divider-mode state.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=0.68cm,>=Stealth]
+  % Phase bar 0..1
+  \fill[softBg] (0,1.2) rectangle (14,2.0);
+  \fill[tiRedSoft] (0,1.2) rectangle (3.5,2.0);
+  \fill[passBg] (3.5,1.2) rectangle (10.5,2.0);
+  \fill[tiRedSoft] (10.5,1.2) rectangle (14,2.0);
+  \draw[neoSlate,line width=0.7pt] (0,1.2) rectangle (14,2.0);
+  \draw[neoSlate,dashed] (7,1.0) -- (7,2.35);
+  \node[font=\tiny\bfseries,above] at (7,2.35) {Ideal Bit Centre = 0.50 (\texttt{0x8000})};
+  \node[font=\tiny\bfseries\color{tiRedDark}] at (1.75,1.6) {Ignore (0.00--0.25)};
+  \node[font=\scriptsize\bfseries\color{passGreen}] at (7,1.6) {Accepted Centre Window (0.25--0.75: \texttt{p\_te[15]\^{}p\_te[14]})};
+  \node[font=\tiny\bfseries\color{tiRedDark}] at (12.25,1.6) {Ignore (0.75--1.00)};
+  \foreach \x/\v in {0/0.00,3.5/0.25,7/0.50,10.5/0.75,14/1.00} {
+    \node[font=\tiny\ttfamily\color{neoSlateMid},below] at (\x,1.15) {\v};
+  }
+  % Fine mode arrow
+  \draw[neoTeal,line width=1.2pt,|-|] (4.3,0.45) -- (9.7,0.45);
+  \node[font=\tiny\color{neoTeal},below] at (7,0.42) {At 50\,MHz (5 cyc/bit = 100\,ns): Window = $\pm$25\,ns. Fine mode quantisation = 10\,ns (0.5\,cyc) + $\pm$13.5\,ns 802.3 jitter = 23.5\,ns $<$ 25\,ns!};
+  \draw[warnAmber,line width=1.0pt,|-|] (5.5,-0.25) -- (8.5,-0.25);
+  \node[font=\tiny\color{warnAmber},below] at (7,-0.28) {Standard mode (rising edge only): 20\,ns quantisation $\Rightarrow$ worst-case margin only 5\,ns (10\,ns random avg).};
+\end{tikzpicture}
+\caption{Mode 3 Phase-Tracking Manchester PLL Window and Why Fine Half-Cycle Sampling (\texttt{RX\_OPT[6]}) Closes IEEE~802.3 10BASE-T.}
+\label{fig:mode3-pll}
+\end{figure}
+
+\subsection{Engine Error Flags (\texttt{ERR\_STAT} / \texttt{ERR\_CLR}, Page 2, Port 2)}
+\reghead{ERR\_CLR rb / ERR\_STAT ra}{Page 2, Port 2 (\texttt{ESEL \#4/\#5})}{\bRW}{0x0000}
+\regfig{
+  \bitboxcol{15}{13}{Reserved (0)}{R}{0}{softBg}
+  \bitboxcol{2}{1}{E\_UND}{RW1C}{0}{tiRedSoft}
+  \bitboxcol{1}{1}{E\_STF}{RW1C}{0}{warnBg}
+  \bitboxcol{0}{1}{E\_FRM}{RW1C}{0}{purpleBg}
+}
+\noindent{\footnotesize Sticky per engine set. Write \texttt{1} to bits \texttt{2:0} via \texttt{ERR\_CLR} to clear; also cleared by rewriting owning engine's \texttt{TX\_CFG} (\texttt{E\_UND}) or \texttt{RX\_CFG} (\texttt{E\_STF}, \texttt{E\_FRM}). \texttt{STAT[15]} is the OR of these three bits for the thread's engine set.}
+
+\subsection{CRC Unit (2 Sets: \texttt{u\_crc}, \texttt{u\_crc1})}
+Bit-serial 32-bit CRC engine processing \texttt{len = CRC\_CFG[3:0] + 1} bits per \texttt{CRC\_W} at 1 bit/cycle (busy for exactly \texttt{len} cycles). Supports any width 1--32 bits. Normal mode (\texttt{refl=0}, MSB-first): \textbf{left-aligned} \texttt{POLY}/\texttt{CRC}; reflected mode (\texttt{refl=1}, LSB-first): \textbf{right-aligned} reflected \texttt{POLY}/\texttt{CRC}.
+
+\reghead{CRC\_CFG rb}{EXT sub=19 (per set \texttt{ESEL[0]})}{\bWO}{0x0007}
+\regfig{
+  \bitboxcol{15}{11}{Reserved (0)}{W}{0}{softBg}
+  \bitboxcol{4}{1}{REFL}{W}{0}{neoTealSoft}
+  \bitboxcol{3}{4}{\texttt{len-1} (1..16 bits/\texttt{CRC\_W})}{W}{7}{passBg}
+}
+\noindent{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}C{1.5cm}C{2.0cm}C{2.2cm}C{2.2cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Standard CRC} & \color{white}\textbf{Width / Bits} & \color{white}\textbf{Mode} & \color{white}\textbf{\texttt{POLY}} & \color{white}\textbf{Init Value} & \color{white}\textbf{Result Extraction / Notes} \\
+\midrule
+CRC-8/0x07 (Boot ROM) & 8 / 8 & Normal (0) & \texttt{0x07000000} & \texttt{0x00000000} & \texttt{CRC[31:24]} (residue = 0) \\
+\rowcolor{softBg}USB CRC-5 & 5 / 5 & Reflected (1) & \texttt{0x00000014} & \texttt{0x0000001F} & Send \texttt{\textasciitilde CRC[4:0]} \\
+USB CRC-16 & 16 / 8 & Reflected (1) & \texttt{0x0000A001} & \texttt{0x0000FFFF} & Send \texttt{\textasciitilde CRC[15:0]} \\
+\rowcolor{softBg}CAN 2.0A CRC-15 & 15 / 1 & Normal (0) & \texttt{0x4599}<<17 & \texttt{0x00000000} & \texttt{CRC[31:17]} (\texttt{0x8B320000}) \\
+Ethernet CRC-32 (IEEE) & 32 / 8 & Reflected (1) & \texttt{0xEDB88320} & \texttt{0xFFFFFFFF} & FCS = \texttt{\textasciitilde CRC[31:0]} \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Shift Register (\texttt{SR}, \texttt{SER\_CFG})}
+Shared 16-bit shift register for synchronous bit-banged protocols (SPI, JTAG, SWD, MDIO, 93C46). \texttt{SHIFT\_OUT}, \texttt{SHIFT\_IN}, and \texttt{XFER} execute in 1 cycle; \texttt{OUT[po]} updates from \texttt{SR[15]} (MSB-first) or \texttt{SR[0]} (LSB-first) and counts as a \textbf{timed pin write} if \texttt{AT} is armed (while \texttt{SR} itself shifts immediately).
+
+\reghead{SER\_CFG rb}{EXT sub=3 (Shared)}{\bWO}{0x003F (po=7, pi=7, MSB)}
+\regfig{
+  \bitboxcol{15}{9}{Reserved (0)}{W}{0}{softBg}
+  \bitboxcol{6}{1}{LSB}{W}{0}{warnBg}
+  \bitboxcol{5}{3}{\texttt{sr\_pi} (\texttt{uio} in pin)}{W}{7}{neoTealSoft}
+  \bitboxcol{2}{3}{\texttt{sr\_po} (\texttt{uio} out pin)}{W}{7}{passBg}
+}
+
+\subsection{Hardware Inter-Thread FIFO (Page 0, Ports 0--1)}
+Zero-lock ring queue stored in SRAM with hardware write/read counts (\texttt{fwp}, \texttt{frp}) and mod-128 drop counter. Reset: \texttt{base = 64}, size = \textbf{64 words} (SRAM \texttt{64--127}). \texttt{FIFO\_PUT} = 1 cycle (\texttt{Z=1} if full/dropped); \texttt{FIFO\_GET} = 2 cycles (\texttt{LD} path; \texttt{Z=1} if empty, \texttt{ra} unchanged).
+
+\reghead{FIFO\_CFG rb / FIFO\_STAT ra}{Page 0, Port 1 (\texttt{ESEL \#0/\#1})}{\bWO / \bRO}{CFG: 64, 64\,w}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.90cm]
+  \node[anchor=east,font=\tiny\bfseries\color{neoSlate}] at (-0.1,0.36) {W: \texttt{FIFO\_CFG}};
+  \bitboxcol{15}{2}{Res}{W}{0}{softBg}
+  \bitboxcol{13}{1}{B10}{W}{0}{tiRedSoft}
+  \bitboxcol{12}{3}{\texttt{n} ($2^{n+1}$\,w)}{W}{5}{warnBg}
+  \bitboxcol{9}{10}{\texttt{base[9:0]} (aligned block)}{W}{64}{neoTealSoft}
+\end{tikzpicture}\par\vspace{7pt}
+\begin{tikzpicture}[x=1.0cm,y=0.90cm]
+  \node[anchor=east,font=\tiny\bfseries\color{neoSlate}] at (-0.1,0.36) {R: \texttt{FIFO\_STAT}};
+  \bitboxcol{15}{7}{\texttt{drops[6:0]} (mod 128, non-clearing)}{R}{0}{tiRedSoft}
+  \bitboxcol{8}{9}{\texttt{count[8:0]} (0..256 words)}{R}{0}{passBg}
+\end{tikzpicture}
+\end{center}
+\noindent{\footnotesize \textbf{v4 Encoding Note:} 11-bit SRAM base = \texttt{\{rb[13], rb[9:0]\}}. Size = $2^{n+1}$ words (2--256; $n=0..7$). Low bits of \texttt{base} are masked to size alignment. Writing \texttt{FIFO\_CFG} empties the FIFO and clears \texttt{drops}. Reading \texttt{FIFO\_STAT} has \textbf{no side effect} (readers subtract previous drop count mod 128).}
+
+\subsection{Capture Engine / On-Chip Logic Analyser (Page 0, Ports 2--5)}
+Records 8 raw synchronised pins (\texttt{uio\_sync} unfiltered, or \texttt{ui\_sync}) into a size-aligned SRAM ring buffer. Uses Port B \emph{only} on cycles the core leaves it free, via a 2-word write queue---guaranteeing \textbf{zero CPU timing perturbation} (\textbf{F9}). Reset: \texttt{base=512}, size=256 words (\texttt{512--767}), \texttt{div=1}.
+
+\reghead{CAP\_BUF rb / CAP\_STAT ra}{Page 0, Port 2}{\bWO / \bRO}{512, 256\,w}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.90cm]
+  \node[anchor=east,font=\tiny\bfseries\color{neoSlate}] at (-0.1,0.36) {W: \texttt{CAP\_BUF}};
+  \bitboxcol{15}{1}{Res}{W}{0}{softBg}
+  \bitboxcol{14}{1}{B10}{W}{0}{tiRedSoft}
+  \bitboxcol{13}{4}{\texttt{n} ($2^{n+1}$\,w; $\ge$10=2048)}{W}{7}{warnBg}
+  \bitboxcol{9}{10}{\texttt{base[9:0]}}{W}{512}{neoTealSoft}
+\end{tikzpicture}\par\vspace{7pt}
+\begin{tikzpicture}[x=1.0cm,y=0.90cm]
+  \node[anchor=east,font=\tiny\bfseries\color{neoSlate}] at (-0.1,0.36) {R: \texttt{CAP\_STAT}};
+  \bitboxcol{15}{1}{RUN}{R}{0}{passBg}
+  \bitboxcol{14}{1}{TRIG}{R}{0}{warnBg}
+  \bitboxcol{13}{1}{DONE}{R}{0}{neoTealSoft}
+  \bitboxcol{12}{1}{OVF}{R}{0}{tiRedSoft}
+  \bitboxcol{11}{1}{0}{R}{0}{softBg}
+  \bitboxcol{10}{11}{\texttt{next\_waddr[10:0]} (oldest if done \& wrapped)}{R}{512}{softBg}
+\end{tikzpicture}
+\end{center}
+
+\reghead{CAP\_CTL rb}{Page 0, Port 5}{\bWO}{0x0000}
+\regfig{
+  \bitboxcol{15}{1}{ARM}{W}{0}{passBg}
+  \bitboxcol{14}{1}{CHG}{W}{0}{purpleBg}
+  \bitboxcol{13}{1}{UI}{W}{0}{neoTealSoft}
+  \bitboxcol{12}{1}{EDGE}{W}{0}{warnBg}
+  \bitboxcol{11}{2}{Res}{W}{0}{softBg}
+  \bitboxcol{9}{10}{\texttt{post[9:0]} (words recorded after trigger word)}{W}{0}{softBg}
+}
+\noindent{\footnotesize \textbf{Port 3:} W \texttt{CAP\_DIV} (cycles/sample, 0=1; reset 1) $\cdot$ R \texttt{CAP\_TPOS[10:0]} (trigger word address). \textbf{Port 4:} W \texttt{CAP\_TRIG = \{value[7:0], mask[7:0]\}} (condition: \texttt{(pins \& mask) == value}; mask=0, val=0 triggers immediately; mask=0, val=1 never triggers---used by \texttt{flight\_*.s} for software stop without resetting ring pointer!). \textbf{Word formats:} Sample mode (\texttt{CHG=0}): \texttt{\{sample\_later[7:0], sample\_earlier[7:0]\}}. Change mode (\texttt{CHG=1}): \texttt{\{pins[7:0], delta\_ticks[7:0]\}} emitted on first sample, every pin change, trigger, or after 255 idle ticks.}
+
+\subsection{Input Glitch Filter (\texttt{FILTER}, Page 0, Port 6)}
+\reghead{FILTER rb}{Page 0, Port 6}{\bWO}{0x0000 (off)}
+\regfig{
+  \bitboxcol{15}{4}{Reserved (0)}{W}{0}{softBg}
+  \bitboxcol{11}{4}{\texttt{len} (1..15 cyc; 0=1)}{W}{0}{warnBg}
+  \bitboxcol{7}{8}{\texttt{en[7:0]} (\texttt{uio} pins to filter)}{W}{0}{neoTealSoft}
+}
+\noindent{\footnotesize An enabled \texttt{uio} pin passes a transition only after holding the new level for \texttt{len} consecutive cycles, adding exactly \texttt{len} cycles latency (total $2+L$). Writing \texttt{FILTER} resyncs filter flops to current pin levels. Does \emph{not} filter \texttt{ui\_in}, fine-mode falling-edge taps, or the capture engine.}
+
+\subsection{Late Guard (\texttt{LATE\_CLR} / \texttt{LATE\_RD}, Page 0, Port 7)}
+\reghead{LATE\_CLR rb / LATE\_RD ra}{Page 0, Port 7}{\bRW}{0x0000}
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.90cm]
+  \node[anchor=east,font=\tiny\bfseries\color{neoSlate}] at (-0.1,0.36) {W: \texttt{LATE\_CLR}};
+  \bitboxcol{15}{1}{MODE}{W}{0}{tiRedSoft}
+  \bitboxcol{14}{3}{Res (0)}{W}{0}{softBg}
+  \bitboxcol{11}{4}{\texttt{lguard} (if M=1)}{W}{0}{warnBg}
+  \bitboxcol{7}{8}{\texttt{gpins} (M=1) / \texttt{clr[3:0]} (M=0)}{W}{0}{neoTealSoft}
+\end{tikzpicture}\par\vspace{7pt}
+\begin{tikzpicture}[x=1.0cm,y=0.90cm]
+  \node[anchor=east,font=\tiny\bfseries\color{neoSlate}] at (-0.1,0.36) {R: \texttt{LATE\_RD}};
+  \bitboxcol{15}{8}{\texttt{gpins[7:0]} (guarded \texttt{uio} mask)}{R}{0}{warnBg}
+  \bitboxcol{7}{4}{\texttt{lguard[3:0]}}{R}{0}{neoTealSoft}
+  \bitboxcol{3}{4}{\texttt{late[3:0]} (T3..T0)}{R}{0}{tiRedSoft}
+\end{tikzpicture}
+\end{center}
+\noindent{\footnotesize \texttt{MODE=0}: clears \texttt{LATE} flag of every thread $t$ with \texttt{rb[t]=1}. \texttt{MODE=1}: loads Late Guard mask (\texttt{lguard $\leftarrow$ rb[11:8]}, \texttt{gpins $\leftarrow$ rb[7:0]}). Example: \texttt{0x8180} guards \texttt{uio[7]} on T0; \texttt{0x8280} guards \texttt{uio[7]} on T1.}
+
+\subsection{Timed Pins (\texttt{AT}, \texttt{TS}, \texttt{AT\_STAT} --- Page 1, \texttt{ESEL \#2/\#3})}
+\label{sec:timed-pins}
+\reghead{AT rb / TS ra / AT\_STAT ra}{Page 1, Ports 0--1 (Per-Thread Slot)}{\bWO / \bRO}{0x0000}
+\regfig{
+  \bitboxcol{15}{13}{Reserved (0) --- \texttt{AT\_STAT} (Port 1, RO)}{R}{0}{softBg}
+  \bitboxcol{2}{1}{BAD}{R}{0}{tiRedSoft}
+  \bitboxcol{1}{1}{PEND}{R}{0}{warnBg}
+  \bitboxcol{0}{1}{ARM}{R}{0}{passBg}
+}
+\noindent{\footnotesize
+\textbf{\texttt{TS ra} (Port 0, R):} returns exact \texttt{CNT} of the cycle the condition became true for this thread's last \texttt{WAIT\_EDGE} or \texttt{WAIT\_CMP} (not its release cycle!). On timeout or late \texttt{WAIT\_CMP}, returns \texttt{CNT} of the release cycle.\\
+\textbf{\texttt{AT rb} (Port 0, W):} arms this thread's 1-entry slot with target time \texttt{rb[15:0]} without stalling. The thread's \emph{next pin write} (\texttt{PIN\_W}, \texttt{SETM}/\texttt{CLRM} sel~0--5, \texttt{OUT\_W}, \texttt{SHIFT\_OUT}, \texttt{XFER}) consumes \texttt{ARM} and evaluates \texttt{behind = (CNT $-$ time) mod $2^{16}$}:
+\begin{itemize}
+  \item \texttt{behind == 0} (and not \texttt{BAD}): applied immediately; \texttt{Z=0}.
+  \item \texttt{1 $\le$ behind $\le$ 255} OR \texttt{BAD=1} (slot already held an un-due event when \texttt{AT} ran): \textbf{REFUSED} --- no pin write, \texttt{Z=1}, \texttt{LATE=1} (triggers Late Guard if armed), slot cleared.
+  \item Otherwise (1--65,280 cycles ahead): held until \texttt{CNT == time}, then applied regardless of thread state; \texttt{Z=0}.
+\end{itemize}
+\textbf{Arbitration:} If multiple threads' events fall on the same cycle, they apply in order \textbf{T3 $\rightarrow$ T2 $\rightarrow$ T1 $\rightarrow$ T0} (T0 wins on same bit; toggles stack), followed by the executing thread's untimed pin write. \texttt{TSTOP} cancels a held event (unless due that cycle); \texttt{TSTART} clears the slot and \texttt{TS}.}
+
+\subsection{Chip Identity \& 32-Bit Counter (Page 3, \texttt{ESEL \#6}, Read-Only)}
+\begin{table}[H]
+\centering
+\caption{Port Page 3 Identity, Capabilities, and High Cycle Counter (\texttt{src/tt\_um\_msf\_ctrl.v:496--502})}
+\label{tab:page3}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}C{0.9cm}L{2.3cm}C{1.8cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Port} & \color{white}\textbf{Mnemonic} & \color{white}\textbf{Value} & \color{white}\textbf{Meaning / Software Use} \\
+\midrule
+0 & \texttt{CHIPID} & \texttt{0x4D53} & ASCII ``\texttt{MS}''. On v2.2/v3, \texttt{ESEL} is NOP and port 0 is empty \texttt{FIFO\_GET} (leaves cleared \texttt{ra=0}): reliably identifies v4+! \\
+\rowcolor{softBg}1 & \texttt{CHIPVER} & \texttt{0x0400} & ISA version: major in \texttt{[15:12]} (4), minor in \texttt{[11:8]} (0), patch in \texttt{[7:0]} (0). \\
+2 & \texttt{CHIPCAPS} & \texttt{0x0BBF} & \texttt{[15:8]=0x0B} ($\log_2(\text{SRAM words})=11$, i.e.\ 2,048\,w). \texttt{[7:0]=0xBF}: b0 timed pins (1), b1 2nd engine set (1), b2 ext clk (1), b3 stuffing+errors (1), b4 engine opts (1), b5 32b CNT (1), \textbf{b6 ROM mem test (0, not built)}, b7 ROM autobaud (1). \\
+\rowcolor{softBg}3 & \texttt{CNT\_H} & Live \texttt{[31:16]} & High 16 bits of 32-bit cycle counter (increments when \texttt{CNT == 0xFFFF}). Read \texttt{CNT\_H}, \texttt{CNT\_R}, \texttt{CNT\_H}; repeat if highs differ for coherent 32-bit timestamps (85.9\,s @ 50\,MHz). \\
+\bottomrule
+\end{tabularx}}
+\end{table}

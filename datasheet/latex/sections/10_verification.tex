@@ -1,0 +1,142 @@
+% ============================================================================
+% Section 10: Verification, Formal Proofs & Quality Evidence
+% ============================================================================
+\clearpage
+\section{Verification, Formal Proofs, and Quality Evidence}
+\label{sec:verification}
+
+\subsection{Multi-Layer Independent Verification Architecture}
+No single source of truth checks itself. Figure~\ref{fig:verif-arch} shows how every artefact---specification, RTL, firmware, compiler, static checker, netlist, and FPGA bitstream---is checked against an independent oracle.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.76cm,>=Stealth]
+  \node[blkdark,minimum width=3.6cm,minimum height=0.92cm] (spec) at (8.7,4.1) {\texttt{docs/isa.md} (v4 Contract)\\{\tiny Specification First}};
+  \node[blkteal,minimum width=3.6cm,minimum height=1.02cm] (rtl) at (3.0,2.5) {Synthesizable RTL (\texttt{src/})\\{\tiny Verilog-2005, 11 modules}};
+  \node[blkteal,minimum width=3.6cm,minimum height=1.02cm] (mdl) at (8.7,2.5) {Independent ISA Model\\{\tiny \texttt{test/isa\_model.py}}};
+  \node[blkteal,minimum width=3.6cm,minimum height=1.02cm] (fw) at (14.4,2.5) {80 Firmware + \texttt{msfc}\\{\tiny \texttt{msf\_timing.py} Checker}};
+  \node[blk,fill=passBg,draw=passGreen,minimum width=3.05cm,minimum height=0.98cm] (f) at (1.55,0.68) {Formal Proofs\\{\tiny F1--F21, PDR + k-ind}\\{\tiny 18/18 Mutants}};
+  \node[blk,fill=passBg,draw=passGreen,minimum width=3.1cm,minimum height=0.98cm] (gl) at (5.12,0.68) {GL-SDF + \texttt{dprove}\\{\tiny 20\,ns Slow/Fast/Rnd}\\{\tiny Netlist = RTL}};
+  \node[blk,fill=warnBg,draw=warnAmber,minimum width=3.1cm,minimum height=0.98cm] (diff) at (8.7,0.68) {Cocotb + Rand Diff\\{\tiny 336 Tests / 81 Mods}\\{\tiny Mutation 37--39/40}};
+  \node[blk,fill=purpleBg,draw=purpleAccent,minimum width=3.1cm,minimum height=0.98cm] (sig) at (12.28,0.68) {\texttt{sigrok-cli} + \texttt{drand}\\{\tiny External Decoders}\\{\tiny 6 Blind Protocols}};
+  \node[blkred,minimum width=2.95cm,minimum height=0.98cm] (fpga) at (15.85,0.68) {AUP-ZU3 FPGA\\{\tiny 67/67 HIL Digest}\\{\tiny 304/304 MSPM0}};
+
+  \draw[arr] (spec) -- (rtl); \draw[arr] (spec) -- (mdl); \draw[arr] (spec) -- (fw);
+  \draw[darr] (rtl) -- node[above,font=\tiny]{120 prog/run} (mdl);
+  \draw[arrt] (rtl) -- (f); \draw[arrt] (rtl) -- (gl); \draw[arrt] (rtl) -- (diff);
+  \draw[arrt] (mdl) -- (diff);
+  \draw[arr] (fw) -- (diff); \draw[arr] (fw) -- (sig); \draw[arr] (fw) -- (fpga);
+\end{tikzpicture}
+\caption{Independent Multi-Layer Verification Stack of MSFCORE-V4. Each layer attacks a distinct failure class (logic, timing, formal reachability, physical silicon fidelity, protocol misinterpretation, and real-world electrical/MCU interaction).}
+\label{fig:verif-arch}
+\end{figure}
+
+\subsection{Formal Verification Matrix (\textbf{F1--F21}, \texttt{formal/run\_formal.py})}
+Properties are embedded directly inside RTL under \texttt{`ifdef FORMAL} with instruction memory, data RAM, pins, and peripheral status modelled as \textbf{unconstrained free inputs}---so proofs hold for \emph{every} program and environment. Tooling: native OSS CAD Suite (`2026-10-01`), SymbiYosys + ABC \texttt{bmc3}/\texttt{pdr} + Yices (\texttt{smtbmc}). Note: fine mode's falling-edge sample (\texttt{rx\_hn2}) is modelled as \texttt{(* anyseq *)} in formal (sound over-approximation in a single-edge clock model).
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}C{0.75cm}L{1.15cm}L{7.2cm}L{2.5cm}L{4.8cm}@{}}
+\caption{Complete Formal Property Suite (\textbf{F1--F21}), Proof Status, and Planted-Bug Mutation Verification} \label{tab:formal} \\
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{ID} & \color{white}\textbf{Target} & \color{white}\textbf{Property Summary} & \color{white}\textbf{Status (v4)} & \color{white}\textbf{Planted Bug / Verification} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\small\textit{Table \ref{tab:formal} continued}} \\
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{ID} & \color{white}\textbf{Target} & \color{white}\textbf{Property Summary} & \color{white}\textbf{Status (v4)} & \color{white}\textbf{Planted Bug / Verification} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textbf{F1} & \texttt{ctrl} & Issued word fetched from issuing thread's own address 2 cyc prior & \bPDR\ (all time) & Caught B1 (PC not advanced) \\
+\rowcolor{softBg}\textbf{F2} & \texttt{ctrl} & No skipped/repeated instruction per thread (ghost next-PC) & \bPDR\ (all time) & Caught B1 \\
+\textbf{F3} & \texttt{ctrl} & \texttt{WAIT\_*} completes only on own event or \texttt{TMO+1} (+3 MT) & Events \bPDR; 5 tmo \bBMC & Caught B2 (mixed WAIT kinds) \\
+\rowcolor{softBg}\textbf{F4} & \texttt{ctrl} & Single mode runs only T0; only running threads own cycles & \bPDR\ (all time) & Cover-checked (all 4 threads) \\
+\textbf{F5} & \texttt{ctrl} & Side effects only from issuing/releasing instr or due \texttt{AT} event & \bPDR\ (all time) & Extended for v4 \texttt{|due} \\
+\rowcolor{softBg}\textbf{F6} & \texttt{ctrl} & Flags change only on flag/blk/\texttt{FIFO\_PUT}/\texttt{AT}/\texttt{TSTART} & \bPDR\ (all time) & Fixed v4 bug V1 (\texttt{pwr\_do \& armed\_c}) \\
+\textbf{F7} & \texttt{top} & Fetched word matches registered ROM/SRAM bank select & \bBMC\ (top) & Caught B3 (comb.\ bank sel, step 14) \\
+\rowcolor{softBg}\textbf{F8} & \texttt{ctrl} & FIFO \texttt{fcount$\le$fsize}; pointers move only on valid push/pop/\texttt{CFG} & \bBMC\ (1 open in PDR) & Caught full-FIFO push mutant (step 7) \\
+\textbf{F9} & \texttt{cap/top} & Capture engine never writes Port B while core uses it & \bBMC\ (cap \& top) & Caught Port B collision mutant \\
+\rowcolor{softBg}\textbf{F10} & \texttt{ctrl} & Late \texttt{WAIT\_CMP} releases in 1st own stall slot (\texttt{Z=1}, $\le$3 cyc) & \bPDR\ (all time) & Caught B4 (v2.1 wrap behaviour) \\
+\textbf{F11} & \texttt{ctrl} & \texttt{LATE} rises only on late \texttt{WAIT\_CMP} / refused \texttt{AT}; cleared by \texttt{LATE\_CLR}/\texttt{TSTART} & \bPDR\ (all time) & Extended for v4 \texttt{t\_refuse} \\
+\rowcolor{softBg}\textbf{F12} & \texttt{ctrl} & Rotation skips no running thread ($\ge$1 slot in any 4) & \bPDR\ (all time) & Mutant caught (by F1 first; F12 alone too) \\
+\textbf{F13} & \texttt{ctrl} & Slot timing depends only on running set (no bubbles w/o \texttt{TSTART/STOP}) & \bPDR\ (all time) & Mutant caught (by F1 first) \\
+\rowcolor{softBg}\textbf{F14} & \texttt{ctrl} & D/E pipeline + forwarding matches 4-file shadow regfile & \bPDR\ (all time) & Caught no-forwarding mutant \\
+\textbf{F15} & \texttt{ctrl} & Late Guard forces \texttt{oe\_off=gpins} next cyc while guarded \texttt{LATE} set & \bPDR\ (all time) & Caught ignore-thread-mask mutant \\
+\rowcolor{softBg}\textbf{F16} & \texttt{ni} & 2-copy thread non-interference miter (\texttt{ni\_miter.v}, Fig.~\ref{fig:ni-miter}) & \bOPEN\ (unmutated unrun) & Mutant caught at step 8 (11\,min, \texttt{ni}) \\
+\textbf{F17} & \texttt{ctrl} & \textbf{Timed pins (\texttt{AT}):} exact cycle, preserved op, refuse if late/busy & \bKIND\ \textbf{(all time!)} & 41 asserts, k-ind depth 4 (yices, $<$1\,min); 3/3 mutants caught \\
+\rowcolor{softBg}\textbf{F18} & \texttt{top} & Registered pad flops equal old combinational expressions every cyc & \bBMC\ (top) & Caught stale-pad-load mutant (step 10) \\
+\textbf{F19} & \texttt{ctrl} & Engine writes/pops/reads/status strictly bind to \texttt{ESEL[0]} & \bPDR\ / \bBMC & 2/2 mutants caught (step 3) \\
+\rowcolor{softBg}\textbf{F20} & \texttt{ctrl} & Running thread's \texttt{TS} = event cycle (or release cycle if none) & \bPDR\ / \bBMC & Caught overwrite-\texttt{TS} mutant (step 6) \\
+\textbf{F21} & \texttt{ctrl} & Exact ISA \S5 cycle-cost table (basis of \texttt{msf\_timing.py}) & \bPDR\ / \bBMC & Caught \texttt{LD}-not-released mutant (step 3) \\
+\end{longtable}}
+\noindent{\footnotesize \textbf{Overall Formal Coverage (CI \texttt{e92524b}, \texttt{18\,Nov}, \texttt{23\,Nov}):} Bounded check depth 16 PASS on \texttt{ctrl}, \texttt{cap}, \texttt{top}; \textbf{18/18 cover points reachable}; \textbf{18/18 planted mutants caught}. Unbounded controller proof (CI \texttt{44363125574}, 1\,h ABC \texttt{pdr}): \textbf{68/86 assertions proved}; \textbf{F17} (41 asserts incl.\ 6 helper invariants/thread) subsequently \textbf{proved for all time on every push} (23\,Nov, \texttt{--block F17 --depth 4}). Six controller assertions remain bounded at depth 16 (F3's 5 timeout asserts + F8's 1 assert). SERDES/CRC datapaths are verified in simulation, not formal.}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.78cm,>=Stealth]
+  \node[blk,minimum width=2.4cm,minimum height=1.5cm] (in) at (1.25,1.4) {Shared Free\\Inputs\\{\tiny \texttt{ui}, \texttt{uio}, \texttt{b\_rd},}\\{\tiny Set 0/1 status}};
+  \node[blkteal,minimum width=3.9cm,minimum height=1.15cm] (ca) at (5.65,2.2) {Copy A: \texttt{tt\_um\_msf\_ctrl\_ni}\\{\tiny T0,$k$: prog $P$ $\cdot$ others: quiet $Q_A$}};
+  \node[blkteal,minimum width=3.9cm,minimum height=1.15cm] (cb) at (5.65,0.6) {Copy B: \texttt{tt\_um\_msf\_ctrl\_ni}\\{\tiny T0,$k$: prog $P$ $\cdot$ others: quiet $Q_B$}};
+  \node[blkred,minimum width=4.3cm,minimum height=1.8cm] (cmp) at (11.55,1.4) {Equivalence Assertions\\{\tiny \texttt{cur\_a==cur\_b}, \texttt{run\_a==run\_b}}\\{\tiny T0,$k$: \texttt{exec}, \texttt{pc}, \texttt{ir}, \texttt{qa}, \texttt{qb}}\\{\tiny Pads: \texttt{out}, \texttt{oe}, \texttt{uo}}\\{\tiny Inductive: 277b thread, 124b shared}};
+  \node[font=\tiny\color{textMuted},align=center] at (15.65,1.4) {Free \texttt{anyconst k}\\(\texttt{LATE\_RD} excluded\\on purpose; catches\\cross-thread leaks!)};
+  \draw[arr] (in.east) |- (ca.west); \draw[arr] (in.east) |- (cb.west);
+  \draw[arrt] (ca.east) -| (8.55,1.75) -- (cmp.west |- 0,1.75);
+  \draw[arrt] (cb.east) -| (8.55,1.05) -- (cmp.west |- 0,1.05);
+  \draw[arrr] (cmp.east) -- (14.2,1.4);
+\end{tikzpicture}
+\caption{F16 Two-Copy Thread Non-Interference Miter (\texttt{formal/ni\_miter.v}). Proves isolation of T0 and any chosen thread $k$ from arbitrary ``quiet'' code on other threads. Planted bug (reading another thread's \texttt{LATE} in \texttt{STAT}) caught at step 8.}
+\label{fig:ni-miter}
+\end{figure}
+
+\subsection{Simulation, GL-SDF, Netlist Equivalence, and Mutation Testing}
+\begin{itemize}
+  \item \textbf{Cocotb RTL Suite:} \textbf{336 tests across 81 modules} (verified directly from \texttt{test/test\_*.py}; README cites 330/79 before latest additions). Includes constrained-random differential testing (\texttt{test\_random\_diff.py}: 120 programs, $\sim$45,000 instructions/run, 1/2/4 threads, timed windows, bank-crossing code/data, engine set 1 CRC) compared every cycle against \texttt{test/isa\_model.py}.
+  \item \textbf{Gate-Level Zero-Delay \& SDF Back-Annotated (\texttt{test/run\_gl\_sdf.py}, CI \texttt{44821883241}, 20\,Nov):} Five firmware/smoke tests (\texttt{elaboration\_smoke}, \texttt{reset\_recover}, \texttt{uart\_tx}, \texttt{two\_threads}, \texttt{spi\_flash} @ SRAM 1536) plus \texttt{gl\_sdf\_probe} (verifies annotated clock insertion delay at SRAM pins!) all \textbf{PASS} at \textbf{20\,ns (50\,MHz)} across: \textbf{slow} (1.08\,V, 125$^\circ$C, zeros, clk@SRAM +1.122\,ns), \textbf{fast} (1.32\,V, $-40^\circ$C, zeros, +0.504\,ns), and \textbf{slow + random SRAM power-up} (+1.122\,ns). \emph{Requires Icarus 13/14 (OSS CAD Suite) for \texttt{delayed\_*} flop nets; Icarus performs no \texttt{\$setuphold} checks (STA covers setup/hold).}
+  \item \textbf{Netlist-vs-RTL Sequential Equivalence (\texttt{formal/netlist\_equiv.py}, ABC \texttt{dprove}):} Proves routed \texttt{tt\_um\_msf.v} equals RTL from reset for all inputs and all time (SRAMs cut out as black boxes: inputs compared, outputs shared free). Proven equivalent on v2.2 (8m43s, 3,176 flops, 75,053 AND gates) and v4 20\,Nov CI runs. Planted netlist bugs: swapped SRAM address pins $\rightarrow$ NOT EQ (1.5\,min); AND2$\rightarrow$OR2 $\rightarrow$ NOT EQ (29\,min); deep SERDES NAND2$\rightarrow$NOR2 $\rightarrow$ undecided (43\,min, exit 2 = CI fails, never falsely reports EQ!).
+  \item \textbf{Mutation Testing (\texttt{tools/mutation.py}, 40 Yosys single-bit mutants):} v2.0 \textbf{39/40} killed (1 equiv), v2.1 \textbf{38/40} (2 equiv), v2.2 \textbf{37/40} (3 equiv) after closing test gaps discovered by survivors (RX divisor sweep 4--40, every-pin wait, pop-on-arrival, filter every pin, capture div sizes). \emph{Not yet re-run on v4.}
+  \item \textbf{External \texttt{sigrok-cli} Decoders (\texttt{tools/sigrok\_check.py}):} Decodes UART, SPI (4 modes), I$^2$C, USB LS/FS, CAN, 1-Wire, PS/2, JTAG, SWD, WS2812, and learned IR-NEC. Each carries a mutation ``tooth'' (holding back an edge must alter decoded output). Found zero firmware bugs (uncovered a real bug in sigrok's PS/2 decoder!).
+\end{itemize}
+
+\subsection{Public Blind Protocol Draw (\texttt{drand} Round 33759424, \texttt{docs/draw/})}
+To demonstrate post-fabrication reprogrammability on unseen protocols, six standards were drawn using public randomness (\texttt{drand} round \texttt{33759424}, randomness \texttt{c345712d...3de7c}) and implemented with \textbf{zero RTL changes}. \emph{Disclosure:} One session wrote both firmware and peer model (not blind two-agent), so \texttt{sigrok-cli} served as the independent judge.
+
+\begin{table}[htbp]
+\centering
+\caption{Six Randomly Drawn Protocols Implemented on Unchanged Silicon (\texttt{docs/instruments.md} \S16)}
+\label{tab:draw}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{2.2cm}L{3.5cm}C{1.1cm}C{1.5cm}C{1.4cm}C{1.6cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Firmware} & \color{white}\textbf{Protocol Role} & \color{white}\textbf{Words} & \color{white}\textbf{Ref Clk} & \color{white}\textbf{Build Time} & \color{white}\textbf{Min Slack} & \color{white}\textbf{External \texttt{sigrok-cli} Verdict} \\
+\midrule
+\texttt{draw\_sda2506.s} & Siemens SDA 2506-5 EEPROM & 153 & 12\,MHz & $\sim$9\,min & 16\,cyc & Cmd/addr/wr match; read offset 1 pulse (sigrok vs.\ datasheet) \\
+\rowcolor{softBg}\texttt{draw\_spdif.s} & S/PDIF TX (48\,kHz, 16b stereo) & 141 & 30.72\,MHz & 7\,min & TX eng. & PASS: 2,443 lines, 31,216 edges exact on 5-cyc grid \\
+\texttt{draw\_em4100.s} & EM4100 RFID Tag (RF/64 Manch.) & 104 & 12\,MHz & 22\,min & TX eng. & PASS: 5 tags \texttt{1A2B3C4D5E} \\
+\rowcolor{softBg}\texttt{draw\_microwire.s} & Microwire 93C46 EEPROM (16b) & 150 & 12\,MHz & 8\,min & 3\,cyc & PASS: EWEN, WRITE, READ, EWDS \\
+\texttt{draw\_cec.s} & HDMI-CEC Device (Addr 4) & 315 & 12\,MHz & 31\,min & 10\,cyc & PASS: ACK/NACK, Give/Report Phys Addr \\
+\rowcolor{softBg}\texttt{draw\_iec.s} & Commodore IEC Serial (Drive 8) & 273 & 12\,MHz & 10\,min & 8\,cyc & PASS: LISTEN/EOI/TALK/OK/UNTALK \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Live FPGA Hardware Verification Summary}
+\begin{table}[htbp]
+\centering
+\caption{Physical Board Runs on AMD AUP-ZU3 (XCZU3EG) Alone and Against Real TI LP-MSPM0G3519}
+\label{tab:board-runs}
+{\scriptsize
+\begin{tabularx}{\textwidth}{@{}L{1.8cm}L{3.1cm}L{2.1cm}L{2.4cm}X@{}}
+\toprule
+\rowcolor{neoSlate}\color{white}\textbf{Date} & \color{white}\textbf{Build / Core} & \color{white}\textbf{Mode / Clock} & \color{white}\textbf{Result} & \color{white}\textbf{Notes / Log Reference} \\
+\midrule
+2026-10-23 & v2.1 AUP-ZU3 & Stepped (HIL) & 14/14 PASS & First board run + 1\,Hz \texttt{blink.s} on LED0 \\
+\rowcolor{softBg}2026-10-29+ & v2.2 AUP-ZU3 & Stepped (HIL) & \textbf{67/67 PASS} & 11/11 sampled CRC-32 digests match RTL sim \\
+2026-11-06 & v2.2 + MSPM0G3519 & Free-run 12\,MHz & \textbf{148/148 PASS} & UART, SPI, I$^2$C both ways, 0 bad/stray bytes \\
+\rowcolor{softBg}2026-11-17 & v4 (pre-fine) + MSPM0 & Free-run 12\,MHz & \textbf{304/304 PASS} & Ethernet (5\,cyc/b), USB (4\,cyc/b), Late Guard A--D; HIL 60/67 (7 \texttt{cap\_*} harness bug, fixed \texttt{8ffa5a2}) \\
+2026-12-19 & \texttt{main} (\texttt{c0a18e5}) + MSPM0 & Free-run 12\,MHz & HIL \textbf{67/67}; v3 pass 265 & Cal/Eth/Guard PASS; USB flagged NOT VALID (old \texttt{gapless()}); 48\,MHz build rejected (44.4444\,MHz) \\
+\rowcolor{softBg}\textbf{2026-12-20} & \textbf{\texttt{main} + \texttt{mcu-gapless-slack}} & \textbf{Free-run 12\,MHz} & \textbf{HIL 67/67; USB 20/20 PASS} & 5 passes, \texttt{3647/3456 cyc $\rightarrow$ PASS}, \texttt{fail=0 timeout=0 invalid=0}; \texttt{fpga\_gapless\_com3.log.txt} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
