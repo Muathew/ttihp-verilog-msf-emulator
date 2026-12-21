@@ -124,6 +124,16 @@ def write_examples(out):
         msf_capture.write_vcd(os.path.join(out, name), events, end, RATE, ["line"] + [f"unused{i}" for i in range(1, 8)])
 
 
+def _find_gds_asset(gds, *patterns):
+    """Locate a file inside extracted GDS artifacts across flat and nested layouts."""
+    for pattern in patterns:
+        matches = sorted(glob.glob(os.path.join(gds, *pattern)))
+        if matches:
+            return matches[0]
+    checked = ", ".join(os.path.join(gds, *p) for p in patterns)
+    raise FileNotFoundError(f"Could not find GDS asset (checked: {checked})")
+
+
 def build(out, gds=None):
     if os.path.isdir(out):
         shutil.rmtree(out)
@@ -155,10 +165,27 @@ def build(out, gds=None):
             d = json.load(f)
         results["draw_record"] = {k: d[k] for k in ("round", "randomness", "drawn")}
     if gds:
-        with open(os.path.join(gds, "tt_submission", "pdk.json"), encoding="utf-8") as f:
+        pdk_path = _find_gds_asset(
+            gds,
+            ("tt_submission", "tt_submission", "pdk.json"),
+            ("tt_submission", "pdk.json"),
+            ("pdk.json",),
+        )
+        oas_path = _find_gds_asset(
+            gds,
+            ("tt_submission", "tt_submission", "*.oas"),
+            ("tt_submission", "*.oas"),
+            ("*.oas",),
+        )
+        render_path = _find_gds_asset(
+            gds,
+            ("gds_render", "gds_render.png"),
+            ("gds_render.png",),
+        )
+        with open(pdk_path, encoding="utf-8") as f:
             results["layout"]["pdk"] = json.load(f)["PDK"]
-        shutil.copy(glob.glob(os.path.join(gds, "tt_submission", "*.oas"))[0], os.path.join(out, "tinytapeout.oas"))
-        shutil.copy(os.path.join(gds, "gds_render", "gds_render.png"), out)
+        shutil.copy(oas_path, os.path.join(out, "tinytapeout.oas"))
+        shutil.copy(render_path, out)
     ds_web = os.path.join(ROOT, "datasheet", "web")
     if os.path.isdir(ds_web):
         shutil.copytree(ds_web, os.path.join(out, "datasheet", "web"))
