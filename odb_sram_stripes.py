@@ -11,10 +11,11 @@ script:
    columns are VGND, VDD! and VDDARRAY! columns are VPWR. The 2P_512x16 LEF
    declares every column as a PIN, 4.42 um wide in the two bit-cell arrays
    and 2.81 um wide in the band between them. In an array a VPWR column is
-   VDD! below a 6.4 um gap and VDDARRAY! above it; the LEF covers the gap
-   with an OBS, but the macro GDS has no Metal4 there (checked with gdstk on
-   23 Oct 2026), so a stripe across it only joins VDD! to VDDARRAY!, which
-   PDN_MACRO_CONNECTIONS ties to VPWR anyway.
+   VDD! below a 6.4 um gap and VDDARRAY! above it; IHP's LEF covers the
+   gap with an OBS (our copy leaves it open: macro/README.md), but the macro
+   GDS has no Metal4 there (checked with gdstk on 23 Oct and 21 Dec 2026), so a
+   stripe across it only joins VDD! to VDDARRAY!, which PDN_MACRO_CONNECTIONS
+   ties to VPWR anyway.
 2. Groups the columns into regions (array L, band, array R) at gaps wider
    than REGION_BREAK_UM.
 3. Moves every tile stripe that crosses the macro to the nearest free column

@@ -50,7 +50,9 @@ jobs:
     with:
       run_id: ${{ github.run_id }}
 
+  # Deploys all of Pages, which only main may do: on a branch the job could only fail.
   viewer:
+    if: github.ref == 'refs/heads/main'
     needs: gds
     runs-on: ubuntu-24.04
     permissions:

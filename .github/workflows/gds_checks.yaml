@@ -81,11 +81,12 @@ jobs:
           version: '2026-10-01'
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      # the cells' logic: the typical-corner liberty of the PDK the GDS action uses
+      # the cells' logic: the typical-corner liberty of the PDK this layout was built with
+      # (the action's tag moves: 89d42ee6 in November, e73adb40 since 3 Dec 2026)
       - name: Cell library
         run: >
           curl -sSfL -o stdcell_typ.lib
-          https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib
+          https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/$(jq -er .PDK_VERSION artifact/tt_submission/pdk.json)/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib
 
       - name: Netlist equals RTL
         run: python3 formal/netlist_equiv.py artifact/tt_submission/tt_um_msf.v --liberty stdcell_typ.lib --pdr-timeout 1800
