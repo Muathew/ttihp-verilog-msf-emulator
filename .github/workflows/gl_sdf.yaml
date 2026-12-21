@@ -24,7 +24,25 @@ permissions:
   contents: read
 
 jobs:
+  # So that this can be started while the gds run is still going. A run that ended red may
+  # still hold a layout; one that does not stops the jobs below at their download.
+  wait:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Wait for the gds run to finish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: repos/${{ github.repository }}/actions/runs/${{ inputs.run_id }}
+        run: |
+          while true; do
+            s=$(gh api "$RUN" --jq '"\(.status) \(.conclusion)"') || s="no answer"
+            case "$s" in completed*) echo "gds run: $s"; exit 0 ;; esac
+            sleep 60
+          done
+
   sdf:
+    needs: wait
     name: ${{ matrix.corner }}${{ matrix.random && ', random SRAM' || '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
