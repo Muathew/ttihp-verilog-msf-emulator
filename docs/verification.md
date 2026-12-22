@@ -321,18 +321,43 @@ edges show; that trace gets one extra CLK pulse in the idle gap after each frame
 
 ## 7. Hardening and sign-off — `tools/check_signoff.py`
 
-Every push runs the Tiny Tapeout GDS action: LibreLane on IHP SG13CMOS5L
-(the shuttle's process), then TT's precheck, a gate-level test and our
-sign-off check. The action stays green with timing violations, so
+The Tiny Tapeout GDS action (`gds.yaml`, started by hand: a run takes about
+2.5 hours) runs LibreLane on IHP SG13CMOS5L (the shuttle's process), then
+TT's precheck, a gate-level test, our sign-off check and the proof that the
+netlist equals the RTL (§7c). The action stays green with timing violations, so
 `tools/check_signoff.py` reads LibreLane's metrics and fails unless setup
 and hold slack are at least 0 in all three corners (slow 1.08 V 125 °C,
 typical 1.20 V 25 °C, fast 1.32 V −40 °C), with no setup or hold
 violations and no routing DRC, antenna or LVS errors. Max-slew and max-cap
 violations are printed as warnings.
 
-**The clock is signed off at 30 ns (33 MHz) in every corner**
-(`src/signoff.sdc`), while placement and routing aim at 20 ns
-(`src/pnr.sdc`). The worst path is an SRAM read (6.7 ns clock-to-output in
+**v4 on 8x4 is signed off at 20 ns (50 MHz) in every corner**
+(`src/signoff.sdc`), while placement and routing aim at 18 ns
+(`src/pnr.sdc`):
+
+| Run | Commit | Std cells | Util. | Setup slack at 20 ns, slow / typical | Hold slack, fast | Setup / hold violations | Max-slew / max-cap warnings | Route DRC, antenna, LVS | Signed off |
+|---|---|---|---|---|---|---|---|---|---|
+| CI 50721837225 | d79fc54 | 28 549 | 63.0 % | +3.16 / +4.56 ns | 0.22 ns | 0 / 0 | 0 / 1 | 0, 0, 0 | yes, with the IR-drop report off |
+| **[CI 50908042888](https://github.com/Muathew/ttihp-verilog-msf-emulator/actions/runs/50908042888), the layout to submit** | 431594c: `tt-gds-action@ttihp27a`, LibreLane 3.1.0rc1, PDK `e73adb40` | 28 562 | 63.0 % | **+3.17 / +4.50 ns** | 0.22 ns | 0 / 0 | 0 / 0 | 0, 0, 0 | yes |
+
+* **Corners:** setup slack at the fast corner is +4.99 ns; hold is +0.49 ns at the typical corner
+  and +0.95 ns at the slow one.
+* **Worst paths:** at the slow corner, an SRAM read to a flop. At the typical and fast corners, the
+  pad `ui_in[5]` into fine mode's falling-edge flop, which has half a cycle: the constraints give
+  the pad 4 ns (a fifth of the period), which leaves 6 ns for the wire. Between flops those two
+  corners have 9.4 ns or more.
+* **Power grid:** the IR-drop report, which the competition's FAQ asks entrants to read, says "All
+  shapes on net VPWR are connected" and the same of VGND. The worst drop is 0.21 mV on VPWR and
+  0.18 mV on VGND (typical corner). It was off in the run before; what turning it on took is in
+  [`sram-power-integration.md`](sram-power-integration.md) §9.
+* **DRC:** the precheck passes its ten checks, KLayout's SG13CMOS5L deck among them. Magic reports
+  416,536 errors, every one inside an SRAM macro, which the FAQ says to expect.
+* **Netlist:** the SHA-256 of the run's `tt_submission/tt_um_msf.v` is
+  `530a804202b75f18daea8f887ef2a8f4bec9850a65d563a0875408ab91ee18c9`. The tag `v4.0` marks the
+  commit whose RTL and layout settings are this run's.
+
+**v2.2 on 6x4 was signed off at 30 ns (33 MHz) in every corner**, with
+placement and routing aimed at 20 ns. The worst path is an SRAM read (6.7 ns clock-to-output in
 the slow library) through decode and the ALU into the register file.
 Aiming at 30 ns, the tools left it at 33.2 ns; aiming at 20 ns, they make
 it 27.5–28.4 ns, which meets 30 ns. At the typical corner the same layout
@@ -348,17 +373,11 @@ typical silicon), but only the slow corner is promised.
 | local F | 6ea46bd's RTL + design repair (`src/config.json`) | 18 220 | 47.3 % | +1.24 / +11.02 ns | 0.07 ns | 0 / 0 | 2 / 2 | 0, 0, 0 | yes |
 | **CI 42393871451, the shuttle's flow** | df70880: `tt-gds-action@ttihp27a`, LibreLane 3.1.0.dev4, PDK `89d42ee6`, `SYNTH_STRATEGY` pinned | 17 245 | 46.5 % | **+3.62 / +11.93 ns** | 0.08 ns | 0 / 0 | 3 / 1 | 0, 0, 0 | yes |
 
-The table above is v2.2 on 6x4. **v4 on 8x4 is signed off at 20 ns (50 MHz) in every corner**
-(CI 44698976647, 970d4b8, 20 Nov, with fine mode; placement and routing aim at 18 ns): setup
-slack slow +2.27 ns, typical +3.89 ns, fast +4.58 ns; hold +0.29 ns at the fast corner; 64.1 %
-utilisation; routing DRC, antenna and LVS clean; precheck, the gate-level tests and
-`netlist_equiv.py` pass, and `check_signoff.py` prints "signed off". At the typical and fast
-corners the worst path is now a pad into fine mode's falling-edge flop, which has half a cycle:
-the constraints give the pad 4 ns (a fifth of the period), which leaves 6 ns for the wire
-(+2.73 ns at the slow corner, where an SRAM read to a flop is worst). One max-slew warning:
-`B_ADDR[8]` of one SRAM at the slow corner, 0.596 ns against 0.595 ns. The run before fine mode
-(CI 44499734618, dfa4c86, 19 Nov) had slow +3.36, typical +9.69, fast +12.84 ns, hold +0.26 ns,
-62.7 % utilisation and no slew warning. Two changes got v4 to 50 MHz
+**How v4 got to 50 MHz.** It first signed off at 20 ns on 19 Nov (CI 44499734618, dfa4c86: slow
++3.36, typical +9.69, fast +12.84 ns, hold +0.26 ns, 62.7 % utilisation), and with fine mode on
+20 Nov (CI 44698976647, 970d4b8: slow +2.27, typical +3.89, fast +4.58 ns, hold +0.29 ns, 64.1 %,
+one max-slew warning). On 29 Nov the hold margins were retuned
+([`physical-optimisation.md`](physical-optimisation.md)). The 19 Nov sign-off took two changes
 ([`v4-open-problems.md`](v4-open-problems.md) B): the boot ROM registers its address rather than
 its word (784a270), which takes the 128-word lookup out of the fetch cycle, and the wire model
 before extraction uses 1.95 times the tech LEF's capacitance (`LAYERS_RC` in `src/config.json`),
@@ -371,7 +390,7 @@ at 18 ns and the routed slow corner missed 20 ns by 0.02 ns (CI 44379389831).
 GitHub answers "Not Found" for the 11 CI runs of 15 to 20 Nov 2026 that these documents cite
 (ids 43740378700 to 44821883241; checked 21 Dec). Their numbers were read from the runs' own logs
 at the time and are kept as history. Nothing current rests on them: the layout, its sign-off and
-its gate-level runs are those of the table above.
+its gate-level runs are those of the v4 table at the top of this section.
 
 **Design repair** (repair again after global routing, wires at most 300 µm,
 30 % margin on slew and capacitance) is in `src/config.json` from 28 Oct.
@@ -400,23 +419,22 @@ boots firmware through the parallel loader as the chip will, then sends
 UART with every bit exactly `BIT` cycles for a whole message
 (`uart_tx.s`), runs two threads at once (`thread_demo.s`), and answers as
 a SPI flash (`spi_flash.s`) at a 14-cycle SCK half period. All five pass
-on the netlists of run 40085473871 and local run F. The UART test found a real bug: the
+on the netlists of run 40085473871, local run F and, for v4, CI 50908042888. The UART test found a real bug: the
 boot ROM let `uio[0]` go low for one cycle when it handed over, which a
 receiver takes as a start bit (fixed in 6ea46bd).
 
 **Gate-level tests with delays** (`test/run_gl_sdf.py`; in CI, `gl_sdf.yaml`, v4). The same five
-tests on the netlist of CI 44698976647 (fine mode) with that run's SDF, every cell and wire delay
+tests on the netlist of CI 50908042888 with that run's SDF, every cell and wire delay
 of a corner and the SRAM macros' read time (6.5 ns slow, 2.4 ns fast), at 20 ns, the sign-off
-clock (CI 44821883241, 20 Nov):
+clock ([CI 50920169207](https://github.com/Muathew/ttihp-verilog-msf-emulator/actions/runs/50920169207), 22 Dec):
 
 | Corner | SRAM at power-up | Clock at an SRAM's pin | Result |
 |---|---|---|---|
-| slow (1.08 V, 125 °C) | zeros | 1.122 ns after the top | 5 of 5 |
+| slow (1.08 V, 125 °C) | zeros | 1.180 ns after the top | 5 of 5 |
 | fast (1.32 V, −40 °C) | zeros | 0.504 ns | 5 of 5 |
-| slow | random words | 1.122 ns | 5 of 5 |
+| slow | random words | 1.180 ns | 5 of 5 |
 
-The layout before fine mode (CI 44499734618) gave the same results on 19 Nov, run locally (clock
-at the SRAM 1.107 and 0.514 ns). A sixth test, `gl_sdf_probe`, measures the clock's arrival at an
+The layouts of 19 and 20 Nov gave the same results. A sixth test, `gl_sdf_probe`, measures the clock's arrival at an
 SRAM macro and fails if it is not later than at the top, so a run whose annotation did not happen
 cannot pass; the runner also fails on any SDF error except the header's empty typical voltage and
 temperature. Icarus runs no timing checks: a setup or hold violation would show only as
@@ -432,7 +450,8 @@ jobs on the repository (an account limit on Actions), so the later runs built th
 layout but never ran their precheck, gate-level test or sign-off job.
 `check_signoff.py`, the gate-level tests and the precheck (`precheck.py` from
 tt-support-tools, branch `ihp-sg13cmos5l` at d66cf17) were run by hand on
-their artifacts; the precheck passed on the layouts of run 40085473871 and local run F. Before the move to CMOS5L, v2.0 hardened on SG13G2 at 40 ns
+their artifacts; the precheck passed on the layouts of run 40085473871 and local run F. CI has run all
+of them since the repository went public (18 Nov). Before the move to CMOS5L, v2.0 hardened on SG13G2 at 40 ns
 with 23.09 ns to spare at the slow corner (run 39022166820, 17 Oct) and at
 20 ns with 3.09 ns (run 39633377026). v1 never hardened (`history.md` §5).
 
@@ -472,7 +491,7 @@ earlier run's layout, at the commit that layout was built from.
 
 * **What is proved:** from reset, on every cycle and for every sequence of
   inputs (including later resets), `uo_out`, `uio_out` and `uio_oe` are
-  the same, and so is every pin of both SRAM macros. The macros are cut
+  the same, and so is every pin of the SRAM macros. The macros are cut
   out as black boxes: their inputs are compared, their outputs are free
   inputs shared by both designs, so the result holds whatever the SRAM
   returns.
@@ -486,7 +505,10 @@ earlier run's layout, at the commit that layout was built from.
 * **Not covered:** timing (that is §7), and the netlist's behaviour before
   its first reset.
 
-On the netlist of CI run 40085473871 (commit 6ea46bd): **equivalent**, in
+On v4's netlist, CI 50908042888: **equivalent**, in 3 min 34 s (miter: 147
+inputs, 4 737 flops, 118 753 AND gates).
+
+On v2.2's, CI run 40085473871 (commit 6ea46bd): **equivalent**, in
 8 min 43 s (miter: 83 inputs, 3 176 flops, 75 053 AND gates). Three
 deliberate bugs put into that netlist:
 
@@ -597,7 +619,7 @@ change behaviour.
 | A host can halt, single-step and read the core's state through the pins | `test_debug.test_debug_single_step`: hand-driven clock, PC trace and register read between edges |
 | Timing faults can be injected by exact amounts | `test_faults`: each knob measured at the pins; a one-cycle step in the UART bit time moves a receiver from pass to fail exactly where its geometry predicts |
 | The design fits its 6x4 tiles on CMOS5L, on the shuttle's own flow, and runs at 33 MHz in every corner, 50 MHz at the typical one | §7: CI 42393871451 on `tt-gds-action@ttihp27a`: 46.5 % utilisation; at 30 ns, setup and hold met in all three corners (slow +3.62 ns, typical +11.93 ns, fast +14.00 ns, hold +0.08 ns), no routing DRC, antenna or LVS errors; precheck, gate-level tests and netlist = RTL pass |
-| v4 fits 8x4 tiles with four SRAM macros and runs at 50 MHz in every corner | §7: CI 44698976647 (20 Nov, with fine mode): at 20 ns, setup and hold met in all three corners (slow +2.27 ns, typical +3.89 ns, fast +4.58 ns, hold +0.29 ns), 64.1 % utilisation, no routing DRC, antenna or LVS errors; precheck, gate-level tests and netlist = RTL pass |
+| v4 fits 8x4 tiles with four SRAM macros and runs at 50 MHz in every corner | §7: CI 50908042888 (21 Dec): at 20 ns, setup and hold met in all three corners (slow +3.17 ns, typical +4.50 ns, fast +4.99 ns, hold +0.22 ns), 63.0 % utilisation, no routing DRC, antenna or LVS errors, every VPWR and VGND shape connected; precheck, gate-level tests (also with the layout's delays) and netlist = RTL pass |
 | The layout is the RTL, so every check above applies to it | `netlist_equiv.py` (§7c): the routed netlist is proved equivalent to the RTL from reset, for all inputs and all time, with the SRAMs as black boxes. Of three bugs put into the netlist, two are found and the third, deep in the receiver, is left undecided: the tool never calls a broken netlist equivalent. The netlist also boots and runs firmware in gate-level simulation (§7) |
 | The tests catch a broken design, not only pass a working one | 39 of 40 sampled single-bit mutants killed on v2.0, 38 of 40 on v2.1, 37 of 40 on v2.2; every survivor cannot change behaviour (§8) |
 

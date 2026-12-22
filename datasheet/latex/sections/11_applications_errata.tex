@@ -100,7 +100,7 @@ Table~\ref{tab:errata} collects every known discrepancy, subtle corner case, unb
 \rowcolor{softBg}\textbf{SW1} & \texttt{firmware/msf.inc} & Header comments say \texttt{FIFO\_CFG}/\texttt{CAP\_BUF} base is 10 bits (\texttt{9:0}) and \texttt{CAP\_STAT} addr is \texttt{9:0}; \texttt{ST\_LATE} (\texttt{0x4000}) is omitted. & Actual v4 RTL puts base bit~10 in \texttt{FIFO\_CFG[13]} and \texttt{CAP\_BUF[14]}; \texttt{CAP\_STAT[10:0]}. Define \texttt{ST\_LATE=0x4000} locally. \\
 \textbf{SW2} & Legacy \texttt{0x3FF} mask & \texttt{la\_stream.s}, \texttt{logic\_analyzer.s}, \texttt{pinfind.s}, \texttt{flight.inc} mask \texttt{CAP\_STAT}/\texttt{TPOS} with \texttt{0x3FF}. & Safe as shipped (buffers $<$1,024); change to \texttt{0x7FF} if relocating buffers to 1,024--2,047. \\
 \rowcolor{softBg}\textbf{SW3} & \texttt{bootloader.s} & Line 19 comment says ``128--1023 code''; \texttt{fpga/ps/loader/src/main.c} still checks 1,024 words. & Hardware/ROM write all 2,048 words (\texttt{MEM\_A} uses \texttt{qb[10:0]}); update host loader if image $>$1,024\,w. \\
-\textbf{SW4} & \texttt{site/results.json} & Existing Pyodide playground JSON still shows v2.2 6$\times$4 30\,ns CI \texttt{42393871451} metrics. & This datasheet reflects v4.0 8$\times$4 50\,MHz (CI \texttt{44698976647} + A3). \\
+\textbf{SW4} & \texttt{site/results.json} & The playground showed v2.2 6$\times$4 30\,ns metrics until 22\,Dec 2026. & Fixed: it shows v4.0 8$\times$4 50\,MHz (CI \texttt{50908042888}), as this datasheet does. \\
 \rowcolor{softBg}\textbf{HW1} & FPGA 48\,MHz DPLL & On 19\,Dec 2026, \texttt{build.tcl --mhz 48} generated \texttt{pl\_clk0 = 44.4444\,MHz} instead of 48.000\,MHz; clock guard rejected it. & No board run has executed above 12\,MHz yet. Adjust DPLL divider/config before 48\,MHz bench run. \\
 \textbf{HW2} & \texttt{fpga/rtl} ROM & Unused \texttt{fpga/rtl/tt\_um\_msf\_bootrom\_data.v} remains in tree; ROM wrapper registers output vs.\ \texttt{src/} addr. & 128 words match (verified 23\,Nov); re-compare manually after any ROM edit. \\
 \rowcolor{softBg}\textbf{HW3} & ASIC Open Items & No CMOS5L silicon; pad speed unmeasured; \texttt{ui\_in$\rightarrow$uo\_out} false path not checked vs.\ STA report; B3 hold unc.\ (0.10\,ns) undecided; \texttt{d\_mode} Magic DRC noise. & Tracked in \texttt{v4-open-problems.md} \& \texttt{physical-optimisation.md}. KLayout precheck is 0 items. \\
@@ -246,7 +246,7 @@ In keeping with the competition brief's transparency requirement (\texttt{docs/a
 \textbf{\color{tiRed}Key Numbers (\texttt{MSFS004A})}
 \begin{itemize}[leftmargin=1em,itemsep=0.8pt]
   \item Die: 1724.16$\times$710.64\,$\mu$m (8$\times$4 CMOS5L), 4$\times$ 512$\times$16 SRAM
-  \item ASIC Sign-Off: \textbf{20\,ns (50\,MHz)} all corners (A3: +2.80\,ns slow, +0.26\,ns fast hold, 0 slew warn, 22.5\,mW typ)
+  \item ASIC Sign-Off: \textbf{20\,ns (50\,MHz)} all corners (CI \texttt{50908042888}: +3.17\,ns slow, +0.22\,ns fast hold, 0 slew warn)
   \item FPGA (XCZU3EG): 2,620 LUT, 1,648 FF, 2 RAMB18, 0 DSP
   \item Evidence: 336 cocotb / 81 mods; F17 proved all time; 67/67 HIL; 304/304 MSPM0 (12\,MHz); 80 \texttt{.s} + 3 \texttt{.msf}
 \end{itemize}

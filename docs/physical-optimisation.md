@@ -163,11 +163,25 @@ every block fence costs horizontal wiring.
    macro's hold delay and buffering stay local and no delay cell drives the bus across
    the die. That needs the netlist-equivalence check and is a separate change.
 
-## 6. Not yet done
+## 6. The chosen settings in CI
 
-* A CI GDS run of the chosen settings, which also runs Magic DRC (skipped in the
-  variants here to save 40 minutes each. On this flow the DRC gate is KLayout's, in the
-  precheck).
+CI 50908042888 (21 Dec, [`verification.md`](verification.md) §7) hardened A3's settings on the
+shuttle's flow of that week, LibreLane 3.1.0rc1 with PDK `e73adb40`, newer than this study's:
+
+| | A3, here | CI 50908042888 |
+|---|---|---|
+| Setup slack at 20 ns, slow / typical / fast | +2.80 / +4.51 / +5.01 ns | +3.17 / +4.50 / +4.99 ns |
+| Hold slack, fast | +0.26 ns | +0.22 ns |
+| Slew warnings | 0 | 0 |
+| Standard-cell area | 415,046 µm² | 407,474 µm² |
+| Wiring | 1.69 m | 1.54 m |
+| Power (typical), the flow's own report | 22.5 mW | 12.8 mW |
+
+The RTL and the settings are the same, so the differences come from the newer tools and
+libraries. Which of them halves the power figure was not looked into: take it as an estimate
+of 13 to 23 mW, not a measurement. That run also ran Magic DRC, skipped in the variants here
+to save 40 minutes each: 416,536 errors, all inside the SRAM macros. The DRC gate is
+KLayout's, in the precheck, which passes.
 
 ## 7. Pictures
 

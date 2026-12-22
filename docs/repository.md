@@ -74,5 +74,5 @@ python tools/msf_boot.py firmware/uart_tx.s --port COM5   # load onto silicon
 | [FPGA port](fpga.md), [FPGA PS software](../fpga/ps/README.md) | AUP-ZU3 board mapping, build, status; the Zynq loader and C protocol tests |
 | [Test suite](../test/README.md) | running the cocotb tests |
 | [History](history.md), [The brief and prior art](research.md), earlier plans [v2.2](plan.md) and [v3](plan-v3.md) | decisions and problems as a log; what the brief asks for and prior art |
-| [GDS viewer](https://muathew.github.io/ttihp-verilog-msf-emulator/) | 3D view of the hardened layout (of v2.2) |
+| [Playground and results](https://muathew.github.io/ttihp-verilog-msf-emulator/) | the assembler, checker and model in a browser, the layout's figures, and a link to its 3D view |
 | [Layout picture](img/chip_A3.png), [hold cells](img/hold_cells_old_A3_B3.png) | the v4 hardened chip (A3) as a PNG, and where the hold delay cells sit in the 20 Nov layout, A3 and B3 |

@@ -75,7 +75,7 @@
     \rowcolor{neoSlate}\color{white}\textbf{Parameter} & \color{white}\textbf{Specification} \\
     Part Number / Top & \texttt{MSFCORE-V4} / \texttt{tt\_um\_msf} \\
     \rowcolor{softBg}Entry / Origin & Jane Street Protocol-Emulator ASIC Competition \\
-    ASIC Process / PDK & IHP SG13CMOS5L (\texttt{89d42ee6}), LibreLane 3.1.0.dev4 \\
+    ASIC Process / PDK & IHP SG13CMOS5L (\texttt{e73adb40}), LibreLane 3.1.0rc1 \\
     \rowcolor{softBg}Tile Size / Die Area & 8$\times$4 Tiny Tapeout tiles (1724.16$\times$710.64\,$\mu$m) \\
     Digital I/O Pins & 24 (8 \texttt{ui\_in}, 8 \texttt{uo\_out}, 8 bidir \texttt{uio}) + \texttt{clk}, \texttt{rst\_n}, \texttt{ena} \\
     \rowcolor{softBg}Core Clock (Sign-Off) & 50\,MHz (20\,ns), all PVT corners; 48\,MHz in \texttt{info.yaml} \\
@@ -239,6 +239,7 @@ v3.0 & 2026-11-08 -- 09 & CMOS5L (6$\times$4) & Added D/E decode stage (20\,ns t
 \rowcolor{softBg}\textbf{v4.0} & \textbf{2026-11-11 -- 23} & \textbf{CMOS5L (8$\times$4)} & \textbf{Current ASIC ISA.} Review fixes (B1 store-ahead=3, B2 2-FF reset sync, B4 registered glitchless pads, B5 bank-0 port-A gate, B7 SDC false path); 4$\times$ SRAM macros (\textbf{2,048$\times$16}, 11-bit PC); \texttt{ESEL} + port pages 0--3; \textbf{Timed Pins (\texttt{AT}/\texttt{TS}, F17 proved for all time by k-induction)}; \textbf{2nd engine set}; external clock, general stuffing, error flags, \textbf{fine mode} (10BASE-T $\pm$13.5\,ns); ROM autobaud (\texttt{0xFF}); \texttt{CHIPID}/\texttt{CHIPVER}/\texttt{CHIPCAPS}/\texttt{CNT\_H}; \texttt{msfc} compiler. Fixed SRAM VPWR/VGND short (15\,Nov). \textbf{Signed off at 20\,ns (50\,MHz) all corners} (20\,Nov, CI \texttt{44698976647}, fine mode). GL-SDF slow/fast/random-SRAM pass (CI \texttt{44821883241}). AUP-ZU3 v4 board test: 304/304 vs MSPM0 (17\,Nov). \\
 v4.0-A3 & 2026-11-28 -- 29 & CMOS5L (8$\times$4) & Physical optimisation (\texttt{opt-hold}): post-CTS/GRT hold margins retuned to 0.25/0.30\,ns (run A3: $-$318 hold cells, slow setup +2.80\,ns, fast hold +0.26\,ns, \textbf{0 slew warnings}). \\
 \rowcolor{softBg}MSFS004A & 2026-12-19 -- 20 & CMOS5L / XCZU3EG & Rebuilt \texttt{main} on AUP-ZU3 (12\,MHz WNS +40.606\,ns, WHS +0.004\,ns); HIL 67/67 PASS; \texttt{mcu-gapless-slack} merged (20/20 USB checks PASS at \texttt{3647/3456 cyc}). 48\,MHz DPLL build rejected at 44.4444\,MHz by clock guard. \\
+\textbf{v4.0 (tag)} & \textbf{2026-12-21 -- 22} & \textbf{CMOS5L (8$\times$4)} & \textbf{Layout to submit: CI \texttt{50908042888}} (\texttt{431594c}): 20\,ns in every corner, slow setup +3.17\,ns, fast hold +0.22\,ns, 28,562 cells, 0 slew/cap warnings; IR-drop report on, every VPWR and VGND shape connected; GL-SDF slow/fast/random-SRAM pass (CI \texttt{50920169207}). \\
 \bottomrule
 \end{tabularx}}
 
@@ -302,7 +303,7 @@ Engine Sets / Pin Banks & 1 set; \texttt{uio} only & 1 set; \texttt{uio} only & 
 \rowcolor{softBg}External Clock \& Stuffing & Divider only; USB 6-ones & Divider only; USB 6-ones & \textbf{Ext clk (RX 2 cyc, TX 6 cyc); HDLC/CAN/USB; errors} \\
 10BASE-T RX Mode 3 & None & 10\,ns random / 5\,ns worst & \textbf{Fine dual-edge mode: 13.5\,ns 802.3 (15\,ns worst)} \\
 \rowcolor{softBg}Boot ROM Autobaud \& ID & Fixed 104 cyc/bit; no ID & Fixed 104 cyc/bit; no ID & \textbf{\texttt{0xFF} autobaud (\texttt{ui\_in[3]}); \texttt{CHIPID}/\texttt{VER}/\texttt{CAPS}/\texttt{CNT\_H}} \\
-All-Corner Sign-Off Clock & 30\,ns (33\,MHz, CI \texttt{42393871451}) & Not completed on 6$\times$4 & \textbf{20\,ns (50\,MHz, CI \texttt{44698976647} + A3)} \\
+All-Corner Sign-Off Clock & 30\,ns (33\,MHz, CI \texttt{42393871451}) & Not completed on 6$\times$4 & \textbf{20\,ns (50\,MHz, CI \texttt{50908042888})} \\
 \bottomrule
 \end{tabularx}}
 \end{table}

@@ -329,6 +329,15 @@ below means a local run unless it says CI.
   Nothing was deleted. Until space is freed the `docs` workflow (Tiny Tapeout's own action, which uploads
   the PDF) stays red whatever the repository holds.
 
+### I7. `main` was hardened with the IR-drop report off (21 Dec, fixed the same day)
+* **Where:** `src/config.json`, `RUN_IRDROP_REPORT: false` in d79fc54.
+* **What:** LibreLane 3.1.0rc1's report took 26 VPWR stripes over the SRAM LEF's Metal4
+  obstruction for shorts and stopped the run. Turning it off let the layout through, but the
+  report is the one the competition's FAQ asks entrants to read.
+* **Fix:** 431594c opens the obstruction where the macro has no metal and turns the report back
+  on. CI 50908042888: every VPWR and VGND shape connected
+  ([sram-power-integration.md](sram-power-integration.md) §9).
+
 ### D1. `isa.md` named the page-2 reads wrongly
 * **Where:** `docs/isa.md` 6.9, the port table: `TX_OPT ra`, `RX_OPT ra`, `ERR ra`, `TX_EXT ra`,
   `RX_EXT ra`.

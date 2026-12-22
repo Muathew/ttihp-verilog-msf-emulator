@@ -34,7 +34,7 @@ generic building blocks that firmware composes into protocols.
 | Capture engine | a logic analyser: records 8 pins into an SRAM ring buffer every *n* cycles (two samples a word, or a word per change with its time), level or edge trigger with pre-trigger history, using only data-RAM cycles the core leaves free |
 | Pins | `uio[7:0]` with per-bit set/clear/toggle/write of OUT and OE (open drain = OE), `uo_out[7:0]` written by firmware, `ui_in[7:0]` readable; all inputs pass a 2-flip-flop synchroniser; an optional glitch filter per `uio` pin removes pulses shorter than 1-15 cycles |
 | Identity (v4) | `ESEL #6` then `PR`: chip ID `MS`, ISA version, capability bits, and the high half of a 32-bit cycle counter; a v2.2 or v3 chip reads 0, so a host tool can tell the generations apart |
-| Clock | up to 50 MHz in every corner (signed off at 20 ns, slow corner 1.08 V 125 °C included, with 2.27 ns to spare there); `info.yaml` asks for 48 MHz, USB full speed at 4 cycles a bit. The demos run at 12 or 20 MHz (`docs/verification.md` §7) |
+| Clock | up to 50 MHz in every corner (signed off at 20 ns, slow corner 1.08 V 125 °C included, with 3.17 ns to spare there); `info.yaml` asks for 48 MHz, USB full speed at 4 cycles a bit. The demos run at 12 or 20 MHz (`docs/verification.md` §7) |
 | Power | about 1.8-2.1 mW at 12.5 MHz (v2.2, typical corner, estimated from the routed netlist with a gate-level workload; `docs/verification.md` §7b) |
 
 ### Timing model (what makes bit-banging exact)

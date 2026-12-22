@@ -238,7 +238,7 @@ async function loadResults() {
   if (params.get("rec")) $("rec").value = params.get("rec");
   const l = r.layout;
   let h = `<h3>The layout</h3><p>${esc(l.process)}, ${l.cells.toLocaleString("en")} cells at ${l.utilisation_percent} % utilisation, on ${esc(l.flow)}.
-    Timing met at ${l.clock_ns} ns (33 MHz) in every corner. ${l.drc} DRC, ${l.antenna} antenna and ${l.lvs} LVS errors.
+    Timing met at ${l.clock_ns} ns (${Math.round(1000 / l.clock_ns)} MHz) in every corner. ${l.drc} DRC, ${l.antenna} antenna and ${l.lvs} LVS errors.
     CI run <code>${esc(l.run)}</code>.</p>
     <div class="scroll"><table><tr><th>Slack</th><th class="num">Slow, 1.08 V 125 °C</th><th class="num">Typical</th><th class="num">Fast</th><th class="num">Hold, worst</th></tr>
     <tr><td>ns</td><td class="num">+${l.slack_ns.slow}</td><td class="num">+${l.slack_ns.typical}</td><td class="num">+${l.slack_ns.fast}</td><td class="num">+${l.slack_ns.hold}</td></tr></table></div>`;

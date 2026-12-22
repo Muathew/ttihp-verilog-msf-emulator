@@ -106,6 +106,12 @@ are not errors: they are claims this machine cannot test.
   sample is a free input (sound: nothing in a rising-edge model fixes a pin between two rising
   edges). Merged into `v4` and `main`.
 
+* **Update 22 Dec: the current layout.** CI 50908042888 (431594c) signs off at 20 ns in every
+  corner with the IR-drop report on: setup slack slow +3.17 ns, typical +4.50, fast +4.99; hold
+  +0.22 ns; no slew or capacitance warning. The SDF gate-level runs on it pass in all three
+  configurations (CI 50920169207). It replaces the layouts of 19 and 20 Nov below
+  ([`verification.md`](verification.md) §7).
+
 * **Update 20 Dec: the MCU build's stream check.** In the 17 Nov MCU console log
   (`v3_board_mcu_console.log.txt`, from line 757; `*.log.txt` is not committed) every USB
   pass reads `stream 3647/3456 cycles -> PASS`: 3,647 cycles measured for 108 words of 32.

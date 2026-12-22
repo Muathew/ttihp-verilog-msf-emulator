@@ -70,7 +70,8 @@ v2.2 \texttt{uart\_tx.s} (sending) & 12.5\,MHz & 1.77\,mW & 1.07\,mW & 0.42\,mW 
 v2.2 Tight \texttt{JMP} self-loop & 12.5\,MHz & 1.89\,mW & 1.07\,mW & 0.42\,mW & 0.24\,mW & 0.16\,mW (leakage 31\,$\mu$W) \\
 \midrule
 \rowcolor{softBg}v4 20\,Nov (CI \texttt{44804435137}) & 50.0\,MHz & \textbf{22.7\,mW} & \multicolumn{4}{l}{Std-cell area 420,983\,$\mu$m$^2$; 5,434 hold cells (OpenSTA typ 1.20\,V 25$^\circ$C)} \\
-v4 \textbf{A3} (current \texttt{config.json}) & 50.0\,MHz & \textbf{22.5\,mW} & \multicolumn{4}{l}{Std-cell area 415,046\,$\mu$m$^2$; 5,116 hold cells; 0 slew warnings} \\
+v4 \textbf{A3} (29\,Nov, local replay) & 50.0\,MHz & \textbf{22.5\,mW} & \multicolumn{4}{l}{Std-cell area 415,046\,$\mu$m$^2$; 5,116 hold cells; 0 slew warnings} \\
+\textbf{v4 21\,Dec (CI \texttt{50908042888})} & 50.0\,MHz & \textbf{12.8\,mW} & \multicolumn{4}{l}{Same RTL and settings as A3, newer LibreLane and PDK; the gap between the two is not explained} \\
 \rowcolor{softBg}v4 B3 (0.10\,ns hold unc., proposed) & 50.0\,MHz & 21.8\,mW & \multicolumn{4}{l}{Std-cell area 376,062\,$\mu$m$^2$; 2,857 hold cells ($-$4\% power)} \\
 v4 F2 (B3 + 600\,$\mu$m placer rep.) & 50.0\,MHz & 21.5\,mW & \multicolumn{4}{l}{Std-cell area 367,792\,$\mu$m$^2$; 1,186 repeaters ($-$5\% power)} \\
 \bottomrule

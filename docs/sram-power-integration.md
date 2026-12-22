@@ -304,3 +304,25 @@ those signals ("will not be driven", 138 warnings), and `-gspecify` does not hel
 `gl_test` action installs `iverilog_13.0-1_amd64.deb` from TinyTapeout/iverilog, which
 drives them. After switching versions, delete `test/sim_build/gl` (`make clean` does not
 remove it): a `.vvp` compiled by 12.0 will not run on 13.0.
+
+## 9. The IR-drop report, and the one change to the SRAM's LEF (21 Dec)
+
+The competition's FAQ asks entrants to check that the IR-drop report says all VPWR and VGND
+shapes are connected. When the shuttle's flow moved to LibreLane 3.1.0rc1 the report stopped the
+run (PSM-0069) on this layout, and `main` was hardened with it switched off (d79fc54, CI
+50721837225).
+
+* **Cause:** the band described in section 7. IHP's LEF draws a Metal4 obstruction between each
+  column's `VDD!` and `VDDARRAY!` pins, 26 of our VPWR stripes cross it, and the new report
+  counts a stripe over an obstruction as a short (PSM-0043).
+* **Fix (431594c):** our copy of the LEF leaves out those 16 obstruction rectangles. The macro's
+  GDS has no metal there. [`macro/README.md`](../macro/README.md) has the details.
+* **What did not change:** the pins. The FAQ also warns against editing only the LEF, because the
+  chip's top level puts vias where the LEF says the power pins are. The LEF's pin section is
+  IHP's, unchanged, and the GDS is IHP's.
+* **Result ([CI 50908042888](https://github.com/Muathew/ttihp-verilog-msf-emulator/actions/runs/50908042888)):** "All shapes on net VPWR are connected", and the same of
+  VGND, with a worst drop of 0.21 mV and 0.18 mV. LVS is clean, the precheck passes, and timing
+  moved by less than 0.1 ns against the run with the report off.
+
+The 258 `PSM-0038` and 14 `PSM-0039` messages in the log of `GeneratePDN` are not this report:
+that step runs before `Project.ExtendPowerStripes` connects the columns (section 2).
