@@ -576,7 +576,7 @@
   const gdsStatus = document.getElementById("gds3d-status");
   if (gdsLoad && gdsOpen && gdsWrap && gdsFrame) {
     const isHttp = location.protocol === "http:" || location.protocol === "https:";
-    let viewerUrl = "https://muathew.github.io/ttihp-verilog-msf-emulator/";
+    let viewerUrl = "https://muathew.github.io/ttihp-msf-protocol-emulator/";
     const setViewer = (pdk, oasUrl) => {
       viewerUrl = `https://gds-viewer.tinytapeout.com/?pdk=${encodeURIComponent(pdk)}&model=${encodeURIComponent(oasUrl)}`;
       gdsOpen.href = viewerUrl;

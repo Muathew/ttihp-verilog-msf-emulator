@@ -10,7 +10,7 @@ in every corner, its netlist run with the sign-off delays at that clock, formall
 C protocol tests pass. Not yet: six of the controller's assertions (F3's timeouts, F8) are proved
 to depth 16 only** ([what is shown on which version](#evidence)).
 
-**Datasheet (`MSFS004A`):** [Open Interactive Web Datasheet (GitHub Pages)](https://muathew.github.io/ttihp-verilog-msf-emulator/datasheet/web/) · [PDF Datasheet (41 pages)](datasheet/msfcore-v4-datasheet.pdf) · [Web Source](datasheet/web/index.html).
+**Datasheet (`MSFS004A`):** [Open Interactive Web Datasheet (GitHub Pages)](https://muathew.github.io/ttihp-msf-protocol-emulator/datasheet/web/) · [PDF Datasheet (41 pages)](datasheet/msfcore-v4-datasheet.pdf) · [Web Source](datasheet/web/index.html).
 
 One chip plays the device, drives the bus, watches it and breaks it on purpose: an SPI flash or I2C
 EEPROM, a JTAG or SWD probe, a monitor that reports every timing fault with its length, a margin
@@ -87,7 +87,7 @@ python tools/msf_timing.py firmware/uart_tx.s -D BIT=9        # too fast for its
 cd test && python run_tests.py -m test_timed_pins             # the timed pins on the RTL (Icarus, cocotb)
 ```
 
-The [playground](https://muathew.github.io/ttihp-verilog-msf-emulator/) runs the assembler, checker
+The [playground](https://muathew.github.io/ttihp-msf-protocol-emulator/) runs the assembler, checker
 and model in a browser. More commands, the layout and every document: [what is where](docs/repository.md). How AI
 was used, and where it was wrong: [`docs/ai.md`](docs/ai.md).
 

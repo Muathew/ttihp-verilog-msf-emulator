@@ -67,12 +67,12 @@ python tools/msf_boot.py firmware/uart_tx.s --port COM5   # load onto silicon
 | [SRAM power integration](sram-power-integration.md) | the 8x4 VPWR/VGND short (13-14 Nov run), its cause, the floorplan fix, `tools/sram_pdn_check.py` |
 | [Physical optimisation](physical-optimisation.md) | where the 20 Nov layout's area, wiring and timing go, the hold margins chosen (A3), the decision left open (hold uncertainty), the layout images |
 | [Datasheet (summary)](info.md) | pinout, boot protocol, how to test |
-| [Full Datasheet MSFS004A (Web)](https://muathew.github.io/ttihp-verilog-msf-emulator/datasheet/web/) · [PDF](../datasheet/msfcore-v4-datasheet.pdf) | 41-page LaTeX PDF (`datasheet/latex/`) and interactive HTML datasheet (`datasheet/web/index.html`, copied into `_site/datasheet/` by `site_build.py`) |
+| [Full Datasheet MSFS004A (Web)](https://muathew.github.io/ttihp-msf-protocol-emulator/datasheet/web/) · [PDF](../datasheet/msfcore-v4-datasheet.pdf) | 41-page LaTeX PDF (`datasheet/latex/`) and interactive HTML datasheet (`datasheet/web/index.html`, copied into `_site/datasheet/` by `site_build.py`) |
 | [How AI was used](ai.md) | who did what, the independent check for each AI-written artefact, and where the AI was wrong |
 | [Plan v4](plan-v4.md) | the plan this branch implements, with its status table |
 | [v4 bugs](v4-bugs.md), [v4 open problems](v4-open-problems.md) | every bug found while building v4, with file references, and what could not be checked: written for review |
 | [FPGA port](fpga.md), [FPGA PS software](../fpga/ps/README.md) | AUP-ZU3 board mapping, build, status; the Zynq loader and C protocol tests |
 | [Test suite](../test/README.md) | running the cocotb tests |
 | [History](history.md), [The brief and prior art](research.md), earlier plans [v2.2](plan.md) and [v3](plan-v3.md) | decisions and problems as a log; what the brief asks for and prior art |
-| [Playground and results](https://muathew.github.io/ttihp-verilog-msf-emulator/) | the assembler, checker and model in a browser, the layout's figures, and a link to its 3D view |
+| [Playground and results](https://muathew.github.io/ttihp-msf-protocol-emulator/) | the assembler, checker and model in a browser, the layout's figures, and a link to its 3D view |
 | [Layout picture](img/chip_A3.png), [hold cells](img/hold_cells_old_A3_B3.png) | the v4 hardened chip (A3) as a PNG, and where the hold delay cells sit in the 20 Nov layout, A3 and B3 |
